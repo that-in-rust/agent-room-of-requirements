@@ -9,13 +9,13 @@
   "tree": "ignore-repos/.s06-trees/hyperium--hyper/aae34e972239d1c960a1f746bdca5eaf1bb5f0ec/tree.nul",
   "status": "partial",
   "receipt_convention": "Unique paths across JSONL shards, half-open byte spans in pinned blobs; absent rows are pending.",
-  "text_read": 1,
-  "partial_paths": 4,
-  "pending": 136,
-  "last_shard": "0001.jsonl",
+  "text_read": 42,
+  "partial_paths": 3,
+  "pending": 96,
+  "last_shard": "0003.jsonl",
   "next_read": {
-    "path": "tests/server.rs",
-    "line": 1309,
-    "byte": 35361
+    "path": "src/proto/h1/dispatch.rs",
+    "line": 1,
+    "byte": 0
   }
 }

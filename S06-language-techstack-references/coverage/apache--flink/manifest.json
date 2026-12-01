@@ -12,15 +12,15 @@
   "missing_receipt": "pending",
   "license": "Apache-2.0 per inherited guide; license not reread in this journey.",
   "totals": {
-    "read": 0,
-    "partial": 3,
+    "read": 1,
+    "partial": 2,
     "pending": 27699,
     "nontext-inspected": 0,
     "blocked": 0
   },
   "cursor": {
-    "path": "flink-runtime/src/main/java/org/apache/flink/streaming/runtime/operators/windowing/MergingWindowSet.java",
-    "line": 1,
-    "byte": 0
+    "path": "flink-streaming-java/src/test/java/org/apache/flink/streaming/runtime/operators/windowing/MergingWindowSetTest.java",
+    "line": 507,
+    "byte": 23236
   }
 }

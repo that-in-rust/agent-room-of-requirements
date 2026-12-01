@@ -31,7 +31,7 @@
     "blocked": 0
   },
   "cursor": {
-    "path": "src/storage/buffer/block_handle.cpp",
+    "path": "src/storage/storage_manager.cpp",
     "line": 1,
     "byte": 0
   },

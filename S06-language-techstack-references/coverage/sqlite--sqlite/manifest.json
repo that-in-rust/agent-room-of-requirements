@@ -19,11 +19,11 @@
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 22,
+    "read": 23,
     "nontext-inspected": 2,
-    "partial": 3,
+    "partial": 2,
     "pending": 2301,
     "blocked": 0
   },
-  "next": "src/update.c bytes [0,8192); caller region [15569,16918) already receipted."
+  "next": "test/indexwhere1.test bytes [0,4096); verify index membership maintained when only a predicate input changes."
 }

@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 16:33:58Z
+- Updated: 2026-12-01 16:37:00Z
 - Current Phase: Green
 - Status: Reopened under the revised PRD. Earlier 32-file acceptance describes the first pass only; no reference is accepted against the deeper standard yet.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1024,3 +1024,28 @@ Deepen the 32 existing guides and independently check specific decisions before 
 
 #### Performance/Metrics:
 - 118 written, 38 genuinely new vs 80 inherited; at least 2 existing entries strengthened in this checkpoint, zero merges claimed. 27 distinct fresh entry passes recorded, not whole guides. 288 text paths full, 10 nontext inspected, 104 partial out of 1,045,448; 0 fully accepted guides.
+
+### Session: 2026-12-01 16:37:00Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- B_reviews_A: 6 entry PASS - Formbricks I-012 rechecks an outbound recipient unless recording an immutable journal; Iggy I-005 distinguishes ordinary advancement from intentional restore; Ladybird I-002 preserves cancellation in a batch; Metabase I-002 caps emitted rows, not work; Zulip I-002 rechecks shared state after locking; Hyper I-002 drains an active exchange unless a hard disconnect takes priority. Read pinned caller, enforcer and fixture, no suites run.
+- new_depth_reviews: 3 entry PASS - E independently checked Linux I-003: required archival renderer may not silently fall back, a preview can. Coordinator checked Node I-003 against pinned pipeline.js:55-72, end-of-stream.js:90-118,167-177,276-289,399-419 and synthetic fixture: a telemetry frame already complete can be drained after carrier close, a received prefix alone is inconclusive. Fineract I-009: a nightly report rerun with dates A,A,B,A reopens A with a single last-run slot, not with a unique dated ledger. Reviewed writer:63-85, claim:39-65 and mock fixture:96-120.
+- date_claim_contrast: passed - Executed the verbatim Fineract CLAIM_SQL on SQLite 3.43.2 in memory: successive row counts [1,0,1,1], unique instruction/date keys [1,0,1,0]. Sequential predicate check, no Fineract suite or DB concurrency test run.
+- published_structure: passed - All 32 staged manifest totals match actual JSONL row statuses plus implicit pending against the frozen trees. Checked IDs and index targets, 331 map/journey source ranges, 270 numbered-entry ranges, library and whitespace.
+
+#### Implementation Progress:
+- Seven additional decisions in this snapshot: Fineract date claims; dbt batch hooks vs invocation completion; Debezium unreachable spill thresholds; Excalidraw current follow target; Hyper buffered bytes across upgrade; Node framing completion; bytes partial writes under a limit. Flink I-002 additionally distinguishes a fixture observing add from one observing update; not an additional ID.
+
+#### Current Focus:
+Publish 125 written decisions across 32 guides; all 33 decisions from the initial architecture sweep now have an independent entry verdict, not whole-guide acceptance.
+
+#### Next Steps:
+- A hyperium--hyper {'path': 'src/proto/h1/dispatch.rs', 'line': 1, 'byte': 0}; B tokio-rs--bytes {'path': 'Cargo.toml', 'line': 1, 'byte': 0}; C temporalio--temporal {'path': 'service/history/workflow/mutable_state_impl.go', 'line': 2809, 'byte': 108906}; D apache--flink {'path': 'flink-streaming-java/src/test/java/org/apache/flink/streaming/runtime/operators/windowing/MergingWindowSetTest.java', 'line': 507, 'byte': 23236}; E kubernetes--kubernetes {'path': 'pkg/controller/garbagecollector/graph_builder.go', 'spans': [[24660, 31069]]}; F open-telemetry--opentelemetry-collector exporter/exporterhelper/internal/retry_sender.go bytes [0,4096); trace how a partial downstream error changes the next retry. Each researcher continues into unexamined workflows, including bytes and Hyper end-to-end census. Preserve next unread range and verify independent depth verdicts against existing entries, not counts alone.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 125 written, 45 new relative to the 80-entry baseline, at least 3 existing entries strengthened across the two recent checkpoints; zero merges claimed. 36 distinct fresh entry PASS verdicts recorded (33 initial + Linux I-003, Node I-003, Fineract I-009). 372 full text, 10 inspected nontext, 96 partial, 1,045,448 total paths. 0 guides fully accepted.

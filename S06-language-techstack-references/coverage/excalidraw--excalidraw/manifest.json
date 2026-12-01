@@ -19,21 +19,22 @@
     "0005.jsonl",
     "0006.jsonl",
     "0007.jsonl",
-    "0008.jsonl"
+    "0008.jsonl",
+    "0009.jsonl"
   ],
   "counts": {
-    "read": 48,
+    "read": 52,
     "nontext-inspected": 6,
-    "partial": 2,
-    "pending": 1318,
+    "partial": 0,
+    "pending": 1316,
     "blocked": 0
   },
   "next": {
-    "path": "excalidraw-app/collab/Collab.tsx",
+    "path": "packages/element/src/distribute.ts",
     "spans": [
       [
-        12415,
-        16000
+        0,
+        3413
       ]
     ]
   },
@@ -63,5 +64,12 @@
         ]
       ]
     }
-  }
+  },
+  "depth_checkpoints": [
+    {
+      "batch": "Follow viewport",
+      "graph": "startCollaboration -> relayVisibleSceneBounds inbound; Portal emission not resolved by trace.",
+      "limits": "Read mock collaboration fixture and contrary branches; no live peers."
+    }
+  ]
 }

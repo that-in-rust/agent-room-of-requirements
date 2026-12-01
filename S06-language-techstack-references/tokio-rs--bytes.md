@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | Retain a short field beyond parsing | [I-001](#i-001-copy-small-long-lived-fields) | Share when another long-lived reader already retains the large frame. |
 | Extract a prefix from segmented input | [I-002](#i-002-coalesce-only-when-the-consumer-requires-contiguity) | A vectored consumer can take an ordered prefix without coalescing. |
+| Encode a complete frame under a byte budget | [I-003](#i-003-separate-a-byte-budget-from-atomic-publication) | A streaming sink can accept prefixes if the caller tracks actual progress. |
 
 ## Architecture and Guarantees
 
@@ -18,6 +19,12 @@ The [consumer fixture](https://github.com/tokio-rs/bytes/blob/67edc2b999d669eb4f
 A logical frame can span allocations. When a downstream decoder requires one contiguous Bytes, assemble that prefix, not the whole connection buffer. Check remaining length before calling if an incomplete frame means "wait for input": the [trait contract panics on over-read](https://github.com/tokio-rs/bytes/blob/67edc2b999d669eb4f471aff576e213dbcb58871/src/buf/buf_impl.rs#L2361-L2376). Delegating within a segment is not a universal no-copy guarantee either; the default implementation allocates, and a [Take adapter](https://github.com/tokio-rs/bytes/blob/67edc2b999d669eb4f471aff576e213dbcb58871/src/buf/take.rs#L151-L157) delegates only within its remaining budget.
 
 If a writer can consume slices, keep the segments. There is still an ordering obligation: [Chain offers right-hand slices only after the offered left slices cover all remaining left bytes](https://github.com/tokio-rs/bytes/blob/67edc2b999d669eb4f471aff576e213dbcb58871/src/buf/chain.rs#L165-L178). Spare descriptor slots alone do not establish that. The [nested partial-buffer case](https://github.com/tokio-rs/bytes/blob/67edc2b999d669eb4f471aff576e213dbcb58871/tests/test_chain.rs#L243-L263) expects only abc from logical abcdef when the middle buffer has exposed c but not d. Offering ef next would silently reorder the frame. Advance by bytes actually consumed and ask again. This avoids a compulsory contiguous allocation at the cost of handling partial progress; no socket, allocation benchmark or new suite ran here.
+
+## I-003: Separate a byte budget from atomic publication
+
+When encoding a frame into a bounded buffer, a length limit protects capacity, not the previous contents. The [Limit adapter](https://github.com/tokio-rs/bytes/blob/67edc2b999d669eb4f471aff576e213dbcb58871/src/buf/limit.rs#L59-L74) exposes at most the smaller of its own allowance and the underlying writable space. The [writer](https://github.com/tokio-rs/bytes/blob/67edc2b999d669eb4f471aff576e213dbcb58871/src/buf/writer.rs#L77-L103) treats ordinary write as partial success. Even write_all puts the prefix that fits before returning WriteZero. Flush is a no-op on this memory adapter, not a commit.
+
+The [bounded caller and failure control](https://github.com/tokio-rs/bytes/blob/67edc2b999d669eb4f471aff576e213dbcb58871/tests/test_writer.rs#L45-L69) start with an eight-byte destination, write hello, then attempt a six-byte suffix. The error leaves **hello wo**, not hello. The same result is expected for a growable BytesMut behind a limit; its allocator's ability to grow does not relax the adapter's budget. If downstream readers require complete frames, preflight a known total against the actual remaining capacity under exclusive access, or build an unknown-length frame in private and publish only on success. Retrying the whole suffix in the same logical stream could duplicate the prefix. If a stream protocol explicitly supports partial progress, use write's returned byte count and resume at that position instead. Tests inspected, not run.
 
 ## I-001: Copy small long-lived fields
 

@@ -11,14 +11,14 @@
   "license": "Apache-2.0; consult LICENSE-3rd-PARTIES.txt for bundled components",
   "status": "partial",
   "counts": {
-    "read": 15,
+    "read": 21,
     "nontext-inspected": 0,
-    "partial": 3,
-    "pending": 4962,
+    "partial": 4,
+    "pending": 4955,
     "blocked": 0
   },
   "next": {
-    "path": "LICENSE.txt",
+    "path": "debezium-storage/debezium-storage-chronicle-queue/src/main/java/io/debezium/storage/chroniclequeue/ChronicleQueueHelper.java",
     "line": 1,
     "byte": 0
   },
