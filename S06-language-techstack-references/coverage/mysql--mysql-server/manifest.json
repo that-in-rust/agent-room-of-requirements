@@ -10,15 +10,73 @@
   "inventory_method": "Compared recursive NUL Git inventory at detached HEAD with frozen tree; counted NUL entries.",
   "status": "partial",
   "shards": [
-    "0001.jsonl"
+    "0001.jsonl",
+    "0002.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
     "read": 2,
     "nontext-inspected": 0,
-    "partial": 4,
-    "pending": 61064,
+    "partial": 7,
+    "pending": 61061,
     "blocked": 0
   },
-  "next": "storage/innobase/trx/trx0trx.cc bytes [78559,82655) of 121077."
+  "next": "storage/innobase/trx/trx0roll.cc bytes [15610,19706) of 37997.",
+  "latest_batch": {
+    "sql/transaction.cc": [
+      [
+        24883,
+        26986
+      ]
+    ],
+    "sql/handler.cc": [
+      [
+        88134,
+        89715
+      ]
+    ],
+    "storage/innobase/handler/ha_innodb.cc": [
+      [
+        199125,
+        199590
+      ],
+      [
+        226805,
+        228687
+      ]
+    ],
+    "storage/innobase/trx/trx0trx.cc": [
+      [
+        78559,
+        82655
+      ]
+    ],
+    "storage/innobase/trx/trx0roll.cc": [
+      [
+        12452,
+        15610
+      ]
+    ],
+    "mysql-test/suite/innodb/t/temp_table_savepoint.test": [
+      [
+        0,
+        3014
+      ],
+      [
+        6042,
+        9218
+      ]
+    ],
+    "mysql-test/suite/innodb/r/temp_table_savepoint.result": [
+      [
+        0,
+        2685
+      ],
+      [
+        3993,
+        6851
+      ]
+    ]
+  },
+  "open_question": "Which participating engines remain eligible to veto release when first enlisted after the savepoint?"
 }

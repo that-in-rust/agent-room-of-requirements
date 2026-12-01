@@ -19,19 +19,21 @@
     "0003.jsonl",
     "0004.jsonl",
     "0005.jsonl",
-    "0006.jsonl"
+    "0006.jsonl",
+    "0007.jsonl",
+    "0008.jsonl"
   ],
   "counts": {
-    "read": 23,
+    "read": 26,
     "nontext-inspected": 1,
-    "partial": 3,
-    "pending": 204,
+    "partial": 5,
+    "pending": 199,
     "blocked": 0
   },
   "cursor": {
-    "path": "tests/misc.rs",
-    "line": 1,
-    "byte": 0
+    "path": "crates/searcher/src/searcher/glue.rs",
+    "line": 301,
+    "byte": 10104
   },
   "missing_receipts": "pending"
 }

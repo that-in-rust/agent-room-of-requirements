@@ -15,18 +15,18 @@
     "0002.jsonl"
   ],
   "counts": {
-    "read": 5,
+    "read": 6,
     "nontext-inspected": 0,
-    "partial": 3,
+    "partial": 2,
     "pending": 32093,
     "blocked": 0
   },
   "next": {
-    "path": "pkg/controller/garbagecollector/graph_builder.go",
+    "path": "pkg/controller/garbagecollector/garbagecollector.go",
     "spans": [
       [
-        24660,
-        31069
+        0,
+        8192
       ]
     ]
   },
@@ -38,5 +38,11 @@
   "depth_batch": {
     "journey": "Foreground finalization: attemptToDeleteItem -> processDeletingDependentsItem -> blockingDependents / removeFinalizer",
     "graph_limit": "Symbol search empty; inbound trace unresolved in four-file sparse graph. Read caller, enforcers and tests from pinned blobs."
-  }
+  },
+  "depth_checkpoints": [
+    {
+      "batch": "Complete the graph builder around foreground deletion",
+      "limits": "No new decision; no integration tests executed. GC worker and integration source still partial."
+    }
+  ]
 }

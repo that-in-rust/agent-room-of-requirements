@@ -11,21 +11,22 @@
   "missing_receipts": "pending",
   "spans_unit": "zero-based half-open blob bytes",
   "shards": [
-    "0001.jsonl"
+    "0001.jsonl",
+    "0002.jsonl"
   ],
   "counts": {
-    "read": 2,
+    "read": 5,
     "nontext-inspected": 0,
-    "partial": 2,
-    "pending": 11462,
+    "partial": 0,
+    "pending": 11461,
     "blocked": 0
   },
   "next": {
-    "path": "spring-context/src/main/java/org/springframework/context/event/SimpleApplicationEventMulticaster.java",
+    "path": "spring-tx/src/main/java/org/springframework/transaction/event/TransactionalApplicationListenerAdapter.java",
     "spans": [
       [
         0,
-        5013
+        3494
       ]
     ]
   },
@@ -33,5 +34,11 @@
     "graph_project": "Users-amuldotexe-Desktop-methods-agents-hub-agent-room-of-requirements-ignore-repos-spring-projects-spring-framework",
     "indexed_files": 12,
     "journey": "SimpleApplicationEventMulticaster -> listener method adapter -> synchronization registration -> afterCompletion; adapter not in sparse graph"
-  }
+  },
+  "depth_checkpoints": [
+    {
+      "batch": "Thread-bound listener registration with a configured executor",
+      "limits": "Fixture validates phase under custom executor; no thread-ID assertion or task execution by reviewer."
+    }
+  ]
 }

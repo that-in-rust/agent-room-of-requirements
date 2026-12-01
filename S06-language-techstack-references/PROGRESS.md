@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 16:50:12Z
+- Updated: 2026-12-01 16:54:12Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1147,3 +1147,27 @@ First guide accepted against the architecture-first requirements: tokio-rs/bytes
 
 #### Performance/Metrics:
 - 158 written (80 baseline plus 78 new); at least six established entries substantively strengthened across the run. No merges claimed. 49 fresh decisions independently checked plus separately inherited bytes I-001. 568 complete text files, 12 nontext inspected and 100 partial out of 1,045,448. Whole-guide acceptance 1/32, bytes. Other 31 remain open.
+
+### Session: 2026-12-01 16:54:12Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- index_and_sources: passed after correction - The new MySQL I-003 and Linux I-004 bodies initially lacked descriptive ID headings. Owner fixed the two titles in place. Retest: all fresh index targets resolve, 538 pinned map/journey ranges and 337 numbered-entry ranges verified. All receipt identities/spans and 32 manifest counts pass; library checker and staged whitespace pass.
+- bytes_acceptance_identity: passed - The accepted guide blob still matches the recorded C review; other 31 guide-level verdicts remain open.
+- ripgrep_pinned_toolchain: in progress - Locked ripgrep 16.0.0 requires rustc 1.96. Initial build with default 1.93.1 stopped before compilation. Installed 1.96.0 into isolated temp RUSTUP_HOME; locked upstream integration cases compiling. No test pass claimed yet.
+
+#### Implementation Progress:
+- Five new decision bodies: Flink counts recovery attempts separately from failed tasks; Sail distinguishes checkpoint publication from directory contents and replacing an output attempt before versus after forwarding rows; MySQL savepoint rollback is not a lock handoff; Linux records writeback error observations per open file. The existing Hyper guide now identifies exactly which seven trailer tests ran.
+
+#### Current Focus:
+Reliability choices in database rollback, durable checkpoints, task recovery and writeback observation.
+
+#### Next Steps:
+- A hyperium--hyper {'path': 'src/proto/h2/client.rs', 'line': 1, 'byte': 0}; B tokio-rs--bytes None; C temporalio--temporal {'path': 'chasm/request_ids_test.go', 'line': 1, 'byte': 0}; D apache--flink {'path': 'flink-runtime/src/main/java/org/apache/flink/runtime/scheduler/DefaultScheduler.java', 'line': 369, 'byte': 15953}; E kubernetes--kubernetes {'path': 'pkg/controller/garbagecollector/garbagecollector.go', 'spans': [[0, 8192]]}; F open-telemetry--opentelemetry-collector service/internal/graph/graph_update.go bytes [6901,11000) of 12787. B reads ripgrep, and will independently inspect Hyper when its census finishes. D is widening Flink, Node and Sentry beyond initial journeys. C and E continue their evidence-backed workflows. Confirm running ripgrep tests before reporting any results.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 163 written (80 baseline plus 83 new); at least six observed strengthened, no mergers claimed. 49 fresh entry passes independently recorded plus inherited bytes I-001; 1/32 whole guides accepted. 620 full text, 12 nontext, 112 partial of 1,045,448 pinned entries.

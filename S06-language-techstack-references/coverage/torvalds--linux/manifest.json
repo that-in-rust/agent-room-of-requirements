@@ -13,15 +13,75 @@
   "shards": [
     "0001.jsonl",
     "0002.jsonl",
-    "0003.jsonl"
+    "0003.jsonl",
+    "0004.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 7,
+    "read": 8,
     "nontext-inspected": 0,
-    "partial": 7,
-    "pending": 97376,
+    "partial": 12,
+    "pending": 97370,
     "blocked": 0
   },
-  "next": "init/main.c bytes [43821,44505) of 45414; RTC cursor remains drivers/rtc/interface.c [3961,8057)."
+  "next": "lib/tests/errseq_kunit.c bytes [7041,10121); RTC cursor drivers/rtc/interface.c [8057,12153).",
+  "latest_batch": {
+    "init/main.c": [
+      [
+        43821,
+        44505
+      ]
+    ],
+    "drivers/rtc/interface.c": [
+      [
+        3961,
+        8057
+      ]
+    ],
+    "fs/sync.c": [
+      [
+        647,
+        4038
+      ]
+    ],
+    "fs/open.c": [
+      [
+        22737,
+        23257
+      ]
+    ],
+    "include/linux/pagemap.h": [
+      [
+        4152,
+        4486
+      ],
+      [
+        8073,
+        9059
+      ]
+    ],
+    "lib/errseq.c": [
+      [
+        0,
+        6951
+      ]
+    ],
+    "lib/tests/errseq_kunit.c": [
+      [
+        2353,
+        3645
+      ],
+      [
+        6089,
+        7041
+      ]
+    ],
+    "fs/buffer.c": [
+      [
+        28101,
+        28797
+      ]
+    ]
+  },
+  "open_question": "What does the racing-writer KUnit case establish, and does it cover concurrent syncfs calls sharing one open file? Linux I-003 remains open for reviewer E."
 }

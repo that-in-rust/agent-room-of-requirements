@@ -1,0 +1,1 @@
+{"path":"spring-tx/src/main/java/org/springframework/transaction/event/TransactionalApplicationListener.java","mode":"100644","type":"blob","oid":"ef5ab913d0f05dc3c134a1db082e17fffe610cb8","status":"read","spans":[[0,6090]],"note":"Transactional listener opts out of multicaster async submission; processEvent explicitly bypasses phase deferral when invoked directly."}

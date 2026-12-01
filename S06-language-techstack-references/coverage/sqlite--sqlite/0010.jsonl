@@ -1,0 +1,1 @@
+{"path":"src/prepare.c","mode":"100644","type":"blob","oid":"bb2418bba1664dbecbcd4734c90ba4a17db76a69","status":"partial","spans":[[5190,6215]],"note":"Schema callback separates marked TEMP orphan from ordinary reparse error handling."}

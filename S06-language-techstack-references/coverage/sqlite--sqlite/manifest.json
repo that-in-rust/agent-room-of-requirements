@@ -18,17 +18,18 @@
     "0006.jsonl",
     "0007.jsonl",
     "0008.jsonl",
-    "0009.jsonl"
+    "0009.jsonl",
+    "0010.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
     "read": 26,
     "nontext-inspected": 2,
-    "partial": 6,
-    "pending": 2294,
+    "partial": 7,
+    "pending": 2293,
     "blocked": 0
   },
-  "next": "src/trigger.c bytes [0,1169) of 56935.",
+  "next": "src/trigger.c bytes [16015,20111) of 56935.",
   "latest_batch": {
     "test/trigger1.test": [
       [
@@ -48,8 +49,8 @@
     ],
     "src/trigger.c": [
       [
-        1169,
-        3386
+        0,
+        14884
       ],
       [
         14884,
@@ -59,7 +60,13 @@
         28458,
         31087
       ]
+    ],
+    "src/prepare.c": [
+      [
+        5190,
+        6215
+      ]
     ]
   },
-  "open_question": "How does schema reloading reattach a TEMP trigger when an attached database is replaced?"
+  "open_question": "If an attached target is replaced by a database with the same alias and table name, which schema reload actually binds the TEMP trigger? The detach-and-drop fixture does not establish rebinding."
 }

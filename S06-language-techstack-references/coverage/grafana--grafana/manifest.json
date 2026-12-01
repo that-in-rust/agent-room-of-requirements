@@ -17,21 +17,22 @@
     "0002.jsonl",
     "0003.jsonl",
     "0004.jsonl",
-    "0005.jsonl"
+    "0005.jsonl",
+    "0006.jsonl"
   ],
   "counts": {
-    "read": 24,
+    "read": 28,
     "nontext-inspected": 0,
-    "partial": 1,
-    "pending": 25296,
+    "partial": 0,
+    "pending": 25293,
     "blocked": 0
   },
   "next": {
-    "path": "pkg/services/ngalert/schedule/recording_rule_stale_test.go",
+    "path": "pkg/services/ngalert/schedule/recording_rule_stale_failure.go",
     "spans": [
       [
         0,
-        7665
+        1265
       ]
     ]
   },
@@ -72,6 +73,10 @@
     {
       "batch": "Close dashboard reader tests and recording evaluator",
       "limits": "Storage writes are mocked in provisioning tests; read, not run."
+    },
+    {
+      "batch": "Bounded marker memory",
+      "limits": "Scheduler and budget fixtures read in full; fake writer checks calls, not delivery."
     }
   ]
 }
