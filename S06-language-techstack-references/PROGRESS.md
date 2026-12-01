@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 17:11:40Z
+- Updated: 2026-12-01 17:14:19Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1293,3 +1293,27 @@ Confirm a surprising transaction boundary and check ownership and cleanup before
 
 #### Performance/Metrics:
 - 204 written; 124 genuinely new; at least six existing decisions strengthened; no merges claimed. 66 distinct fresh entries independently checked plus two inherited. 843 fully read text files, 12 nontext inspected, 161 partial of 1,045,448 paths. 2/32 guides accepted.
+
+### Session: 2026-12-01 17:14:19Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- sqlite_noop_held_reader: independent entry PASS, local runtime - I-014: read wal.c:4447-4453,4479-4509; built CLI at acfc0850, fresh file with WAL, automatic checkpoints disabled and an old read transaction. Independent connection saw 3 rows, snapshot retained 1. NOOP/PASSIVE/NOOP all 0|2|0 under held reader. After release NOOP still 0|2|0; PASSIVE/NOOP 0|2|2. A monitoring poll may leave work unchanged; zero busy flag is not evidence the maintenance target was reached. An initial nested-shell argument quoting error was fixed before successful run.
+- grafana_explicit_destination: independent entry PASS, source only - I-008: recording_rule.go:353-369, datasourcewriter.go:205-217,328-380 and datasourcewriter_test.go:154-203 distinguish omitted UID from failed explicit lookup. Transfer: a new invoice export with no archive selected can use the organization default; routing a failed explicitly named archive to the default hides a failure and changes the recipient. Named requests have separate counts; empty request fixture checks success only. Fixed endpoint writer rejects any nonempty UID (prom.go:316-325). Upstream fixtures read, not run.
+- staged_integrity: passed - 32 architecture maps, 848 mapped pinned ranges, 337 additional headed-section ranges. Library, receipt/bounds checks, whitespace and both accepted guide blobs passed.
+
+#### Implementation Progress:
+- Three fresh decisions: Metabase preserves a large warehouse identity across a browser response, Kafka distinguishes provisional window updates from final-only publication, and MySQL preserves a prepared vote until its coordinator decides. SQLite WAL monitoring and Grafana target routing independently verified.
+
+#### Current Focus:
+Distinguish observational checks from durable outcomes; default only omitted write targets.
+
+#### Next Steps:
+- A metabase--metabase {'path': 'src/metabase/query_processor/streaming/common.clj', 'line': 1, 'byte': 0}; B postgres--postgres {'path': 'src/interfaces/libpq/fe-exec.c', 'line': 2833, 'byte': 74654}; C lakehq--sail {'path': 'crates/sail-plan/src/shared_cte.rs', 'line': 1, 'byte': 0}; D vendurehq--vendure {'path': 'packages/core/src/service/services/stock-movement.service.ts', 'line': 481, 'byte': 23399}; E discourse--discourse {'path': 'spec/lib/topic_publisher_spec.rb', 'spans': [[0, 2338]]}; F mysql--mysql-server storage/innobase/srv/srv0start.cc bytes [78064,82160) of 98050. Audit the reason a producer acknowledgement can precede storage persistence in Iggy; continue end-to-end source reads per manifest.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 207 written; 127 genuinely new; at least six existing decisions strengthened; no merges claimed. 68 distinct fresh entries independently checked plus two inherited. 879 fully read text files, 12 nontext inspected, 168 partial of 1,045,448 paths. 2/32 whole guides accepted.

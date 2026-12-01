@@ -30,13 +30,14 @@
     "0016.jsonl",
     "0017.jsonl",
     "0018.jsonl",
-    "0019.jsonl"
+    "0019.jsonl",
+    "0020.jsonl"
   ],
   "counts": {
-    "read": 100,
+    "read": 113,
     "nontext-inspected": 6,
     "partial": 2,
-    "pending": 1266,
+    "pending": 1253,
     "blocked": 0
   },
   "next": {
@@ -133,6 +134,11 @@
       "batch": "Closed App cursor gap and continued through line 5538; full modifier module. Existing shortcut and document ownership journeys sufficient.",
       "graph": "Continued pinned App caller in partial index.",
       "limits": "No new decision or runtime verification."
+    },
+    {
+      "batch": "Completed remaining thirteen packages/math paths including all six outstanding test files; no standalone decision from geometry primitives.",
+      "graph": "Compared prior full-read rows with pinned recursive packages/math file list; this is subtree coverage only.",
+      "limits": "No tests run or new guarantee of numerical precision."
     }
   ]
 }

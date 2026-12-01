@@ -13,19 +13,20 @@
   "missing_receipts": "pending",
   "shards": [
     "0001.jsonl",
-    "0002.jsonl"
+    "0002.jsonl",
+    "0003.jsonl"
   ],
   "counts": {
-    "read": 3,
+    "read": 7,
     "nontext-inspected": 0,
-    "partial": 7,
-    "pending": 7676,
+    "partial": 10,
+    "pending": 7669,
     "blocked": 0
   },
   "cursor": {
-    "path": "clients/src/main/java/org/apache/kafka/clients/consumer/internals/ConsumerCoordinator.java",
-    "line": 869,
-    "byte": 44627
+    "path": "streams/src/main/java/org/apache/kafka/streams/kstream/internals/suppress/BufferConfigInternal.java",
+    "line": 1,
+    "byte": 0
   },
   "spans_unit": "zero-based half-open byte offsets within the pinned blob"
 }

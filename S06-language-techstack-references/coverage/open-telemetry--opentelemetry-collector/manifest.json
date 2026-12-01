@@ -15,70 +15,57 @@
     "0003.jsonl",
     "0004.jsonl",
     "0005.jsonl",
-    "0006.jsonl"
+    "0006.jsonl",
+    "0007.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 36,
+    "read": 37,
     "nontext-inspected": 0,
-    "partial": 3,
-    "pending": 2947,
+    "partial": 4,
+    "pending": 2945,
     "blocked": 0
   },
-  "next": "service/internal/graph/graph_update_test.go bytes [4096,8192) of 41035.",
+  "next": "otelcol/collector.go bytes [0,4096) of 17466.",
   "latest_batch": {
     "service/internal/graph/graph_update_test.go": [
       [
-        0,
-        4096
-      ]
-    ],
-    "confmap/internal/decoder.go": [
-      [
-        0,
-        15560
-      ]
-    ],
-    "confmap/internal/e2e/types_test.go": [
-      [
-        2442,
-        3048
+        4096,
+        12913
       ],
       [
-        7994,
-        9099
+        13759,
+        15289
+      ],
+      [
+        17576,
+        27516
+      ],
+      [
+        29374,
+        37261
+      ],
+      [
+        39609,
+        41035
       ]
     ],
-    "confmap/internal/e2e/testdata/types_expand.yaml": [
+    "service/service.go": [
       [
-        0,
-        18
+        9877,
+        11209
       ]
     ],
-    "confmap/internal/e2e/testdata/types_expand_inline.yaml": [
+    "otelcol/collector.go": [
       [
-        0,
-        48
-      ]
-    ],
-    "confmap/internal/e2e/testdata/types_map.yaml": [
+        9535,
+        10774
+      ],
       [
-        0,
-        27
-      ]
-    ],
-    "confmap/internal/e2e/testdata/types_slice.yaml": [
-      [
-        0,
-        24
-      ]
-    ],
-    "confmap/internal/e2e/testdata/types_complex.yaml": [
-      [
-        0,
-        31
+        11663,
+        12743
       ]
     ]
   },
-  "open_question": "How are two distinct textual component names that decode to the same map key reported to the caller?"
+  "open_question": "How does the outer collector report a full rebuild failure after the retiring service has stopped?"
 }

@@ -21,17 +21,18 @@
     "0006.jsonl",
     "0007.jsonl",
     "0008.jsonl",
-    "0009.jsonl"
+    "0009.jsonl",
+    "0010.jsonl"
   ],
   "counts": {
-    "read": 44,
+    "read": 45,
     "nontext-inspected": 0,
     "partial": 0,
-    "pending": 25277,
+    "pending": 25276,
     "blocked": 0
   },
   "next": {
-    "path": "pkg/services/ngalert/writer/prom.go",
+    "path": "pkg/services/ngalert/writer/prom_test.go",
     "spans": [
       [
         0,
@@ -95,6 +96,11 @@
       "batch": "I-008: use a compatibility default only for an omitted recording-rule target; no transparent redirection of explicitly rejected destinations.",
       "graph": "Search for makeWriter/getRemoteWriteURL gave no matching graph nodes; caller, lookup and tests checked in immutable blobs.",
       "limits": "Read harness and assertions. No backend run, cache expiry test, or claim of durable delivery."
+    },
+    {
+      "batch": "Read entire fixed-endpoint writer; scoped I-008 by contrasting explicit-UID rejection.",
+      "graph": "Continued pinned implementation behind data-source writer construction.",
+      "limits": "No endpoint or timeout experiment; static writer is not an alternate destination for failed named writes."
     }
   ]
 }

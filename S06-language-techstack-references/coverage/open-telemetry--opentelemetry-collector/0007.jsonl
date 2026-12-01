@@ -1,0 +1,2 @@
+{"path":"service/service.go","mode":"100644","type":"blob","oid":"97c3df1e940d15b8668ec02e39a370bad9189989","status":"partial","spans":[[9877,11209]],"note":"Service supplies pipeline config and factories to graph.Update."}
+{"path":"otelcol/collector.go","mode":"100644","type":"blob","oid":"70f89e812ecbf3758cef233c3c0cf9aa6b49af92","status":"partial","spans":[[9535,10774],[11663,12743]],"note":"Collector advances the fingerprint only for an applied success. After attempted failure the outer method retires the service before rebuilding."}
