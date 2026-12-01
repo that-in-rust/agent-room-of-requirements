@@ -2,8 +2,8 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 15:49:53Z
-- Current Phase: Green
+- Updated: 2026-12-01 16:20:39Z
+- Current Phase: Red
 - Status: Reopened under the revised PRD. Earlier 32-file acceptance describes the first pass only; no reference is accepted against the deeper standard yet.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
 
@@ -827,3 +827,105 @@ Field guide output: 56 written repo-level decisions. The six researcher lanes an
 
 #### Performance/Metrics:
 - Written 71, new 39, final guide acceptances 0. Active assignments 6, partial 6, queued 20, blocked 0, reviewed 0.
+
+### Session: 2026-12-01 15:51:53Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- A_reviews_Vendure_I007: passed - Save/reload/publish ordering transfers to a library catalog editing title while preserving translator. An ID-only event promises a refresh, not that edit snapshot. Upstream assertions check response/readback, not event delivery.
+- B_reviews_Formbricks_I004: passed - Desktop survey becomes ineligible while renderer loads: re-evaluate device before display without drawing percentage twice; distinguish explicit click. No real browser resize run.
+- C_reviews_DuckDB_I002: passed - count.cpp:278-285 and propagate_aggregate.cpp:21-37 require non-distinct and non-null expression statistics. Reviewer used a fresh SQLite lot/CASE example: expression count 2 versus row count 3; not a DuckDB plan test.
+- D_reviews_Fineract_I004: passed - Rollback of a warehouse stock reservation should emit no post-commit notice. Both publisher boundaries matter. Manual callback test does not establish nested or durable delivery; mandatory carrier handoff needs a durable mechanism.
+- E_reviews_SQLite_I003: passed - Two deduplication IDs collide at the last slot and wrap. Clearing the first alone hides the second. bitvec.c:145-152,258-273 and pager.c:7377-7383 support repair and scratch ownership; Tcl test read only.
+- F_reviews_Excalidraw_I002: passed - Remote copies at revisions 8 then 10 can keep the first remote copy against local 7; duplicate handling is not global maximum-revision convergence. Checked Firebase caller and text-edit assertion, no suite run.
+
+#### Implementation Progress:
+- Coordinator additionally sampled Formbricks I-011: scoped graph symbols and direct custom-css.ts:201-231 show successive ownership tokens and conditional release. Tests distinguish stale versus current cleanup; they were read, not executed.
+
+#### Current Focus:
+Six non-author source and transfer spot-checks passed; this is not repo-level acceptance.
+
+#### Next Steps:
+- Continue source-backed additions in Iggy, ripgrep, Debezium, Zed, Grafana and Linux. Preserve the distinction between individual spot-checks, accepted entries and an accepted entire guide.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- Six entry-level review passes, zero accepted whole guides. Latest published total before second-lane edits: 71 written.
+
+### Session: 2026-12-01 16:17:16Z
+
+#### Current Phase: Red
+
+#### Tests Written:
+- architecture_first_brief: failed - PRD, GOAL and template did not define the new breadth sweep and architecture-to-journey format together.
+- architecture_inventory: baseline - 0/32 guides have the new Architecture and Guarantees section. 32 primary findings plus 48 additional entries predate the restart. They are hypotheses, not 80 new or approved findings.
+
+#### Implementation Progress:
+- Restored last journal snapshot; preserved mixed staged/unstaged S06 work and all read receipts. No previous spot-check counts as assessment under the new pass.
+
+#### Current Focus:
+Architecture-first relaunch: product is the existing 32 guides, not the file audit.
+
+#### Next Steps:
+- Replace the four instruction surfaces in place, retain the six-lane schedule and 32 pins, then dispatch and verify evidence-backed edits; do not restart the old cleared goal.
+
+#### Context Notes:
+- Source census and teaching review remain separate. No product tests run in this documentation baseline.
+
+#### Performance/Metrics:
+- (none recorded)
+
+### Session: 2026-12-01 16:19:52Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- new_brief_contract: passed - PRD defines map, journey, decisions and independent transfer; SOP specifies architecture -> symbol -> caller -> pinned source and contrary path; extent checks remain independent of teaching scope.
+- lanes_and_pins: passed - All 32 unique assignment names match the unchanged inventory. Six unique native worker IDs at requested settings. No pilot or duplicate writer.
+- library_checker: passed - python3 S03-how-to-use-skills/check.py passed; scoped git diff --check passed. Four instruction surfaces now total 2,038 words, down from 9,213 before this rewrite.
+
+#### Implementation Progress:
+- Lane A: GPT-6.2 Astra High (gpt-6.2-astra/high), worker 01a23267-2ed7-7490-875e-69dab4db5495, owns formbricks/formbricks, apache/iggy, LadybirdBrowser/ladybird, metabase/metabase, zulip/zulip, hyperium/hyper; first pin c501eaad411d3fe0d81b0cf0a7ba0c40e3084b0c.
+- Lane B: GPT-6.2 Astra High (gpt-6.2-astra/high), worker 01a23267-2f2f-7ac0-983e-b7b956f69714, owns duckdb/duckdb, BurntSushi/ripgrep, mozilla-firefox/firefox, apache/kafka, postgres/postgres, tokio-rs/bytes; first pin 793e4b02a8a9619364bd0bce9209e8abf102bc78.
+- Lane C: GPT-6.2 Astra High (gpt-6.2-astra/high), worker 01a23267-2f80-7741-b100-fb6853375b99, owns apache/fineract, debezium/debezium, dbt-labs/dbt, lakehq/sail, temporalio/temporal; first pin 1252055d17f7505767477f8f6bf729f22c209fdc.
+- Lane D: GPT-6.2 Astra High (gpt-6.2-astra/high), worker 01a23267-2fd0-7b72-af1c-cdec6f58a3f4, owns vendurehq/vendure, zed-industries/zed, getsentry/sentry, nodejs/node, apache/flink; first pin 0e5c675fa49ce13833bf8c7f71b29d34d73d65b3.
+- Lane E: GPT-6.2 Astra High (gpt-6.2-astra/high), worker 01a23267-3022-7fa2-8082-ecf24de1550e, owns excalidraw/excalidraw, grafana/grafana, discourse/discourse, spring-projects/spring-framework, kubernetes/kubernetes; first pin ea74995af2260a06eae269a4fc814d7b574dbd71.
+- Lane F: GPT-6.2 Astra High (gpt-6.2-astra/high), worker 01a23267-307c-74e0-bcfc-d4ac9e3a7b78, owns sqlite/sqlite, torvalds/linux, apache/iceberg, mysql/mysql-server, open-telemetry/opentelemetry-collector; first pin acfc08509d16b1c8cc6923e72add62ca889cdc24.
+
+#### Current Focus:
+New product/operating instructions verified; fresh six-worker architecture sweep dispatched, guide assessment pending.
+
+#### Next Steps:
+- Verify each written map and walkthrough against pinned links, update the count of changed decisions against the 80-entry baseline, then assign independent transfer checks.
+
+#### Context Notes:
+- Preexisting staged and unstaged guide/receipt changes are preserved. These files must pass snapshot checks before publication; the former Grafana end-of-file citation is not assumed corrected.
+
+#### Performance/Metrics:
+- (none recorded)
+
+### Session: 2026-12-01 16:20:39Z
+
+#### Current Phase: Red
+
+#### Tests Written:
+- staged_source_ranges: passed - 245 pinned ranges in 118 blobs, including corrected Grafana range. 258 staged receipt rows also passed pin/extent checks.
+- entry_index_integrity: failed - BurntSushi--ripgrep.md points to missing I-003 and I-004 bodies. Lane B notified to remove or earn the entries before guide publication.
+
+#### Implementation Progress:
+- (none recorded)
+
+#### Current Focus:
+Instruction set green; two inherited ripgrep index rows have no bodies and are held out of this documentation checkpoint.
+
+#### Next Steps:
+- Publish only the verified four instruction files plus shared journal; retain other staging intact until guide checks turn green.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- (none recorded)
