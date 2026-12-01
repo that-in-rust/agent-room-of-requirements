@@ -9,12 +9,12 @@
   "tree": "ignore-repos/.s06-trees/zulip--zulip/4b6fbb1a8f14df85854bc734449951ff03289c18/tree.nul",
   "status": "partial",
   "receipt_convention": "Unique paths across JSONL shards, half-open byte spans in pinned blobs; absent rows are pending.",
-  "text_read": 27,
-  "partial_paths": 3,
+  "text_read": 28,
+  "partial_paths": 2,
   "pending": 9016,
   "last_shard": "0007.jsonl",
   "next_read": {
-    "path": "zerver/tests/test_reminders.py",
+    "path": "zerver/tests/test_scheduled_messages.py",
     "line": 1,
     "byte": 0
   }

@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 18:06:12Z
+- Updated: 2026-12-01 18:10:13Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1776,3 +1776,29 @@ Run upstream WAL-progress tests and verify cache identity on failure.
 
 #### Performance/Metrics:
 - 291 decisions (211 genuinely new, 80 inherited); at least six inherited strengthened, zero mergers claimed. Independent PASS floor 121 fresh plus five inherited. 1,627 full text, 27 nontext inspected, 217 partial / 1,045,448. Three accepted/29 open.
+
+### Session: 2026-12-01 18:10:13Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- excalidraw_language_picker: independent entry PASS, pinned functions - I-018: executed registry filter and t() with pinned inputs and prod mode. Danish score 100 still absent; exact eu-ES selected Basque but bare eu selected English; stroke read Marra while text color fell back to Text color. Ran actual scoring loop against one translated key vs two English keys; score still 100. A multilingual training host must verify each required control and normalize its chosen language codes deliberately. Not React rendering.
+- flink_watermark_output_order: independent entry PASS, source - I-006: unordered queue creates watermark segments and only emits from current first segment; compare oldest-entry FIFO. Both checked-in queue fixtures demonstrate later callbacks cannot overtake an input watermark. Transfer: two independent product enrichments may return in either order before a reporting boundary; do not infer remote side effects were ordered or that parallel subtasks share this order. Fixtures read, not executed here.
+- flink_timeout_scope: clarification requested - I-007 timerTriggered:513-523 sets timedOut before invoking configurable timeout callback. shouldProcessResultForRetry:572-576 bypasses retries; resultHandler complete:665-675 or exceptional:719-723 still uses first completion CAS. A deferred custom fallback could lose to a late result; expiry itself does not reserve an output. Source interleaving, not a Flink harness run. Asked D to tighten wording before crediting.
+- mysql_temp_table_cleanup: independent entry PASS, source and cross-engine runtime - I-008: MySQL sql_parse.cc:415-439,550-558,3364-3376 treats TRUNCATE differently from explicit temporary CREATE/DROP. Pinned MTR result:413-421 preserves prior marker on rollback. Isolated pinned PostgreSQL 20devel instead rolled back TRUNCATE of TEMP staging: inside txn count 0, after rollback restored 71 and absent invoice 82 (fresh observer confirmed no invoices). Porting a staging helper requires checking its effect on the owning transaction. MTR read, PG experiment run, no live MySQL.
+- integrity: passed - 32 maps/1454 pinned source ranges plus 352 headed-section checks; receipts, three guide hashes, Markdown and whitespace checks passed.
+
+#### Implementation Progress:
+- Added a Debezium decision on generating historical IDs during a chunked backfill. Strengthened existing entries, separating user-visible output, selection rules and transaction effects.
+
+#### Current Focus:
+Check locale admission, async output order and temporary-table transaction boundaries.
+
+#### Next Steps:
+- A zulip--zulip {'path': 'zerver/tests/test_scheduled_messages.py', 'line': 1, 'byte': 0}; B postgres--postgres {'path': 'src/bin/psql/common.c', 'line': 1307, 'byte': 30674}; C debezium--debezium {'path': 'debezium-connector-common/src/main/java/io/debezium/relational/TableSchemaBuilder.java', 'line': 1, 'byte': 0}; D apache--flink {'path': 'flink-streaming-java/src/test/java/org/apache/flink/streaming/api/operators/async/AsyncWaitOperatorTest.java', 'line': 1527, 'byte': 64825}; E excalidraw--excalidraw {'path': 'packages/excalidraw/components/App.tsx', 'spans': [[233231, 241423]]}; F mysql--mysql-server storage/innobase/row/row0sel.cc bytes [165506,169602) of 219007. A: assess reader/retention operations. B: open PostgreSQL and Kafka next ranges. C: test why a new default and old IDs differ. D: distinguish terminal retry state from first completion. E: continue contiguous Excalidraw reading and record language controls. F: separate temp table cleanup from outer scope.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 292 decisions (212 fresh, 80 inherited), at least six materially strengthened inherited entries, no merges claimed. Independent PASS floor 124 fresh plus five inherited; Flink I-007 pending clarification. 1,663 complete text reads, 27 nontext inspected, 219 partial of 1,045,448. Three guides accepted.

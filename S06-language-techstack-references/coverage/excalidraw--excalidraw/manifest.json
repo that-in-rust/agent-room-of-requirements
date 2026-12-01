@@ -37,21 +37,22 @@
     "0023.jsonl",
     "0024.jsonl",
     "0025.jsonl",
-    "0026.jsonl"
+    "0026.jsonl",
+    "0027.jsonl"
   ],
   "counts": {
-    "read": 144,
+    "read": 147,
     "nontext-inspected": 11,
-    "partial": 9,
-    "pending": 1210,
+    "partial": 8,
+    "pending": 1208,
     "blocked": 0
   },
   "next": {
     "path": "packages/excalidraw/components/App.tsx",
     "spans": [
       [
-        223760,
-        231952
+        233231,
+        241423
       ]
     ]
   },
@@ -181,6 +182,10 @@
       "batch": "Shape link generation and navigation; complete integration docs",
       "graph": "Search for onLinkOpen and handleElementLinkClick returned no nodes. Pinned app and example branches read.",
       "limits": "Source contrasts; no browser click, navigation or example build run."
+    },
+    {
+      "batch": "Embedded editor prop docs and frame insertion pointer path",
+      "limits": "Documentation and pointer code read; no new decision or UI run."
     }
   ]
 }

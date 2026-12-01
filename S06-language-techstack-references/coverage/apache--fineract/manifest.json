@@ -10,14 +10,14 @@
   "license": "Apache-2.0 (LICENSE_SOURCE); check individual notices",
   "status": "partial",
   "counts": {
-    "read": 71,
+    "read": 76,
     "nontext-inspected": 0,
-    "partial": 12,
-    "pending": 9222,
+    "partial": 11,
+    "pending": 9218,
     "blocked": 0
   },
   "next": {
-    "path": "integration-tests/src/test/java/org/apache/fineract/integrationtests/WorkingCapitalLoanRecoveryPaymentAccountingTest.java",
+    "path": "fineract-working-capital-loan/src/test/java/org/apache/fineract/portfolio/workingcapitalloan/service/WorkingCapitalLoanAdjustByDeltaReplayTest.java",
     "line": 1,
     "byte": 0
   },

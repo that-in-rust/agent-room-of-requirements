@@ -18,13 +18,14 @@
     "0005.jsonl",
     "0006.jsonl",
     "0007.jsonl",
-    "0008.jsonl"
+    "0008.jsonl",
+    "0009.jsonl"
   ],
   "counts": {
-    "read": 26,
+    "read": 31,
     "nontext-inspected": 0,
     "partial": 3,
-    "pending": 11437,
+    "pending": 11432,
     "blocked": 0
   },
   "next": {
@@ -73,6 +74,11 @@
     {
       "batch": "Strengthened I-005 in place: source interleaving, not a Java test; candidate selected before synchronized removal and returned even if storage changed. Rechecked AbstractFlashMapManager.java lines 90-121 [2788,3688) within existing whole-file receipt. Closed RequestContextUtils and RedirectView gaps.",
       "limits": "No tests run; no proof of delivery or simultaneous request result from execution."
+    },
+    {
+      "batch": "Focused upstream rollback matching, interceptor cleanup, and flash map tests",
+      "run": "JDK 21.0.12; pinned tested classes and servlet test fixtures; javac/JUnit Platform 6.1.2, AssertJ 3.27.7, Mockito 5.25.0, supporting Spring 7.1.0 jars. 14 RollbackRuleAttributeTests, 6 HandlerExecutionChainTests, 8 FlashMapTests and 15 FlashMapManagerTests passed; selective archive /tmp/s06-e-spring.O9PLYDaz",
+      "limits": "No full Gradle build, live JDBC, servlet container, browser round-trip or overlapping-request execution. Coverage spans represent reading, not automatic credit for compiled files."
     }
   ]
 }

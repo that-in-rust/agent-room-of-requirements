@@ -17,50 +17,53 @@
     "0005.jsonl",
     "0006.jsonl",
     "0007.jsonl",
-    "0008.jsonl"
+    "0008.jsonl",
+    "0009.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 29,
+    "read": 34,
     "nontext-inspected": 0,
-    "partial": 10,
-    "pending": 6720,
+    "partial": 11,
+    "pending": 6714,
     "blocked": 0
   },
   "next": "spark/v3.5/spark/src/main/java/org/apache/iceberg/spark/source/SparkPositionDeltaWrite.java bytes [21208,25304) of 32344.",
   "latest_batch": {
-    "core/src/main/java/org/apache/iceberg/FastAppend.java": [
+    "core/src/main/java/org/apache/iceberg/util/Exceptions.java": [
       [
         0,
-        7645
+        1694
       ]
     ],
-    "api/src/main/java/org/apache/iceberg/AppendFiles.java": [
+    "api/src/main/java/org/apache/iceberg/util/ExceptionUtil.java": [
       [
         0,
-        2700
+        4568
       ]
     ],
-    "core/src/test/java/org/apache/iceberg/TestFastAppend.java": [
+    "api/src/test/java/org/apache/iceberg/util/TestExceptionUtil.java": [
       [
         0,
-        25298
+        5571
       ]
     ],
-    "core/src/main/java/org/apache/iceberg/SnapshotProducer.java": [
-      [
-        22415,
-        23867
-      ],
-      [
-        25500,
-        25805
-      ]
-    ],
-    "core/src/main/java/org/apache/iceberg/BaseTable.java": [
+    "api/src/main/java/org/apache/iceberg/exceptions/RuntimeIOException.java": [
       [
         0,
-        8126
+        1494
+      ]
+    ],
+    "settings.gradle": [
+      [
+        0,
+        7906
+      ]
+    ],
+    "gradle/wrapper/gradle-wrapper.properties": [
+      [
+        0,
+        340
       ]
     ]
   },

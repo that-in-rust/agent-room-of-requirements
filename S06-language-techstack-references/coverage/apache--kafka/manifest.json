@@ -17,17 +17,18 @@
     "0003.jsonl",
     "0004.jsonl",
     "0005.jsonl",
-    "0006.jsonl"
+    "0006.jsonl",
+    "0007.jsonl"
   ],
   "counts": {
-    "read": 27,
+    "read": 33,
     "nontext-inspected": 0,
     "partial": 8,
-    "pending": 7651,
+    "pending": 7645,
     "blocked": 0
   },
   "cursor": {
-    "path": "streams/src/main/java/org/apache/kafka/streams/kstream/internals/KTableKTableJoinMerger.java",
+    "path": "streams/src/main/java/org/apache/kafka/streams/state/internals/KeyValueStoreWrapper.java",
     "line": 1,
     "byte": 0
   },
