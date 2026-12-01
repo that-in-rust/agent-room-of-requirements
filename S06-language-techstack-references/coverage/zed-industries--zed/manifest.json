@@ -13,14 +13,14 @@
   "missing_receipt": "pending",
   "cursor": {
     "path": "crates/editor/src/editor.rs",
-    "line": 11414,
-    "byte": 423443
+    "line": 11530,
+    "byte": 427396
   },
   "totals": {
-    "read": 10,
-    "partial": 15,
-    "pending": 4378,
-    "nontext-inspected": 1,
+    "read": 13,
+    "partial": 13,
+    "pending": 4376,
+    "nontext-inspected": 2,
     "blocked": 0
   }
 }

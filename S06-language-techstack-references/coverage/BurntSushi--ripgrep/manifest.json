@@ -39,17 +39,20 @@
     "0023.jsonl",
     "0024.jsonl",
     "0025.jsonl",
-    "0026.jsonl"
+    "0026.jsonl",
+    "0027.jsonl",
+    "0028.jsonl",
+    "0029.jsonl"
   ],
   "counts": {
-    "read": 139,
+    "read": 207,
     "nontext-inspected": 10,
     "partial": 0,
-    "pending": 82,
+    "pending": 14,
     "blocked": 0
   },
   "cursor": {
-    "path": "benchsuite/benchsuite",
+    "path": "crates/core/flags/doc/help.rs",
     "line": 1,
     "byte": 0
   },

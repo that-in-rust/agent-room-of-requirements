@@ -14,64 +14,93 @@
     "0002.jsonl",
     "0003.jsonl",
     "0004.jsonl",
-    "0005.jsonl"
+    "0005.jsonl",
+    "0006.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 11,
+    "read": 20,
     "nontext-inspected": 0,
-    "partial": 9,
-    "pending": 6739,
+    "partial": 11,
+    "pending": 6728,
     "blocked": 0
   },
-  "next": "core/src/test/java/org/apache/iceberg/rest/TestRESTCatalog.java bytes [130468,134564) of 171978.",
+  "next": "data/src/test/java/org/apache/iceberg/io/TestPartitioningWriters.java bytes [5805,9901) of 34261.",
   "latest_batch": {
-    "core/src/main/java/org/apache/iceberg/rest/RESTSessionCatalog.java": [
+    "core/src/main/java/org/apache/iceberg/io/PartitioningWriter.java": [
       [
-        58121,
-        59055
+        0,
+        2105
       ]
     ],
-    "core/src/test/java/org/apache/iceberg/rest/TestRESTCatalog.java": [
+    "core/src/main/java/org/apache/iceberg/io/ClusteredWriter.java": [
       [
-        91145,
-        95417
+        0,
+        4970
+      ]
+    ],
+    "core/src/main/java/org/apache/iceberg/io/FanoutWriter.java": [
+      [
+        0,
+        3483
+      ]
+    ],
+    "core/src/main/java/org/apache/iceberg/io/ClusteredDataWriter.java": [
+      [
+        0,
+        2350
+      ]
+    ],
+    "core/src/main/java/org/apache/iceberg/io/FanoutDataWriter.java": [
+      [
+        0,
+        2320
+      ]
+    ],
+    "core/src/main/java/org/apache/iceberg/io/RollingDataWriter.java": [
+      [
+        0,
+        2203
+      ]
+    ],
+    "core/src/main/java/org/apache/iceberg/io/RollingFileWriter.java": [
+      [
+        0,
+        4965
+      ]
+    ],
+    "spark/v3.5/spark/src/main/java/org/apache/iceberg/spark/source/SparkWrite.java": [
+      [
+        24365,
+        25202
       ],
       [
-        126372,
-        130468
+        26514,
+        28368
       ]
     ],
-    "core/src/main/java/org/apache/iceberg/catalog/TableCommit.java": [
+    "data/src/test/java/org/apache/iceberg/io/TestPartitioningWriters.java": [
+      [
+        3087,
+        5805
+      ],
+      [
+        21177,
+        22797
+      ]
+    ],
+    "data/src/test/java/org/apache/iceberg/io/TestRollingFileWriters.java": [
       [
         0,
-        3040
+        8165
       ]
     ],
-    "core/src/main/java/org/apache/iceberg/rest/requests/CommitTransactionRequest.java": [
+    "spark/v3.5/spark/src/test/java/org/apache/iceberg/spark/source/TestSparkPartitioningWriters.java": [
       [
         0,
-        1846
-      ]
-    ],
-    "core/src/test/java/org/apache/iceberg/rest/RESTCatalogAdapter.java": [
-      [
-        21076,
-        22524
-      ]
-    ],
-    "core/src/main/java/org/apache/iceberg/rest/RESTCatalog.java": [
-      [
-        9589,
-        9906
-      ]
-    ],
-    "open-api/rest-catalog-open-api.yaml": [
-      [
-        62091,
-        64148
+        2589
       ]
     ]
   },
-  "open_question": "Which pinned server implementation, if any, enforces atomic multi-table publication after validation, rather than the sequential test adapter?"
+  "open_question": "Does the same spec/partition grouping rule suffice for position deletes, or is there an additional ordering or granularity requirement within each group? Multi-table server atomicity from 0005 remains open."
 }

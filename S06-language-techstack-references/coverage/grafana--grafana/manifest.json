@@ -23,21 +23,23 @@
     "0008.jsonl",
     "0009.jsonl",
     "0010.jsonl",
-    "0011.jsonl"
+    "0011.jsonl",
+    "0012.jsonl",
+    "0013.jsonl"
   ],
   "counts": {
-    "read": 48,
+    "read": 58,
     "nontext-inspected": 0,
     "partial": 0,
-    "pending": 25273,
+    "pending": 25263,
     "blocked": 0
   },
   "next": {
-    "path": "pkg/services/ngalert/schedule/recording_rule_series.go",
+    "path": "packages/grafana-data/src/transformations/transformDataFrame.test.ts",
     "spans": [
       [
         0,
-        3637
+        8192
       ]
     ]
   },
@@ -106,6 +108,15 @@
     {
       "batch": "Completed remaining three tracked files in pkg/services/ngalert/writer at this pin. No guide edit or new ID.",
       "limits": "Remote-write tests use fake clients, not an actual backend; no test execution or wider scheduler acceptance."
+    },
+    {
+      "batch": "I-009: keep an unrelated lookup for a later join vs require every input for this inner join. Finished recording_rule_series.go and join core/editor pair.",
+      "graph": "33 graph files vs 25,321 tracked paths. Transformer lookup and inbound trace missed; pinned editor, transformer, core and transformDataFrame fixtures verified directly.",
+      "limits": "Fixture values are in-memory frames, not a live datasource or browser. No tests run."
+    },
+    {
+      "batch": "I-009 clarified returned keyless frame vs absent frame. Completed both join fixture files and outer pipeline implementation.",
+      "limits": "No live or rendered panel verification. Counts describe the pinned census only."
     }
   ]
 }

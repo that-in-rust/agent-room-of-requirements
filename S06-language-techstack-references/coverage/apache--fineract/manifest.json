@@ -10,14 +10,14 @@
   "license": "Apache-2.0 (LICENSE_SOURCE); check individual notices",
   "status": "partial",
   "counts": {
-    "read": 59,
+    "read": 63,
     "nontext-inspected": 0,
-    "partial": 7,
-    "pending": 9239,
+    "partial": 8,
+    "pending": 9234,
     "blocked": 0
   },
   "next": {
-    "path": "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloan/domain/WorkingCapitalLoanBalance.java",
+    "path": "fineract-working-capital-loan/src/test/java/org/apache/fineract/portfolio/workingcapitalloan/service/WorkingCapitalLoanRecoveryPaymentWriteServiceTest.java",
     "line": 1,
     "byte": 0
   },

@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 17:38:12Z
+- Updated: 2026-12-01 17:41:49Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1548,3 +1548,27 @@ Audit remaining source-reading work and narrow the fold-relocation guarantee.
 
 #### Performance/Metrics:
 - 243 written; 163 genuinely new; at least six inherited decisions strengthened; no merges claimed. 97 distinct fresh entries independently checked plus four inherited; Zed I-008 follow-up pending. 1,257 fully read text files, 21 nontext inspected, 199 partial of 1,045,448 paths. 2/32 guides accepted.
+
+### Session: 2026-12-01 17:41:49Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- node_writev_acknowledged_offsets: passed, independently - I-006 pinned Node f2d935671c: read batch reservation in streams.js:511-552 and ran its exact writevAll function in a Node VM with an instrumented backend. Three four-byte parts at position 5, acknowledgements 3,4,5: suffixes dEFGHijkl, Hijkl at 8 and 12, cumulative 12. EAGAIN,3,9 retried at 5,5,8; six zero acknowledgements returned writev failed at 5. Deterministic helper check, not a Node core suite or OS test.
+- zed_overlap_owner_rereview: passed, independently - I-008: reread immutable fold.rs:924-940,1097-1116 against revised guide and prior independent 48-byte ASCII relocation simulation. The guide distinguishes overlapping samples, absent suffix vs later duplicate, and a disjoint control, and explicitly does not claim live editor reproduction. Fresh review credit now granted.
+- checkpoint_integrity: passed - Verified 32 maps, 1161 source ranges, 341 additional headed-section range references, inventory receipts, both accepted guide hashes, whitespace, and library checker.
+
+#### Implementation Progress:
+- Six new decisions address shell suggestions, implicit form submission, recovery after loan write-off, interleaved partition writes, replay versus display output, and multi-lookup joins. Zed overlap corrected without adding an ID.
+
+#### Current Focus:
+Verify short-write recovery and the corrected editor relocation rule.
+
+#### Next Steps:
+- A LadybirdBrowser--ladybird {'path': 'Libraries/LibWeb/Rust/src/html/form_submission.rs', 'line': 1, 'byte': 0}; B BurntSushi--ripgrep {'path': 'crates/core/flags/doc/help.rs', 'line': 1, 'byte': 0}; C apache--fineract {'path': 'fineract-working-capital-loan/src/test/java/org/apache/fineract/portfolio/workingcapitalloan/service/WorkingCapitalLoanRecoveryPaymentWriteServiceTest.java', 'line': 1, 'byte': 0}; D vendurehq--vendure {'path': 'packages/core/e2e/order-changed-price-handling.e2e-spec.ts', 'line': 1, 'byte': 0}; E grafana--grafana {'path': 'packages/grafana-data/src/transformations/transformDataFrame.test.ts', 'spans': [[0, 8192]]}; F apache--iceberg data/src/test/java/org/apache/iceberg/io/TestPartitioningWriters.java bytes [5805,9901) of 34261. A: does the disabled default button suppress implicit submission? B: finish residual ripgrep files. C: audit all ripgrep IDs through I-016 and final blob, then Fineract. D: which retries keep the current batch position? E: test which joins are allowed to omit inputs. F: what does partition clustering require of the input stream?
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 249 written, 169 genuinely new, 80 inherited; at least six inherited strengthened, no mergers claimed. 99 distinct fresh plus four inherited independently checked. 1,365 whole text files, 22 nontext inspected, 197 partial / 1,045,448 frozen paths. 2/32 guides accepted.

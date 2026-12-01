@@ -1,0 +1,2 @@
+{"path":"crates/auto_update_ui/Cargo.toml","mode":"100644","type":"blob","oid":"3bc8a42983e052c1250ff6536412c230d96bcaca","size":723,"spans":[[0,723]],"status":"read","note":"Crate manifest binds UI to update engine and workspace; library tests/doctests disabled here."}
+{"path":"crates/auto_update_ui/LICENSE-GPL","mode":"120000","type":"blob","oid":"89e542f750cd3860a0598eff0dc34b56d7336dc4","size":17,"spans":[[0,17]],"status":"nontext-inspected","note":"Target bytes spell ../../LICENSE-GPL; inspected stored link without following."}
