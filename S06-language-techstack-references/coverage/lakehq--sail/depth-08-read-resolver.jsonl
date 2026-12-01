@@ -1,0 +1,1 @@
+{"path":"crates/sail-data-source/src/reuse.rs","mode":"100644","type":"blob","oid":"244fdd213a98ca1d80bc7a22add40e8e97b67e19","size":3009,"spans":[[0,3009]],"status":"read","note":"Reuse checks unwrap rename providers; Python and stream sources excluded; unit fixture contrasts raw/renamed Python and EmptyTable."}

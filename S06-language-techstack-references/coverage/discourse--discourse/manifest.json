@@ -12,21 +12,22 @@
   "spans_unit": "zero-based half-open blob bytes",
   "shards": [
     "0001.jsonl",
-    "0002.jsonl"
+    "0002.jsonl",
+    "0003.jsonl"
   ],
   "counts": {
-    "read": 9,
+    "read": 14,
     "nontext-inspected": 0,
     "partial": 0,
-    "pending": 28660,
+    "pending": 28655,
     "blocked": 0
   },
   "next": {
-    "path": "spec/models/topic_timer_spec.rb",
+    "path": "spec/lib/topic_publisher_spec.rb",
     "spans": [
       [
         0,
-        7339
+        2338
       ]
     ]
   },
@@ -39,6 +40,11 @@
     {
       "batch": "Close TopicTimer and distinguish legacy dispatch",
       "limits": "Read source/fixtures only. No new decision."
+    },
+    {
+      "batch": "I-003: retire a publication timer with its database effect, contrast destination tag rejection and same-category success.",
+      "graph": "Exact TopicPublisher graph search empty; checked dynamic timer worker and publisher directly at pin.",
+      "limits": "Read Ruby assertions, no DB or queue run; no atomicity claim for bus delivery."
     }
   ]
 }

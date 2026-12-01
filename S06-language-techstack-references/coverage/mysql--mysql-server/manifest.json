@@ -11,72 +11,47 @@
   "status": "partial",
   "shards": [
     "0001.jsonl",
-    "0002.jsonl"
+    "0002.jsonl",
+    "0003.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
     "read": 2,
     "nontext-inspected": 0,
-    "partial": 7,
-    "pending": 61061,
+    "partial": 11,
+    "pending": 61057,
     "blocked": 0
   },
   "next": "storage/innobase/trx/trx0roll.cc bytes [15610,19706) of 37997.",
   "latest_batch": {
-    "sql/transaction.cc": [
+    "sql/item_gtid_func.cc": [
       [
-        24883,
-        26986
+        1763,
+        4746
       ]
     ],
-    "sql/handler.cc": [
+    "sql/rpl_gtid_state.cc": [
       [
-        88134,
-        89715
+        10248,
+        15023
       ]
     ],
-    "storage/innobase/handler/ha_innodb.cc": [
-      [
-        199125,
-        199590
-      ],
-      [
-        226805,
-        228687
-      ]
-    ],
-    "storage/innobase/trx/trx0trx.cc": [
-      [
-        78559,
-        82655
-      ]
-    ],
-    "storage/innobase/trx/trx0roll.cc": [
-      [
-        12452,
-        15610
-      ]
-    ],
-    "mysql-test/suite/innodb/t/temp_table_savepoint.test": [
+    "mysql-test/suite/rpl_gtid/t/rpl_wait_for_executed_gtid_set.test": [
       [
         0,
-        3014
+        7440
       ],
       [
-        6042,
-        9218
+        23361,
+        24887
       ]
     ],
-    "mysql-test/suite/innodb/r/temp_table_savepoint.result": [
+    "mysql-test/suite/rpl_gtid/r/rpl_wait_for_executed_gtid_set.result": [
       [
-        0,
-        2685
-      ],
-      [
-        3993,
-        6851
+        24320,
+        25740
       ]
     ]
   },
-  "open_question": "Which participating engines remain eligible to veto release when first enlisted after the savepoint?"
+  "open_question": "Which commit-side publication wakes a source waiter, and when is that publication visible relative to a reader's existing read view?"
 }

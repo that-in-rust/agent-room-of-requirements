@@ -1,0 +1,1 @@
+{"path":"tests/functional/defer_state/test_run_results_state.py","mode":"100644","type":"blob","oid":"6d7e5ae3d613a3f4600e7e36691f79fe7c150f35","size":17503,"spans":[[0,17503]],"status":"read","note":"Functional fixtures discriminate artifact statuses, descendants added by +, skipped-only rerun against prior relation, and combined modified/error/fail selectors."}

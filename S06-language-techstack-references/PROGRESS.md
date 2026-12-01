@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 17:01:36Z
+- Updated: 2026-12-01 17:04:29Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1201,7 +1201,7 @@ Differentiate a match from a complete scan; deepen application and infrastructur
 #### Current Phase: Green
 
 #### Tests Written:
-- hyper_independent_acceptance: whole-guide ACCEPT - B inspected all seven decisions, transferred them to unfamiliar scenarios and checked architecture separately: transport ownership, the caller driving progress, HTTP/1 connection reuse versus HTTP/2 stream scheduling. A restored no unread frames, changed no accepted guide text and recorded B in the manifest. Validated staged guide blob 40ce5942784953ff255af04f8cc08d4752c17fa5, upstream aae34e972239d1c960a1f746bdca5eaf1bb5f0ec, all 140 text paths and the one inspected symlink against Git. No duplicate or missing paths. Seven trailer tests previously ran; not the whole Hyper suite.
+- hyper_independent_acceptance: whole-guide ACCEPT - B inspected all seven decisions, transferred them to unfamiliar scenarios and checked architecture separately: transport ownership, the caller driving progress, HTTP/1 connection reuse versus HTTP/2 stream scheduling. Owner A recorded B’s verdict in the manifest without changing the reviewed guide. Validated staged guide blob 40ce5942784953ff255af04f8cc08d4752c17fa5, upstream aae34e972239d1c960a1f746bdca5eaf1bb5f0ec, all 140 text paths and the one inspected symlink against Git. No duplicate or missing paths. Seven trailer tests previously ran; not the whole Hyper suite.
 - hyper_entry_accounting: 5 additional fresh PASS - I-001 (inherited): abandoning a preview body does not immediately make the connection reusable. I-002 (already credited): drain the accepted exchange. I-003: carry unread bytes on handoff. I-004: resubmit an intact returned job, not an uncertain in-flight one. I-005: cap an unknown-size upload during collection. I-006: a data-only client can miss trailer metadata; mandatory checks require access to trailers. I-007: reserve shared send credit for available bytes, not an idle producer. B checked each against pinned evidence; only I-003–007 add to unique fresh verdicts.
 - new_independent_transfers: 2 PASS - SQLite I-012: a lesson preview can separate the next statement without being able to certify it will execute. Pinned CLI extracted SELECT FROM; but rejected it at parse time. Verbatim fixture cases 420/430/440 passed 3/3. The 23 cases passed without the unsupported setup directive, while the unmodified file reported 23/0 alongside a preliminary unknown-mode diagnostic: not a clean whole-file run. Linux I-004: per-open-file cursor lets two independent consumers observe a replication worker error, but repeated checks cannot reconstruct history. syncfs fs/sync.c:162 and dup fs/file.c:1635-1645 imply duplicated descriptors share one cursor; zero means no new observation, not repair. KUnit expectations read, not run.
 - receipt_repair_and_checks: passed after repair - Three Ladybird staged spans initially had null starts. A verified the full reads ([0,16452), [0,1394), [0,455)), recorded full receipts and reconciled counts; no partial or missing range was promoted by inference. Reran all 32 manifest/path/OID/size/span checks, fresh anchors and accepted blobs; 656 architecture/journey and 337 numbered entry line ranges valid. Library and staged whitespace passed.
@@ -1220,3 +1220,27 @@ Second accepted guide: Hyper. Record verified SQL-statement and error-observer b
 
 #### Performance/Metrics:
 - 178 written (80 inherited + 98 new); at least six established entries strengthened and zero mergers claimed. 60 unique fresh decisions independently checked, plus two inherited decisions explicitly reviewed (bytes and Hyper I-001). 720 complete text, 12 nontext, 125 partial of 1,045,448. Two whole guides accepted: bytes and Hyper. Other 30 remain open.
+
+### Session: 2026-12-01 17:04:29Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- delivery_and_publication_reviews: 2 new entry PASS - Metabase I-003: a print-and-post dispatcher can emit three fulfillment notices to one destination. Replaying the run duplicates completed sends. The actual message send owns retry; rendering and the whole run do not. The two failure rows intentionally omit recipients and cannot reconstruct message identity from the handler ID alone (send_test.clj:276-298). Discourse I-003: archive publication changes visibility, history and timer together; a rejected destination rolls back earlier timestamp changes. A draft already in the right folder still needs publication. An external index notification needs its own result; even the category auto-close follow-up lies outside the publication block. Checked job, nested transaction, publisher, failure and same-destination controls. Rails and Clojure fixtures read, not run.
+- pinned_ripgrep_config_and_sort: 3 passed - On the same pinned archive, isolated rustc 1.96, cargo +1.96.0 test --locked --offline --test integration -- f196_persistent_config f263_sort_files. The config, forward path and reverse path cases all passed; 374 filtered. Together with the disjoint earlier run, 32 distinct integration tests passed, not the entire suite, a sorting benchmark or a new pattern.
+- published_integrity: passed - 106 new entries reachable; 32 maps, 702 architecture/journey and 337 numbered ranges checked. Accepted bytes and Hyper hashes/coverage still match. Staged paths, manifests, frozen OIDs, byte sizes, half-open spans, library and whitespace passed.
+
+#### Implementation Progress:
+- Eight new decisions: Discourse publication completion; Formbricks retries for optional work; Sail view ownership; Metabase per-message retries; MySQL waited-for checkpoint rechecks; Collector missing vs empty settings; Vendure stock availability vs reservation; Zulip expiry by delivery promise. Removed an unrelated phrase in the previous Hyper review summary; no change to its verdict.
+
+#### Current Focus:
+When partially successful jobs fail, determine which effect has committed and what unit can be repeated safely.
+
+#### Next Steps:
+- A metabase--metabase {'path': 'src/metabase/notification/send.clj', 'line': 136, 'byte': 6731}; B postgres--postgres {'path': 'src/backend/executor/execIndexing.c', 'line': 1111, 'byte': 36965}; C lakehq--sail {'path': 'crates/sail-plan/src/resolver/query/cte.rs', 'line': 1, 'byte': 0}; D vendurehq--vendure {'path': 'packages/core/src/config/catalog/default-stock-location-strategy.spec.ts', 'line': 193, 'byte': 8585}; E discourse--discourse {'path': 'spec/lib/topic_publisher_spec.rb', 'spans': [[0, 2338]]}; F mysql--mysql-server storage/innobase/trx/trx0roll.cc bytes [15610,19706) of 37997. A checks what identifies a retryable delivery; B expands PostgreSQL and Kafka; C traces private/global view name resolution; D continues stock allocation; E checks publication effects outside the transaction; F continues undo and replication observation.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 186 written; 106 new vs 80 inherited; at least six established entries strengthened; no merged IDs claimed. 62 distinct fresh decisions independently checked plus two inherited. 757 complete text, 12 nontext, 137 partial among 1,045,448 pinned paths. Two accepted guides, 30 open.

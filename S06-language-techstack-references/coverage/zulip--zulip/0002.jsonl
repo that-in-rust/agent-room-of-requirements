@@ -1,0 +1,1 @@
+{"path":"zerver/tests/test_reminders.py","mode":"100644","type":"blob","oid":"16b9824aa90fd86855a535deb1f7a488992bb48d","size":32391,"spans":[[14701,16245]],"status":"partial","note":"Frozen clock one minute past cutoff; reminder worker stores delivered ID, test verifies actual message content and late send time."}

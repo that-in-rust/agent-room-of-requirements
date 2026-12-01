@@ -18,8 +18,8 @@
   "receipt_convention": "Unique paths across JSONL shards. Spans are zero-based half-open pinned blob byte offsets. Missing paths are pending.",
   "next_read": {
     "path": "core/partitions/src/iggy_partition/tests/offset_storage.rs",
-    "line": 126,
-    "byte": 4563
+    "line": 261,
+    "byte": 9708
   },
   "last_shard": "0004.jsonl"
 }

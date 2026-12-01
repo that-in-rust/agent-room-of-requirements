@@ -13,52 +13,85 @@
     "0001.jsonl",
     "0002.jsonl",
     "0003.jsonl",
-    "0004.jsonl"
+    "0004.jsonl",
+    "0005.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 20,
+    "read": 30,
     "nontext-inspected": 0,
-    "partial": 1,
-    "pending": 2965,
+    "partial": 2,
+    "pending": 2954,
     "blocked": 0
   },
   "next": "service/internal/graph/graph_update_test.go bytes [0,4096) of 41035.",
   "latest_batch": {
-    "service/internal/graph/graph.go": [
+    "confmap/provider/envprovider/README.md": [
       [
         0,
-        11647
-      ],
-      [
-        13894,
-        29866
+        2037
       ]
     ],
-    "service/internal/graph/graph_update.go": [
+    "confmap/provider/envprovider/metadata.yaml": [
       [
         0,
-        12787
+        202
       ]
     ],
-    "service/internal/graph/graph_update_test.go": [
+    "confmap/provider/envprovider/provider.go": [
       [
-        12913,
-        13759
-      ],
+        0,
+        2822
+      ]
+    ],
+    "confmap/provider/envprovider/provider_test.go": [
       [
-        15289,
-        17576
-      ],
+        0,
+        6473
+      ]
+    ],
+    "confmap/provider/envprovider/Makefile": [
       [
-        27516,
-        29374
-      ],
+        0,
+        33
+      ]
+    ],
+    "confmap/provider/envprovider/go.mod": [
       [
-        37261,
-        39609
+        0,
+        1016
+      ]
+    ],
+    "confmap/provider/envprovider/generated_package_test.go": [
+      [
+        0,
+        170
+      ]
+    ],
+    "confmap/provider/envprovider/go.sum": [
+      [
+        0,
+        2241
+      ]
+    ],
+    "confmap/expand.go": [
+      [
+        0,
+        6698
+      ]
+    ],
+    "confmap/internal/expand.go": [
+      [
+        0,
+        636
+      ]
+    ],
+    "confmap/resolver.go": [
+      [
+        9352,
+        9640
       ]
     ]
   },
-  "open_question": "Which shutdown and start failures leave an already-mutated graph for the service caller to discard?"
+  "open_question": "Which decoder hook selects the original representation for a string destination rather than coercing a typed scalar?"
 }
