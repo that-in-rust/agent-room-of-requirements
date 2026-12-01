@@ -19,21 +19,22 @@
     "0004.jsonl",
     "0005.jsonl",
     "0006.jsonl",
-    "0007.jsonl"
+    "0007.jsonl",
+    "0008.jsonl"
   ],
   "counts": {
-    "read": 39,
+    "read": 41,
     "nontext-inspected": 0,
     "partial": 0,
-    "pending": 25282,
+    "pending": 25280,
     "blocked": 0
   },
   "next": {
-    "path": "pkg/services/ngalert/schedule/recording_rule_stale_failure.go",
+    "path": "pkg/services/ngalert/writer/datasourcewriter.go",
     "spans": [
       [
         0,
-        1265
+        8192
       ]
     ]
   },
@@ -83,6 +84,11 @@
       "batch": "Classic frontend annotation replay",
       "graph": "Query runner search returned zero; checked refresh subscription, both worker predicates, capture, replay and fixtures in pinned source.",
       "limits": "Not a guarantee of complete capture or of behavior in dashboard-scene. Tests not run."
+    },
+    {
+      "batch": "Marker failure classification and counter units; continues I-004, no new decision.",
+      "graph": "markerFailureReason resolved at lines 22-43; recording_rule.go:475-485 reads missing cardinality and untracks.",
+      "limits": "Integration fixture covers marker HTTP writes only; not run."
     }
   ]
 }

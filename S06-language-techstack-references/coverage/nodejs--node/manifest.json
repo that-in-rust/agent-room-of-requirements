@@ -12,15 +12,15 @@
   "missing_receipt": "pending",
   "license": "See pinned LICENSE in I-001; license not reread in this journey.",
   "totals": {
-    "read": 5,
-    "partial": 6,
-    "pending": 57235,
+    "read": 9,
+    "partial": 5,
+    "pending": 57232,
     "nontext-inspected": 0,
     "blocked": 0
   },
   "cursor": {
-    "path": "lib/internal/main/worker_thread.js",
-    "line": 166,
-    "byte": 4886
+    "path": "lib/internal/worker.js",
+    "line": 493,
+    "byte": 14384
   }
 }

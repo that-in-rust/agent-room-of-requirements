@@ -12,15 +12,15 @@
   "missing_receipt": "pending",
   "license": "FSL-1.1-Apache-2.0 per inherited guide; license not reread in this journey.",
   "totals": {
-    "read": 10,
+    "read": 11,
     "partial": 3,
-    "pending": 23442,
+    "pending": 23441,
     "nontext-inspected": 0,
     "blocked": 0
   },
   "cursor": {
-    "path": "tests/sentry/monitors/clock_tasks/test_check_timeout.py",
-    "line": 1,
-    "byte": 0
+    "path": "src/sentry/monitors/consumers/monitor_consumer.py",
+    "line": 1341,
+    "byte": 51672
   }
 }

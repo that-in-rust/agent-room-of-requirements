@@ -28,21 +28,22 @@
     "0014.jsonl",
     "0015.jsonl",
     "0016.jsonl",
-    "0017.jsonl"
+    "0017.jsonl",
+    "0018.jsonl"
   ],
   "counts": {
-    "read": 97,
+    "read": 99,
     "nontext-inspected": 6,
     "partial": 2,
-    "pending": 1269,
+    "pending": 1267,
     "blocked": 0
   },
   "next": {
     "path": "packages/excalidraw/components/App.tsx",
     "spans": [
       [
-        139821,
-        148013
+        168870,
+        176399
       ]
     ]
   },
@@ -116,6 +117,16 @@
       "batch": "Autoshape recognition versus relationship creation",
       "graph": "Recognition and draw-shape search returned zero; pinned classifier, finalize action, editor delegate and both fixture suites read directly.",
       "limits": "Synthetic pointer sequences and shape fixtures; no pen hardware, benchmark or tests run."
+    },
+    {
+      "batch": "I-015: visual snapshot publication versus document ownership; advanced App.tsx contiguous coverage through line 4580.",
+      "graph": "Exact copyElementRenderOverrides and broader render override symbol queries returned zero; pinned setter and mounted imperative caller recovered directly.",
+      "limits": "Test assertions read, not run; isolated SVG comparison is not a claim about all export formats."
+    },
+    {
+      "batch": "Closed 42,612-byte renderOverrides.test.tsx and joined App touch, paste, file, document update, and preview setter ranges. No new ID.",
+      "graph": "Same pinned setter and update path as I-015.",
+      "limits": "JSDOM uses a mock bounding rectangle, not a browser layout test run."
     }
   ]
 }

@@ -19,54 +19,37 @@
     "0007.jsonl",
     "0008.jsonl",
     "0009.jsonl",
-    "0010.jsonl"
+    "0010.jsonl",
+    "0011.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 26,
+    "read": 28,
     "nontext-inspected": 2,
-    "partial": 7,
-    "pending": 2293,
+    "partial": 8,
+    "pending": 2290,
     "blocked": 0
   },
-  "next": "src/trigger.c bytes [16015,20111) of 56935.",
+  "next": "src/trigger.c bytes [16015,20111) of 56935 (previous census cursor retained).",
   "latest_batch": {
-    "test/trigger1.test": [
+    "src/complete.c": [
       [
         0,
-        19513
-      ],
-      [
-        20542,
-        24442
+        12269
       ]
     ],
-    "src/insert.c": [
-      [
-        36125,
-        36646
-      ]
-    ],
-    "src/trigger.c": [
+    "test/complete_sql.sql": [
       [
         0,
-        14884
-      ],
-      [
-        14884,
-        16015
-      ],
-      [
-        28458,
-        31087
+        3642
       ]
     ],
-    "src/prepare.c": [
+    "src/shell.c.in": [
       [
-        5190,
-        6215
+        44283,
+        45403
       ]
     ]
   },
-  "open_question": "If an attached target is replaced by a database with the same alias and table name, which schema reload actually binds the TEMP trigger? The detach-and-drop fixture does not establish rebinding."
+  "open_question": "When a lookup fails after reattaching a database, which schema reparse binds or rejects a surviving TEMP trigger?"
 }

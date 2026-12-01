@@ -9,13 +9,13 @@
   "tree": "ignore-repos/.s06-trees/LadybirdBrowser--ladybird/0c63934064ea5e321960e82692107c95ca7afc78/tree.nul",
   "status": "partial",
   "receipt_convention": "Unique paths across JSONL shards, half-open byte spans in pinned blobs; absent rows are pending.",
-  "text_read": 3,
-  "partial_paths": 2,
-  "pending": 54071,
-  "last_shard": "0001.jsonl",
+  "text_read": 6,
+  "partial_paths": 3,
+  "pending": 54067,
+  "last_shard": "0002.jsonl",
   "next_read": {
-    "path": "Libraries/LibWeb/HTML/EventLoop/EventLoop.cpp",
-    "line": 1113,
-    "byte": 58953
+    "path": "Libraries/LibWeb/Rust/src/dom/element_steps.rs",
+    "line": 447,
+    "byte": 19998
   }
 }

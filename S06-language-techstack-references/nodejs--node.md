@@ -4,6 +4,7 @@
 
 | Task | Decision | When the alternative wins |
 | --- | --- | --- |
+| Decide when a worker can accept application jobs | [I-005](#journey-admit-a-worker-to-the-ready-pool) | Use online alone only to measure thread startup; wait for an application acknowledgement when routing depends on successful initialization. |
 | Give new workers a shared set of startup defaults | [I-004](#journey-configure-a-worker-before-it-starts) | When existing workers must adopt a revision, send it explicitly and wait for acknowledgment. |
 | Read a body after the transport reports closed | [I-003](#journey-finish-reading-after-the-protocol-closes) | Without end-of-input or with another observed side unfinished at close, report truncation. |
 | Transfer data across stages that should fail together | [I-001](#i-001-give-the-pipeline-ownership-of-the-transfer) | Keep lifecycle control when a destination must remain usable after upstream failure. |
@@ -34,6 +35,12 @@ The [paired fixture](https://github.com/nodejs/node/blob/f2d935671c6b65337d66bb9
 Suppose a pool starts one worker with batch size 64, then changes the default to 16. A newly created worker can see 16; the first does not learn of the change from another lookup of that key. Its own children inherit from *its* map. The [pinned fixture](https://github.com/nodejs/node/blob/f2d935671c6b65337d66bb920384c15adabd5b4b/test/parallel/test-worker-environmentdata.js#L16-L35) deletes one key before construction and another afterwards; the child lacks only the first, then spawns a descendant. Read, not run. In a separate executed check on **Node v24.9.0**, the parent set an ordinary object, created a worker, deleted the entry, then sent the worker permission to read it. The child still returned `{"n":1}`. This checks ordinary cloned data, not shared-memory contents or the binary built from this pin.
 
 Use a snapshot when each job should run against the configuration it started with. To roll out a change to an existing pool, send a numbered revision to each worker and collect acknowledgments, or deliberately replace the pool. Updating the parent map alone does not establish when any running worker switched.
+
+### Journey: Admit a worker to the ready pool
+
+**I-005: Let the worker acknowledge what the pool needs.** A pool that marks a slot ready on `online` has learned something about Node, not about the job handler. After preload setup the [child posts `UP_AND_RUNNING` before choosing how to run the entry point](https://github.com/nodejs/node/blob/f2d935671c6b65337d66bb920384c15adabd5b4b/lib/internal/main/worker_thread.js#L141-L168). The [parent translates that control message directly into `online`](https://github.com/nodejs/node/blob/f2d935671c6b65337d66bb920384c15adabd5b4b/lib/internal/worker.js#L431-L446). No return value from user code participates. For example, a module entry can still [reject during evaluation](https://github.com/nodejs/node/blob/f2d935671c6b65337d66bb920384c15adabd5b4b/lib/internal/main/worker_thread.js#L205-L224); an unhandled error takes a [separate report-and-exit path](https://github.com/nodejs/node/blob/f2d935671c6b65337d66bb920384c15adabd5b4b/lib/internal/main/worker_thread.js#L294-L314).
+
+The pinned [malformed eval test](https://github.com/nodejs/node/blob/f2d935671c6b65337d66bb920384c15adabd5b4b/test/parallel/test-worker-syntax-error.js#L6-L11) and [malformed file test](https://github.com/nodejs/node/blob/f2d935671c6b65337d66bb920384c15adabd5b4b/test/parallel/test-worker-syntax-error-file.js#L7-L15) both expect an error and no application message. Neither asserts the ordering of `online`; that boundary comes from the sender and receiver above. For a pool that promises a loaded model or an open database, have the entry point send a ready message *after* that operation succeeds, and handle error or exit while waiting. Use `online` alone for thread-start latency. Requiring application acknowledgement for that metric would silently include initialization time.
 
 ## I-001: Give the pipeline ownership of the transfer
 

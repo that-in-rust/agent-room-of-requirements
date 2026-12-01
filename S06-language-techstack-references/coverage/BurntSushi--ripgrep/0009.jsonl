@@ -1,0 +1,1 @@
+{"path":"tests/max_bytes.rs","mode":"100644","type":"blob","oid":"a8e92b6ad7924c125cef637a609ab5c5f3a31769","size":1412,"spans":[[0,1412]],"status":"read","note":"Entire CLI fixture: 64-byte versus 63-byte search prefix, explicit stdin limit, and binary-header example assert selection/exit outcomes, not timing."}

@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 16:56:59Z
+- Updated: 2026-12-01 17:01:36Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1195,3 +1195,28 @@ Differentiate a match from a complete scan; deepen application and infrastructur
 
 #### Performance/Metrics:
 - 169 written, 89 genuinely new vs 80 inherited; at least six established entries strengthened, zero merges claimed. 53 distinct new decisions independently checked plus inherited bytes I-001. 672 text files fully read, 12 nontext-inspected, 115 partial across 1,045,448 paths. Bytes remains the single accepted guide. Hyper at 139 full text + 1 nontext among 141 in this staged snapshot: 1 path still pending.
+
+### Session: 2026-12-01 17:01:36Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- hyper_independent_acceptance: whole-guide ACCEPT - B inspected all seven decisions, transferred them to unfamiliar scenarios and checked architecture separately: transport ownership, the caller driving progress, HTTP/1 connection reuse versus HTTP/2 stream scheduling. A restored no unread frames, changed no accepted guide text and recorded B in the manifest. Validated staged guide blob 40ce5942784953ff255af04f8cc08d4752c17fa5, upstream aae34e972239d1c960a1f746bdca5eaf1bb5f0ec, all 140 text paths and the one inspected symlink against Git. No duplicate or missing paths. Seven trailer tests previously ran; not the whole Hyper suite.
+- hyper_entry_accounting: 5 additional fresh PASS - I-001 (inherited): abandoning a preview body does not immediately make the connection reusable. I-002 (already credited): drain the accepted exchange. I-003: carry unread bytes on handoff. I-004: resubmit an intact returned job, not an uncertain in-flight one. I-005: cap an unknown-size upload during collection. I-006: a data-only client can miss trailer metadata; mandatory checks require access to trailers. I-007: reserve shared send credit for available bytes, not an idle producer. B checked each against pinned evidence; only I-003–007 add to unique fresh verdicts.
+- new_independent_transfers: 2 PASS - SQLite I-012: a lesson preview can separate the next statement without being able to certify it will execute. Pinned CLI extracted SELECT FROM; but rejected it at parse time. Verbatim fixture cases 420/430/440 passed 3/3. The 23 cases passed without the unsupported setup directive, while the unmodified file reported 23/0 alongside a preliminary unknown-mode diagnostic: not a clean whole-file run. Linux I-004: per-open-file cursor lets two independent consumers observe a replication worker error, but repeated checks cannot reconstruct history. syncfs fs/sync.c:162 and dup fs/file.c:1635-1645 imply duplicated descriptors share one cursor; zero means no new observation, not repair. KUnit expectations read, not run.
+- receipt_repair_and_checks: passed after repair - Three Ladybird staged spans initially had null starts. A verified the full reads ([0,16452), [0,1394), [0,455)), recorded full receipts and reconciled counts; no partial or missing range was promoted by inference. Reran all 32 manifest/path/OID/size/span checks, fresh anchors and accepted blobs; 656 architecture/journey and 337 numbered entry line ranges valid. Library and staged whitespace passed.
+
+#### Implementation Progress:
+- Nine more distinct decisions since 3ef626f include SQLite statement recognition, Linux event consumption, Node explicit worker readiness, Iceberg underlying resource ownership, dbt compare versus defer state and dependent-build reachability, Sail uncertain publication, Excalidraw transient preview batching, and Ladybird disclosure-group entry. No additional ID for correcting Ladybird receipts or Linux descriptor wording.
+
+#### Current Focus:
+Second accepted guide: Hyper. Record verified SQL-statement and error-observer boundaries, and retain exact unfinished lane cursors.
+
+#### Next Steps:
+- A LadybirdBrowser--ladybird {'path': 'Libraries/LibWeb/Rust/src/dom/element_steps.rs', 'line': 447, 'byte': 19998}; B BurntSushi--ripgrep {'path': 'crates/searcher/src/searcher/core.rs', 'line': 1, 'byte': 0}; C lakehq--sail {'path': 'crates/sail-catalog/src/manager/table.rs', 'line': 1, 'byte': 0}; D getsentry--sentry {'path': 'src/sentry/monitors/consumers/monitor_consumer.py', 'line': 1341, 'byte': 51672}; E excalidraw--excalidraw {'path': 'packages/excalidraw/components/App.tsx', 'spans': [[168870, 176399]]}; F sqlite--sqlite src/trigger.c bytes [16015,20111) of 56935 (previous census cursor retained). A asks what changes when a disclosure element joins vs opens; B tracks input and sink behavior; C checks catalog state; D distinguishes observation gaps from execution failures; E follows interaction state; F continues trigger semantics. Resume exact current manifest if it has advanced.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 178 written (80 inherited + 98 new); at least six established entries strengthened and zero mergers claimed. 60 unique fresh decisions independently checked, plus two inherited decisions explicitly reviewed (bytes and Hyper I-001). 720 complete text, 12 nontext, 125 partial of 1,045,448. Two whole guides accepted: bytes and Hyper. Other 30 remain open.

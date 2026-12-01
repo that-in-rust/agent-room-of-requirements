@@ -7,19 +7,21 @@
   "review_lane": "B",
   "tree_base": "workspace root",
   "tree": "ignore-repos/.s06-trees/hyperium--hyper/aae34e972239d1c960a1f746bdca5eaf1bb5f0ec/tree.nul",
-  "status": "partial",
-  "receipt_convention": "Unique paths across JSONL shards, half-open byte spans in pinned blobs; absent rows are pending.",
-  "text_read": 139,
-  "partial_paths": 0,
-  "pending": 1,
-  "last_shard": "0015.jsonl",
-  "next_read": {
-    "path": "CHANGELOG.md",
-    "byte": 0,
-    "line": 1
+  "status": "accepted",
+  "review": {
+    "reviewer": "B",
+    "guide_git_blob": "40ce5942784953ff255af04f8cc08d4752c17fa5",
+    "verified_pin": "aae34e972239d1c960a1f746bdca5eaf1bb5f0ec",
+    "accepted_entries": ["I-001", "I-002", "I-003", "I-004", "I-005", "I-006", "I-007"],
+    "verified_paths": 141
   },
+  "coverage_status": "complete",
+  "receipt_convention": "Unique paths across JSONL shards, half-open byte spans in pinned blobs; absent rows are pending.",
+  "text_read": 140,
+  "partial_paths": 0,
+  "pending": 0,
+  "last_shard": "0016.jsonl",
+  "next_read": null,
   "nontext_inspected": 1,
-  "pending_paths": [
-    "CHANGELOG.md"
-  ]
+  "pending_paths": []
 }

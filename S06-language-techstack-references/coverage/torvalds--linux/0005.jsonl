@@ -1,0 +1,2 @@
+{"path":"fs/eventfd.c","mode":"100644","type":"blob","oid":"52426795752eced4f335f5b27e4de1e9b9691549","status":"read","spans":[[0,11428]],"note":"Complete: counter creation, userspace and kernel signalling, polling, aggregate versus semaphore reads, references and close."}
+{"path":"tools/testing/selftests/filesystems/eventfd/eventfd_test.c","mode":"100644","type":"blob","oid":"1b48f267157d2ce3573f2ade8d7023aca6fad0f9","status":"read","spans":[[0,6295]],"note":"Complete: syscall flags, invalid size/value, aggregate and semaphore read controls; source only."}

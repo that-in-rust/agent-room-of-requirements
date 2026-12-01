@@ -1,0 +1,3 @@
+{"path":"src/complete.c","mode":"100644","type":"blob","oid":"9a26b606b39d4008307e9172a5da1c5861ee8a95","status":"read","spans":[[0,12269]],"note":"Complete: lexical states and trigger termination; the final delimiter is not syntax validation."}
+{"path":"test/complete_sql.sql","mode":"100644","type":"blob","oid":"d26c692454becbcbd4c0e2061b64cef48f41be36","status":"read","spans":[[0,3642]],"note":"Complete CLI golden cases for closing delimiters and first-statement extraction; read not run."}
+{"path":"src/shell.c.in","mode":"100644","type":"blob","oid":"df7215650e9719915abf20f4f4b02c7a30910cc0","status":"partial","spans":[[44283,45403]],"note":"First-statement caller probes candidate semicolons while preserving the buffer and separate completion flag."}
