@@ -1,0 +1,1 @@
+{"path":"tests/functional/sources/test_source_fresher_state.py","mode":"100644","type":"blob","oid":"deabaf4517b6f5644844ad7235964dca996497ee","size":30453,"spans":[[0,10109],[26825,28337]],"status":"partial","note":"Read setup, same maximum/pass, advanced maximum in error/warn/pass run cases, missing previous/current files; functional fixtures read not executed."}

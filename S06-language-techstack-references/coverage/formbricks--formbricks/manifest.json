@@ -11,13 +11,13 @@
   "status": "partial",
   "license": "Root LICENSE: AGPLv3 outside listed exceptions; named packages MIT, enterprise subtree separately licensed, third-party terms retained.",
   "receipt_convention": "One row per inspected path across *.jsonl; spans are half-open byte offsets in the pinned blob. Absent paths remain pending.",
-  "text_read": 46,
-  "pending": 9481,
+  "text_read": 55,
+  "pending": 9471,
   "cursor": {
     "path": "apps/web/modules/response-pipeline/lib/process-response-pipeline-job.test.ts",
     "line": 1,
     "byte": 0
   },
-  "last_shard": "0015.jsonl",
-  "partial_paths": 4
+  "last_shard": "0016.jsonl",
+  "partial_paths": 5
 }

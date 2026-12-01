@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 17:45:17Z
+- Updated: 2026-12-01 17:48:42Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1597,3 +1597,30 @@ Check cross-engine submission and reopen two overstated ripgrep rules.
 
 #### Performance/Metrics:
 - 249 written (169 fresh, 80 inherited), at least six inherited strengthened, zero mergers claimed. Last checkpoint credited 99 fresh and four inherited; two prior fresh passes reopened, I-016 newly passed and inherited ripgrep I-001 passed. Conservative active floor: 98 fresh plus five inherited, pending final ripgrep verdict and deduplication. 1,384 whole text, 22 nontext inspected, 196 partial / 1,045,448. 2/32 guides accepted.
+
+### Session: 2026-12-01 17:48:42Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- ripgrep_final_independent_review: 16/16 PASS; whole guide accepted - C verified final guide blob bb861125b17e2c7fe37f955dbe8023db3e57b134 at upstream 3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f. I-003 and I-011 independently passed after repair: both surfaced/withheld stderr as specified and five occurrences printed for two lines. C applied all 16 to other tasks, including separating selection, searched bytes, and sink termination in a search indexer. Original tree 221 whole text + 10 nontext = 231, zero partial/pending; original receipt rows checked versus pinned tree, one symlink, one embedded-NUL fixture and 8 compressed files. Author B, non-author C confirmed in separate thread.
+- ripgrep_integration_full_target: 377 passed, zero filtered - Coordinator ran cargo +1.96.0 test --locked --offline --test integration -- --test-threads=4 on the existing pinned source archive with isolated toolchain. All 377 default-build integration harness cases reported passing on this host; not a PCRE2 build, all workspace targets or proof of every platform path.
+- sqlite_cancelled_backup_destination: independent entry PASS, pinned runtime - I-018: exact SQLite 3.55.0 pin acfc0850; src/backup.c:552-571 commits before DONE and :631-637 rolls back incomplete work/mapping status. Called compiled C lib backup API directly: both one-page steps OK with 91 pages remaining. Cancel path: finish OK and reopened destination only contained previous marker. Complete path: second step DONE, finish OK, reopened destination only contained 60 copied payloads. integrity_check ok in both. A removable-media migration must only publish after step DONE; cleanup success plus integrity cannot attest this snapshot. Not a power-loss test.
+- ladybird_form_portability_rereview: independent entry PASS - I-006 guide now accurately distinguishes pinned Ladybird fixture from Chrome 158.0.8127.37 cross-engine Enter tests. Two text fields suppressed; a time field did not do so on Chrome. Common submit handler must validate the actual precondition. No upstream Ladybird binary run.
+- sentry_jump_modifier_scope: narrowing requested, not credited yet - I-008: foldSection:138-170 separates preference and mounted registration. Checked test removing Tags and reducer removing live key. Exact onClick body issueDetailsJumpTo:119-132 executed in isolated VM with mocked setter, animation frame and DOM. Meta/Ctrl did nothing; Shift/Alt/plain set false and scheduled scroll. Requested author limit generic modified-click wording; does not test browser navigation.
+- staged_integrity: passed - 32 maps/1222 source ranges plus 346 headed-section checks, coverage receipts, accepted hashes, local Markdown library checker, whitespace.
+
+#### Implementation Progress:
+- Third whole guide accepted: ripgrep. Eight new entries include recovering a SQLite copy, reading back Flink history, JavaScript serialization compatibility, Linux timer generations, source freshness, Iceberg deletes, and export/read-flag decisions in applications.
+
+#### Current Focus:
+Accept the complete ripgrep guide and test competing backup outcomes.
+
+#### Next Steps:
+- A zulip--zulip {'path': 'web/src/compose_paste.ts', 'line': 1, 'byte': 0}; B mozilla-firefox--firefox {'path': 'gfx/ipc/GPUProcessManager.cpp', 'line': 1551, 'byte': 55565}; C dbt-labs--dbt {'path': 'tests/functional/sources/test_source_fresher_state.py', 'line': 255, 'byte': 10109}; D apache--flink {'path': 'flink-runtime-web/src/test/java/org/apache/flink/runtime/webmonitor/history/HistoryServerArchiveFetcherTest.java', 'line': 256, 'byte': 11470}; E spring-projects--spring-framework {'path': 'spring-webmvc/src/main/java/org/springframework/web/servlet/support/RequestContextUtils.java', 'spans': [[0, 9050]]}; F sqlite--sqlite test/backup.test bytes [19214,23310) of 28039. A: distinguish read flags from acknowledgment. B: continue open repo source, no further work on accepted ripgrep unless reopened. C: source delivery vs acceptable age. D: archived history vs later REST query, tighten Sentry modifier scope. E: confirm concurrent Spring flash retrieval note. F: incorporate actual cancelled SQLite backup and resume open paths.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 257 decisions (177 genuinely new, 80 inherited); at least six inherited strengthened, no merges claimed. Conservative active independent PASS floor 102 fresh plus five inherited: both ripgrep returns restored, Ladybird I-006 and SQLite I-018 newly verified, other duplicate verdicts not added. 1,436 wholly read text, 22 other entries inspected, 206 partial / 1,045,448. 3/32 accepted: ripgrep, bytes, Hyper.

@@ -6,7 +6,33 @@
   "review_lane": "C",
   "handoff": "Initial ledger by H, initially assigned reviewer E. B verified the 9 inherited rows against the frozen tree and pinned contents, including the symlink target.",
   "license": "Unlicense OR MIT at root (COPYING); check notices for individual files.",
-  "status": "partial",
+  "status": "accepted",
+  "coverage_status": "complete",
+  "review": {
+    "reviewer": "C",
+    "reviewer_designation": "D",
+    "guide_git_blob": "bb861125b17e2c7fe37f955dbe8023db3e57b134",
+    "verified_pin": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
+    "accepted_entries": [
+      "I-001",
+      "I-002",
+      "I-003",
+      "I-004",
+      "I-005",
+      "I-006",
+      "I-007",
+      "I-008",
+      "I-009",
+      "I-010",
+      "I-011",
+      "I-012",
+      "I-013",
+      "I-014",
+      "I-015",
+      "I-016"
+    ],
+    "verified_paths": 231
+  },
   "denominator": 231,
   "tree": "ignore-repos/.s06-trees/BurntSushi--ripgrep/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/tree.nul",
   "tree_relative_to": "workspace root",
@@ -44,19 +70,16 @@
     "0028.jsonl",
     "0029.jsonl",
     "0030.jsonl",
-    "0031.jsonl"
+    "0031.jsonl",
+    "0032.jsonl"
   ],
   "counts": {
-    "read": 217,
+    "read": 221,
     "nontext-inspected": 10,
     "partial": 0,
-    "pending": 4,
+    "pending": 0,
     "blocked": 0
   },
-  "cursor": {
-    "path": "README.md",
-    "line": 1,
-    "byte": 0
-  },
+  "cursor": null,
   "missing_receipts": "pending"
 }

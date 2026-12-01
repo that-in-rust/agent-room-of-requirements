@@ -9,10 +9,10 @@
   "tree": "ignore-repos/.s06-trees/zulip--zulip/4b6fbb1a8f14df85854bc734449951ff03289c18/tree.nul",
   "status": "partial",
   "receipt_convention": "Unique paths across JSONL shards, half-open byte spans in pinned blobs; absent rows are pending.",
-  "text_read": 15,
+  "text_read": 21,
   "partial_paths": 3,
-  "pending": 9028,
-  "last_shard": "0004.jsonl",
+  "pending": 9022,
+  "last_shard": "0005.jsonl",
   "next_read": {
     "path": "web/src/compose_paste.ts",
     "line": 1,

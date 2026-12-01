@@ -15,92 +15,67 @@
     "0003.jsonl",
     "0004.jsonl",
     "0005.jsonl",
-    "0006.jsonl"
+    "0006.jsonl",
+    "0007.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 20,
+    "read": 25,
     "nontext-inspected": 0,
     "partial": 11,
-    "pending": 6728,
+    "pending": 6723,
     "blocked": 0
   },
-  "next": "data/src/test/java/org/apache/iceberg/io/TestPartitioningWriters.java bytes [5805,9901) of 34261.",
+  "next": "spark/v3.5/spark/src/main/java/org/apache/iceberg/spark/source/SparkPositionDeltaWrite.java bytes [21208,25304) of 32344.",
   "latest_batch": {
-    "core/src/main/java/org/apache/iceberg/io/PartitioningWriter.java": [
+    "core/src/main/java/org/apache/iceberg/io/ClusteredPositionDeleteWriter.java": [
       [
         0,
-        2105
+        3712
       ]
     ],
-    "core/src/main/java/org/apache/iceberg/io/ClusteredWriter.java": [
+    "core/src/main/java/org/apache/iceberg/io/FanoutPositionOnlyDeleteWriter.java": [
       [
         0,
-        4970
+        4400
       ]
     ],
-    "core/src/main/java/org/apache/iceberg/io/FanoutWriter.java": [
+    "core/src/main/java/org/apache/iceberg/deletes/SortingPositionOnlyDeleteWriter.java": [
       [
         0,
-        3483
+        7455
       ]
     ],
-    "core/src/main/java/org/apache/iceberg/io/ClusteredDataWriter.java": [
+    "core/src/main/java/org/apache/iceberg/util/ContentFileUtil.java": [
       [
         0,
-        2350
+        7705
       ]
     ],
-    "core/src/main/java/org/apache/iceberg/io/FanoutDataWriter.java": [
+    "spark/v3.5/spark/src/main/java/org/apache/iceberg/spark/source/SparkPositionDeltaWrite.java": [
       [
-        0,
-        2320
-      ]
-    ],
-    "core/src/main/java/org/apache/iceberg/io/RollingDataWriter.java": [
-      [
-        0,
-        2203
-      ]
-    ],
-    "core/src/main/java/org/apache/iceberg/io/RollingFileWriter.java": [
-      [
-        0,
-        4965
-      ]
-    ],
-    "spark/v3.5/spark/src/main/java/org/apache/iceberg/spark/source/SparkWrite.java": [
-      [
-        24365,
-        25202
+        8379,
+        11253
       ],
       [
-        26514,
-        28368
+        18453,
+        21208
       ]
     ],
     "data/src/test/java/org/apache/iceberg/io/TestPartitioningWriters.java": [
       [
-        3087,
-        5805
+        0,
+        3087
       ],
       [
-        21177,
-        22797
-      ]
-    ],
-    "data/src/test/java/org/apache/iceberg/io/TestRollingFileWriters.java": [
+        5805,
+        21177
+      ],
       [
-        0,
-        8165
-      ]
-    ],
-    "spark/v3.5/spark/src/test/java/org/apache/iceberg/spark/source/TestSparkPartitioningWriters.java": [
-      [
-        0,
-        2589
+        22797,
+        34261
       ]
     ]
   },
-  "open_question": "Does the same spec/partition grouping rule suffice for position deletes, or is there an additional ordering or granularity requirement within each group? Multi-table server atomicity from 0005 remains open."
+  "open_question": "Where is the rewritable-deletes map first restricted to eligible old files before the task loads positions?"
 }

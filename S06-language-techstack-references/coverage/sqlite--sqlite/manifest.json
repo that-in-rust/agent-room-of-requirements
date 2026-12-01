@@ -25,52 +25,53 @@
     "0013.jsonl",
     "0014.jsonl",
     "0015.jsonl",
-    "0016.jsonl"
+    "0016.jsonl",
+    "0017.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 40,
+    "read": 42,
     "nontext-inspected": 2,
-    "partial": 14,
-    "pending": 2272,
+    "partial": 16,
+    "pending": 2268,
     "blocked": 0
   },
-  "next": "src/insert.c bytes [48934,53030) of 135051.",
+  "next": "test/backup.test bytes [19214,23310) of 28039.",
   "latest_batch": {
-    "src/insert.c": [
+    "src/backup.c": [
       [
-        7292,
-        9218
+        0,
+        28243
+      ]
+    ],
+    "src/sqlite.h.in": [
+      [
+        477924,
+        480695
+      ]
+    ],
+    "test/backup.test": [
+      [
+        9844,
+        16769
       ],
       [
-        44838,
-        48934
+        18019,
+        19214
       ]
     ],
-    "src/parse.y": [
-      [
-        38083,
-        38429
-      ]
-    ],
-    "test/insert3.test": [
+    "test/backupnpage.test": [
       [
         0,
-        5300
+        3079
       ]
     ],
-    "test/insert5.test": [
+    "src/shell.c.in": [
       [
-        0,
-        3101
-      ]
-    ],
-    "test/insertfault.test": [
-      [
-        0,
-        879
+        356851,
+        357858
       ]
     ]
   },
-  "open_question": "When INSERT supplies fewer named columns, which values are recomputed for NEW in a BEFORE trigger and which are reused for the final row?"
+  "open_question": "Which source modifications restart the copy versus patch an already-copied page? Earlier INSERT input-mapping cursor remains in 0016."
 }

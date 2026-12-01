@@ -19,24 +19,53 @@
     "0006.jsonl",
     "0007.jsonl",
     "0008.jsonl",
-    "0009.jsonl"
+    "0009.jsonl",
+    "0010.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 15,
+    "read": 16,
     "nontext-inspected": 0,
-    "partial": 13,
-    "pending": 97362,
+    "partial": 15,
+    "pending": 97359,
     "blocked": 0
   },
-  "next": "tools/testing/selftests/timers/posix_timers.c bytes [0,4096) of 19216.",
+  "next": "kernel/time/posix-timers.c bytes [10510,14606) of 45196.",
   "latest_batch": {
-    "kernel/time/alarmtimer.c": [
+    "kernel/time/posix-timers.c": [
       [
-        9017,
-        22724
+        7553,
+        10510
+      ],
+      [
+        23639,
+        25407
+      ],
+      [
+        26485,
+        27304
+      ]
+    ],
+    "kernel/signal.c": [
+      [
+        16638,
+        17618
+      ],
+      [
+        53374,
+        54320
+      ],
+      [
+        55547,
+        56550
+      ]
+    ],
+    "tools/testing/selftests/timers/posix_timers.c": [
+      [
+        0,
+        19216
       ]
     ]
   },
-  "open_question": "Which timer selftests assert overrun accounting rather than just eventual delivery? I-003 remains open for reviewer E."
+  "open_question": "How does timer_gettime advance the reported deadline while a periodic signal remains blocked? I-003 remains open for reviewer E."
 }
