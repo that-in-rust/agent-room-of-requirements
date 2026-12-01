@@ -42,17 +42,19 @@
     "0026.jsonl",
     "0027.jsonl",
     "0028.jsonl",
-    "0029.jsonl"
+    "0029.jsonl",
+    "0030.jsonl",
+    "0031.jsonl"
   ],
   "counts": {
-    "read": 207,
+    "read": 217,
     "nontext-inspected": 10,
     "partial": 0,
-    "pending": 14,
+    "pending": 4,
     "blocked": 0
   },
   "cursor": {
-    "path": "crates/core/flags/doc/help.rs",
+    "path": "README.md",
     "line": 1,
     "byte": 0
   },

@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 17:41:49Z
+- Updated: 2026-12-01 17:45:17Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1572,3 +1572,28 @@ Verify short-write recovery and the corrected editor relocation rule.
 
 #### Performance/Metrics:
 - 249 written, 169 genuinely new, 80 inherited; at least six inherited strengthened, no mergers claimed. 99 distinct fresh plus four inherited independently checked. 1,365 whole text files, 22 nontext inspected, 197 partial / 1,045,448 frozen paths. 2/32 guides accepted.
+
+### Session: 2026-12-01 17:45:17Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- ripgrep_non_author_sweep: 14 PASS, 2 RETURN on previous body - C reviewed all I-001 through I-016; on body 4d94829d1db84bac263b75f3333546e87e78fb59 C confirmed I-016 with pinned ci/test-complete OK but generated Bash offered complete-nushell and zsh omitted it; generator actually produced Nushell, unknown value exited 2. C ran 19 upstream integration cases for earlier body. Two previously checked IDs returned: successful helper stderr can be drained but not exposed (I-003), and -m2 counts matching lines, not occurrences (I-011). Owner corrected both; final body sent to C again. Not yet whole-guide acceptance.
+- ladybird_time_input_cross_engine: contrary runtime result sent to owner - I-006: pinned form.rs:317-379, HTML fixture:45-52, expected trace:25-28 count two blockers for text+time, no submit. CDP keyboard Enter in fresh headless Chrome 158.0.8127.37 submitted with null submitter in text+time twice. Two text inputs: no event; earlier external default: click then submit external; disabled external default before enabled inner: neither; lone text and text+checkbox: submit null. No navigation, no Ladybird binary test, no universal browser claim.
+- spring_session_flash_interleaving: source check; strengthening requested - I-005: two matching requests can both get the same map at AbstractFlashMapManager:91-101 before either removes. Mutex at 103-118 protects removal not candidate selection; method returns earlier match at 120. SessionFlashMapManager:35-55 supplies same session attribute and mutex. A flash message cannot claim a durable order effect or count human views. No concurrent Spring runtime test.
+- staged_integrity: passed - 32 maps, 1167 mapped ranges, 343 headed-section checks; per-path snapshot verifications, accepted-guide hash checks, library and whitespace pass.
+
+#### Implementation Progress:
+- Kept the existing decision IDs. Ripgrep now distinguishes retention from draining and lines from occurrences; Node incorporates helper runtime evidence; Sentry adds downstream context. Further source/transfer corrections requested for Spring and Ladybird.
+
+#### Current Focus:
+Check cross-engine submission and reopen two overstated ripgrep rules.
+
+#### Next Steps:
+- A LadybirdBrowser--ladybird {'path': 'Libraries/LibWeb/Rust/src/html/form_submission.rs', 'line': 1, 'byte': 0}; B BurntSushi--ripgrep {'path': 'README.md', 'line': 1, 'byte': 0}; C lakehq--sail {'path': 'crates/sail-physical-plan/src/shared_cte/tee.rs', 'line': 1, 'byte': 0}; D getsentry--sentry {'path': 'static/app/utils/useSessionStorage.tsx', 'line': 1, 'byte': 0}; E spring-projects--spring-framework {'path': 'spring-webmvc/src/main/java/org/springframework/web/servlet/support/RequestContextUtils.java', 'spans': [[0, 9050]]}; F sqlite--sqlite src/insert.c bytes [48934,53030) of 135051. A: note Chrome text+time contrary result while continuing Zulip/Formbricks. B: finish four remaining ripgrep paths, provide hash. C: check corrected I-003, I-011 and final snapshot; continue dbt/Sail. D: finish opened UI read. E: separate flash expiry/removal from exactly-once effects. F: continue SQLite operation lifecycle and Linux/Iceberg source.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 249 written (169 fresh, 80 inherited), at least six inherited strengthened, zero mergers claimed. Last checkpoint credited 99 fresh and four inherited; two prior fresh passes reopened, I-016 newly passed and inherited ripgrep I-001 passed. Conservative active floor: 98 fresh plus five inherited, pending final ripgrep verdict and deduplication. 1,384 whole text, 22 nontext inspected, 196 partial / 1,045,448. 2/32 guides accepted.
