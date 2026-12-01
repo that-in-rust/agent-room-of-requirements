@@ -1,0 +1,20 @@
+# Copy small long-lived fields
+
+Borrow a field while parsing a frame. If it must outlive the parser, share a slice when the frame already has other long-lived readers; **copy the field at cache admission when it would otherwise be the last handle keeping a much larger frame alive**. The deciding variable is the lifetime of the backing allocation after all *other* handles disappear, not the slice length by itself. Scope: [bytes 1.12.2, Rust 2021, MIT](https://github.com/tokio-rs/bytes/blob/67edc2b999d669eb4f471aff576e213dbcb58871/Cargo.toml#L3-L11), nonempty slices of owned storage.
+
+**I-001 | Observed.** Graph trace: `Bytes::slice_ref -> Bytes::slice`; the [caller](https://github.com/tokio-rs/bytes/blob/67edc2b999d669eb4f471aff576e213dbcb58871/src/bytes.rs#L423-L446) computes offsets for a subslice. The [nonempty range implementation](https://github.com/tokio-rs/bytes/blob/67edc2b999d669eb4f471aff576e213dbcb58871/src/bytes.rs#L373-L386) clones a handle, advances its pointer and changes its visible length. That is not a 32-byte allocation in place of the frame. With [explicitly owned storage](https://github.com/tokio-rs/bytes/blob/67edc2b999d669eb4f471aff576e213dbcb58871/src/bytes.rs#L247-L262), the [clone retains the same owner](https://github.com/tokio-rs/bytes/blob/67edc2b999d669eb4f471aff576e213dbcb58871/src/bytes.rs#L1119-L1132); the [last release drops it](https://github.com/tokio-rs/bytes/blob/67edc2b999d669eb4f471aff576e213dbcb58871/src/bytes.rs#L1149-L1165). By contrast [copy_from_slice](https://github.com/tokio-rs/bytes/blob/67edc2b999d669eb4f471aff576e213dbcb58871/src/bytes.rs#L346-L349) materializes the visible bytes in a new vector. An empty range takes a different path before cloning; static storage isn't a heap buffer that copying can release.
+
+**Inference and cost.** On a long-lived cache of one short key per independently allocated frame, each shared key can keep an entire frame alive. One small allocation and copy per key can be cheaper in *retained memory* even though allocation count increases. Flip back to sharing if the frame must remain live anyway, fields consume most of it, or the view is short-lived: copying does not free any source while another owner holds it. For many keys in one frame, count the distinct backing owners, not the number of handles.
+
+**Read and ran:** [owned_dropped_exactly_once](https://github.com/tokio-rs/bytes/blob/67edc2b999d669eb4f471aff576e213dbcb58871/tests/test_bytes.rs#L1753-L1768) drops the original, then a clone, then the final slice; only the final drop triggers the owner's destructor. Built just the library and this upstream test file directly with local rustc 1.93.1, standard-library feature, no dependency installation. Command on the resulting test binary: `test_bytes owned_dropped_exactly_once --exact` (1 passed, 122 filtered out).
+
+**Ran a discriminating lifetime check:** used an owner wrapping an eight-MiB vector and a weak reference to that owner. Kept the first 32 bytes, dropped the frame, verified the field contents in both branches, then checked whether the weak reference could still reach the source.
+
+| Field retained | Field length | Source payload still reachable after dropping frame |
+| --- | ---: | ---: |
+| Shared slice | 32 bytes | 8,388,608 bytes |
+| Independent copy | 32 bytes | 0 bytes |
+
+Both owners were gone after dropping the field. This is reachable source payload in one constructed case, **not** RSS, allocator overhead, peak memory, or a latency benchmark. **Proposed for a real cache:** repeat with its field-size and eviction distributions, including a control that keeps a second frame reader alive. Compare retained bytes, allocation rate and access latency before choosing a size threshold.
+
+**Research checkpoint:** Worker C, 2026-12-01. Verified the ignored shallow pin `67edc2b999d669eb4f471aff576e213dbcb58871`; graph discovery covered the sparse library files, then only the small library source tree was expanded to run the two local checks. No service, install or full suite. Ready for review.

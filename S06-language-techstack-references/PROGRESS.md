@@ -1,0 +1,600 @@
+# TDD Progress Journal
+
+- Task: S06 objective-driven references and shallow-clone scope
+- Created: 2026-12-01 13:50:58Z
+- Updated: 2026-12-01 14:40:08Z
+- Current Phase: Green
+- Status: Complete: 32 reviewed, 0 partial, 0 blocked. Latest checkpoint records the final audit.
+
+## Sessions
+
+### Session: 2026-12-01 13:51:08Z
+
+#### Current Phase: Red
+
+#### Tests Written:
+- scope_contract: failed - Rust lane, constrained objective sentence, and CLONE_SCOPE.md all absent; assertion exited 1.
+
+#### Implementation Progress:
+- Read PRD.md in full; no previous journal in S06.
+
+#### Current Focus:
+Baseline before changing the existing untracked PRD
+
+#### Next Steps:
+- Extend the PRD; verify upstream identities and bounded starting paths before selecting research clones.
+
+#### Context Notes:
+- Scope only. Preserve the existing PRD, keep the work local, and do not clone or index upstreams in this pass.
+
+#### Performance/Metrics:
+- 0/3 baseline scope checks passed.
+
+### Session: 2026-12-01 13:52:13Z
+
+#### Current Phase: Red
+
+#### Tests Written:
+- github_candidate_identity: partial - 12 public active repos returned. Vendure moved to vendurehq/vendure; packages/payments-plugin/src is absent.
+
+#### Implementation Progress:
+- Resolved candidate default-branch SHAs via GitHub GraphQL. Located Vendure payment.service.ts and packages/core/e2e instead.
+
+#### Current Focus:
+Candidate discovery and expanded community-research scope
+
+#### Next Steps:
+- Search both Reddit and Hacker News for every stack; distinguish practitioner recommendations from project announcements.
+
+#### Context Notes:
+- New requirement: use community evidence to challenge the provisional list, not to rank by votes.
+
+#### Performance/Metrics:
+- 12 provisional repositories, 1 stale path caught, 0 clones.
+
+### Session: 2026-12-01 13:53:29Z
+
+#### Current Phase: Red
+
+#### Tests Written:
+- forum_discovery_matrix: reviewed - Both forums searched for Java, Node, React, Next, C, C++, and Rust; source references will be recorded per lane.
+
+#### Implementation Progress:
+- Added SQLite as a user-space counterexample to Linux and ripgrep as the Rust application lead; moved Hyper and bytes to conditional use. Spring tutorial recommendations did not displace the domain pilot.
+
+#### Current Focus:
+Community challenge complete; final corpus under verification
+
+#### Next Steps:
+- Verify both added repositories and every selected entry point at its exact SHA. Write PRD and record a checkpoint before writing the clone scope.
+
+#### Context Notes:
+- Separate direct code-reading recommendations, maintainers explaining intent, and product-user reports. A link about product quality is not code endorsement.
+
+#### Performance/Metrics:
+- 2 additions to the provisional 12; seven language/framework lanes.
+
+### Session: 2026-12-01 13:54:37Z
+
+#### Current Phase: Red
+
+#### Tests Written:
+- scope_contract: partial - Rust lane and decision sentence now pass; CLONE_SCOPE.md still absent.
+
+#### Implementation Progress:
+- PRD.md now distinguishes invariant, objective, paradigm and level; includes six objective families, Rust lifetime example and REQ-S06-007.0.
+
+#### Current Focus:
+PRD decisions landed; companion scope intentionally still missing
+
+#### Next Steps:
+- Pin final 14 sources and entry points; write two waves plus conditional evidence sources and discussion links.
+
+#### Context Notes:
+- No unrun measurement is presented as a performance gain.
+
+#### Performance/Metrics:
+- 2/3 initial checks pass.
+
+### Session: 2026-12-01 13:55:27Z
+
+#### Current Phase: Red
+
+#### Tests Written:
+- upstream_object_resolution: passed - At the final full SHAs, GitHub returned all 28 file/directory objects; all 14 repositories are public and not archived.
+
+#### Implementation Progress:
+- Verified application entry points, Linux RTC driver, SQLite pager test, DuckDB buffer manager, ripgrep searcher and six conditional sources. Vendure HEAD moved during discovery; the final pin, not the earlier SHA, is used.
+
+#### Current Focus:
+Immutable source scope verified; ready to publish
+
+#### Next Steps:
+- Publish the ordered source matrix, community evidence, clone recipe, and exit conditions. Recheck all links and ignored destinations.
+
+#### Context Notes:
+- Do not infer an application uses the pinned framework or engine revision. Read its own lockfile before citing a runtime guarantee.
+
+#### Performance/Metrics:
+- 14 canonical identities; 28 confirmed paths; 0 local clones.
+
+### Session: 2026-12-01 13:58:25Z
+
+#### Current Phase: Red
+
+#### Tests Written:
+- notebook_dispatch_contract: missing - PRD currently promises finished stack guides; lacks a worker cap, notebook ownership and a deferred merge boundary.
+
+#### Implementation Progress:
+- Split acquisition from synthesis in the design: unique repository is the ownership unit, not stack or individual pattern.
+
+#### Current Focus:
+Additional requirement: first-pass research SOP and per-codebase notebooks
+
+#### Next Steps:
+- Write coordinator and four-worker SOP; cross-link with batch assignments in CLONE_SCOPE.md. Do not dispatch researchers now.
+
+#### Context Notes:
+- Two pilots first, up to four parallel researchers thereafter. Notebook status distinguishes hypotheses from confirmed upstream behavior.
+
+#### Performance/Metrics:
+- 8 primary notebooks planned, plus 0-6 conditional; none created yet.
+
+### Session: 2026-12-01 13:59:48Z
+
+#### Current Phase: Red
+
+#### Tests Written:
+- scope_contract: passed - Rust, objective sentence and CLONE_SCOPE.md all present.
+- notebook_dispatch_contract: failed - PRD lacks the cap and unique notebook path.
+
+#### Implementation Progress:
+- CLONE_SCOPE.md contains 14 pins, 28 entry points, per-lane counts, eight community comparison rows, clone safeguards and a limited batch order.
+
+#### Current Focus:
+Clone scope complete; worker SOP is the remaining failing contract
+
+#### Next Steps:
+- Add the per-codebase notebook SOP and gates to PRD.md, then verify counts, links and snapshot the handoff.
+
+#### Context Notes:
+- The two pilot repos test the same business question without implying that their APIs are equivalent.
+
+#### Performance/Metrics:
+- 3/3 scope checks pass; notebook contract pending.
+
+### Session: 2026-12-01 14:01:07Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- notebook_dispatch_contract: passed - Four concurrent researcher limit, deterministic path, and later merge boundary are present.
+
+#### Implementation Progress:
+- Updated PRD.md with named batch assignments and REQ-S06-008/009. Added NOTEBOOK_TEMPLATE.md with stable idea IDs, evidence states, checkpoints and handoff.
+
+#### Current Focus:
+SOP and notebook artifact delivered; final verification next
+
+#### Next Steps:
+- Audit all links and pins from the rendered scope, ignored destinations, notebook contract, and stale wording; run the repository checker and take a final snapshot.
+
+#### Context Notes:
+- Coordinator journals; researchers own individual notebooks. No agents dispatched.
+
+#### Performance/Metrics:
+- 2 primary pilot slots, then waves of 4 and 2.
+
+### Session: 2026-12-01 14:02:36Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- repo_checker: passed - python3 S03-how-to-use-skills/check.py: links resolve, 33 skills indexed, Rust blocks in sync.
+- s06_contracts: passed - All local links in four S06 documents; nine unique PRD IDs; batches 2/4/2 plus 6 conditional; all 14 Git destinations ignored; eight Reddit/HN evidence rows.
+- upstream_permalink_recheck: passed - Parsed CLONE_SCOPE.md and verified 14 Commit, 28 Blob/Tree links, isPrivate=false and isArchived=false via GitHub GraphQL.
+
+#### Implementation Progress:
+- Clarified partial coverage: blocked is not reviewed. Scope, PRD, template and append-only journal are local and unstaged.
+
+#### Current Focus:
+Planning complete; first-pass notebook collection has not begun
+
+#### Next Steps:
+- On collection kickoff, verify Astra Ultra availability, record two owners, and acquire only the Fineract and Vendure pins.
+- Start notebooks/apache--fineract.md and notebooks/vendurehq--vendure.md under S06; checkpoint each source trace, test and uncertainty.
+- Review the pilots for traceability and useful decisions before the four-researcher batch; defer synthesis.
+
+#### Context Notes:
+- No current planning blocker. Conditional pins are not permission to start automatically. No upstream was cloned or indexed; no subagents were launched; no behavior or performance claims were tested.
+
+#### Performance/Metrics:
+- Reviewed 0/8 primary notebooks; 0/6 conditional activated. Verified 42 upstream permalinks.
+
+### Session: 2026-12-01 14:11:14Z
+
+#### Current Phase: Red
+
+#### Tests Written:
+- dispatch_alignment: failing - Current PRD and scope still open with Fineract/Vendure, not Formbricks/DuckDB.
+- framework_evidence_gate: missing - No explicit gate for versioned contract, application use and boundary check.
+
+#### Implementation Progress:
+- Resumed the previous planning snapshot; all 14 pinned sources stay in scope.
+
+#### Current Focus:
+Reconcile the final PRD with the two-axis pilot and reliability-first framework policy
+
+#### Next Steps:
+- Align PRD, pinned clone order and notebook prompts; run consistency checks and snapshot. Do not launch workers.
+
+#### Context Notes:
+- Retain historical checkpoints; only the new plan replaces the old dispatch order.
+
+#### Performance/Metrics:
+- 0/8 primary notebooks; planning only.
+
+### Session: 2026-12-01 14:12:06Z
+
+#### Current Phase: Red
+
+#### Tests Written:
+- dispatch_alignment: partial - PRD now opens with Formbricks and DuckDB; CLONE_SCOPE.md still has the old order.
+
+#### Implementation Progress:
+- Added two research questions, six-step reliability SOP, four named worker roles, and REQ-S06-010/011.
+
+#### Current Focus:
+PRD decisions updated; scope and template still need alignment
+
+#### Next Steps:
+- Reorder the existing scope rows without changing upstream pins and add the evidence prompts to the notebook template.
+
+#### Context Notes:
+- Both dimensions are questions about each finding, not quotas or language buckets.
+
+#### Performance/Metrics:
+- (none recorded)
+
+### Session: 2026-12-01 14:13:04Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- dispatch_alignment: passed - PRD and scope match across 2/4/2 primary batches and six conditional assignments; all 28 starting links use the corresponding repository SHA.
+- framework_evidence_gate: passed - PRD and notebook require versioned contract, real use, failure test/counterexample. Eleven acceptance IDs are unique and all local S06 links resolve.
+- repo_checker: passed - Repository Markdown links resolve, 33 skills indexed, Rust blocks in sync.
+
+#### Implementation Progress:
+- PRD.md, CLONE_SCOPE.md and NOTEBOOK_TEMPLATE.md now align on full-stack breadth, infrastructure depth, and reliability before convenience. This checkpoint supersedes the earlier payment-first launch order.
+
+#### Current Focus:
+Final PRD ready for review. Collection has not been launched.
+
+#### Next Steps:
+- When explicitly starting collection, verify requested GPT-6.2 Astra Ultra settings, and assign A to Formbricks and B to DuckDB.
+- Create only those two pinned clones and independent notebooks; record evidence or blocked status after each trace.
+- Review both pilot notebooks before assigning batch 2.
+
+#### Context Notes:
+- No planning blocker. The historical checkpoints keep their original launch assumptions. No dispatch, clone, staging or commit.
+
+#### Performance/Metrics:
+- 0/8 reviewed notebooks; 0/6 conditional sources activated.
+
+### Session: 2026-12-01 14:17:36Z
+
+#### Current Phase: Red
+
+#### Tests Written:
+- thirty_unique_pins: failed - Existing clone scope contains 14 unique pinned commits, not 30.
+
+#### Implementation Progress:
+- Resumed the last planning snapshot. Preserve the eight initial assignments, six conditional repos, notebook contract and four-worker cap.
+
+#### Current Focus:
+Expand S06 to exactly 30 useful repositories without running collection
+
+#### Next Steps:
+- Verify canonical repositories and specific source paths for the 16 additions. Compare unique engineering decisions, not star counts.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 14/30 repositories in the current catalog; no research clones.
+
+### Session: 2026-12-01 14:20:29Z
+
+#### Current Phase: Red
+
+#### Tests Written:
+- new_upstream_pins: passed - GitHub identified all 18 public non-archived additions. Old dbt-core URL redirects to dbt-labs/dbt; its v1.10.0 release preserves the Python implementation.
+
+#### Implementation Progress:
+- User allowed a modest increase. Added Zulip and Kafka to the shortlist for private-channel history and compacted-log rebuilds. Confirmed 2 pilot researchers then at most 4, plus 1 coordinator.
+
+#### Current Focus:
+Expand to 32 candidates; state staffing explicitly
+
+#### Next Steps:
+- Finish path checks, then align clone scope and PRD. No research run dispatched.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- (none recorded)
+
+### Session: 2026-12-01 14:21:27Z
+
+#### Current Phase: Red
+
+#### Tests Written:
+- (none recorded)
+
+#### Implementation Progress:
+- A Formbricks, B DuckDB, C Fineract and D Vendure each dispatched as gpt-6.2-astra at high reasoning. Direct output paths: S06-language-techstack-references/<owner>--<repo>.md. No second wave dispatched.
+
+#### Current Focus:
+First four Astra High workers dispatched; provide a reusable goal prompt for the whole corpus
+
+#### Next Steps:
+- Finish scope verification; coordinate returned first-wave evidence. Future goal must resume rather than duplicate active or completed work.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- (none recorded)
+
+### Session: 2026-12-01 14:27:47Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- duckdb_reference_review: passed - 24 pinned spans, 13 GitHub blobs match. Direct read: reservation, spill decision and scratch quota throw. Grouped-count check proposed not executed; no sizing guarantee.
+- vendure_reference_review: passed - 23 pinned spans, 14 upstream blobs match. Read settlement dispatch before transition plus error-value fixture that reads back Cancelled; fake gateway check proposed not run.
+
+#### Implementation Progress:
+- A: formbricks/formbricks > excalidraw/excalidraw > LadybirdBrowser/ladybird > grafana/grafana > metabase/metabase > discourse/discourse > zulip/zulip > spring-projects/spring-framework; B: duckdb/duckdb > sqlite/sqlite > mozilla-firefox/firefox > apache/iceberg > apache/kafka > torvalds/linux > postgres/postgres > mysql/mysql-server; C: apache/fineract > apache/iggy > debezium/debezium > temporalio/temporal > dbt-labs/dbt > kubernetes/kubernetes > lakehq/sail > tokio-rs/bytes; D: vendurehq/vendure > BurntSushi/ripgrep > zed-industries/zed > apache/flink > getsentry/sentry > open-telemetry/opentelemetry-collector > nodejs/node > hyperium/hyper
+- PRD and template now agree on four High workers, no batch barrier, 32 required direct-in-S06 files.
+
+#### Current Focus:
+32-reference production underway, four Astra High queues assigned
+
+#### Next Steps:
+- Review Formbricks and Fineract on handoff; inspect each new file as it is saved.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- Reviewed 2/32 (DuckDB and Vendure); 2 additional first-wave files in progress; no confirmed blocked repository.
+
+### Session: 2026-12-01 14:28:50Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- formbricks_and_fineract: passed - Verified 60 line links against 43 pinned blobs. Direct reads: identity index vs finished flag, command lookup triple vs posted transaction, report sign. Both references distinguish an acknowledged request from a durable business result.
+- sqlite_and_ripgrep: passed - Verified 12 line links across 8 blobs; read sticky pager error and B-tree rollback, plus mapped versus reader fallback and multiline case. Source review only.
+
+#### Implementation Progress:
+- (none recorded)
+
+#### Current Focus:
+First four passed source review; rolling queues underway
+
+#### Next Steps:
+- Check the two independent rendering traces, editor response versioning, product history and streaming checkpoints as workers write them.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 6/32 reviewed: Formbricks, DuckDB, Fineract, Vendure, SQLite, ripgrep. No blocked repository.
+
+### Session: 2026-12-01 14:32:22Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- excalidraw_and_zed: passed - Undo projection differs from exported scene; token generation and buffer version guard different asynchronous races. Checked all 19 source spans and 12 upstream blobs.
+- browser_comparison: passed - Ladybird checks subtree containment and saved inputs; Gecko propagates dirty reflow through dependent frames. Confirmed 22 pinned spans and 13 GitHub blobs; no browser run or speed ranking.
+- streaming_and_grouping: passed - Flink cleanup equality; Iggy contiguous checkpoints; Debezium chunk overlap; Sentry issue vs event counts. 42 pinned source links, source/test boundaries checked.
+
+#### Implementation Progress:
+- Resumed existing four workers with graph-first orientation, symbol lookup and caller/effect trace at every architecture decision; confirm claims in pinned code and identify missing edges. DuckDB root index crashed; bounded storage/buffer graph succeeded (81 nodes, 197 edges), trace Unload to UnloadAndTakeBlock matched overload source.
+
+#### Current Focus:
+Architecture review across browser, editor, data and payment layers
+
+#### Next Steps:
+- Review active observability, Iceberg, Temporal, Grafana and remaining queues; recheck final graph provenance and unchanged revisions.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 14/32 reviewed, including four first-wave repos; no blocked repository.
+
+### Session: 2026-12-01 14:33:06Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- reference_evidence_review: passed - 47 pinned source spans checked and 27 upstream blobs matched. Graph-led source review confirmed subscription installation vs selection order, unknown transaction outcome vs known abort, queue admission vs retry, activity invocation vs recorded history.
+
+#### Implementation Progress:
+- (none recorded)
+
+#### Current Focus:
+18 scoped references accepted after coordinator review
+
+#### Next Steps:
+- Reconcile remaining scope rows with files and graph traces; compare source against decisions before accepting.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 18/32 reviewed. Accepted in this checkpoint: grafana/grafana, apache/iceberg, open-telemetry/opentelemetry-collector, temporalio/temporal. No repository marked blocked.
+
+### Session: 2026-12-01 14:34:21Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- reference_evidence_review: passed - 36 pin-linked spans across 18 GitHub blobs. Inspected stage-grain SQL, compacted delete horizon, strict incremental watermark and false-write/backpressure path. SQLite examples and alternate-version Node fixture are not represented as upstream tests.
+
+#### Implementation Progress:
+- (none recorded)
+
+#### Current Focus:
+22 references reviewed; examining version, recovery and ownership boundaries
+
+#### Next Steps:
+- Reconcile remaining scope rows with files and graph traces; compare source against decisions before accepting.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 22/32 reviewed. Accepted in this checkpoint: metabase/metabase, apache/kafka, dbt-labs/dbt, nodejs/node. No repository marked blocked.
+
+### Session: 2026-12-01 14:35:38Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- reference_evidence_review: passed - 34 pinned line spans across 20 upstream blobs. Compared enclosing DB commit with queue delivery, expectation-before-list vs stale counts, and body ownership vs reusable HTTP/1 framing. Limits and separate falsification checks verified.
+
+#### Implementation Progress:
+- (none recorded)
+
+#### Current Focus:
+25 references reviewed; seven remaining
+
+#### Next Steps:
+- Reconcile remaining scope rows with files and graph traces; compare source against decisions before accepting.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 25/32 reviewed. Accepted in this checkpoint: discourse/discourse, kubernetes/kubernetes, hyperium/hyper. No repository marked blocked.
+
+### Session: 2026-12-01 14:36:26Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- reference_evidence_review: passed - Verified 13 line links and 7 GitHub blobs. Private shared history vs protected history changes results without turning archive access into a personal mention. Policy, query branch and tests checked.
+
+#### Implementation Progress:
+- (none recorded)
+
+#### Current Focus:
+26 reviewed; added direct navigation to all 32 study paths
+
+#### Next Steps:
+- Reconcile remaining scope rows with files and graph traces; compare source against decisions before accepting.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 26/32 reviewed. Accepted in this checkpoint: zulip/zulip. No repository marked blocked.
+
+### Session: 2026-12-01 14:36:55Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- reference_evidence_review: passed - 24 pinned spans and 10 origin blobs plus two external immutable Spark source ranges. Checked managed vs unmanaged acquisition and mandatory vs optional IRQ; verified legacy string-to-int behavior against Spark comparator and ANSI switch.
+
+#### Implementation Progress:
+- (none recorded)
+
+#### Current Focus:
+28 of 32 references reviewed
+
+#### Next Steps:
+- Reconcile remaining scope rows with files and graph traces; compare source against decisions before accepting.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 28/32 reviewed. Accepted in this checkpoint: torvalds/linux, lakehq/sail. No repository marked blocked.
+
+### Session: 2026-12-01 14:38:11Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- reference_evidence_review: passed - 18 pinned ranges and 9 upstream blobs. Reran pinned bytes test owned_dropped_exactly_once (1 passed, 122 filtered), and verified the quantified scope is reachable payload. PostgreSQL wait/recheck, NULL semantics and isolation transcript verified; no DB server run.
+
+#### Implementation Progress:
+- (none recorded)
+
+#### Current Focus:
+30 references reviewed; Spring application example and InnoDB comparison remain
+
+#### Next Steps:
+- Reconcile remaining scope rows with files and graph traces; compare source against decisions before accepting.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 30/32 reviewed. Accepted in this checkpoint: tokio-rs/bytes, postgres/postgres. No repository marked blocked.
+
+### Session: 2026-12-01 14:39:17Z
+
+#### Current Phase: Refactor
+
+#### Tests Written:
+- mysql_secondary_key_decision: passed - Verified row_ins_sec_index_entry_low to row_ins_scan_sec_index_for_duplicate in graph and pinned source; inspected actual lock fixture and expected result. Two-session alternate outcomes proposed only.
+- spring_rollback_boundary: passed - Verified imperative wrapper, exception rules and JDBC manager; real Fineract call and separately scoped version. Referenced framework tests read, not executed.
+- retained_source_payload: passed - Independent rerun: shared 32-byte field kept 8388608 source bytes reachable; independent copy kept zero. Not peak RSS.
+
+#### Implementation Progress:
+- Returned Spring to its owner for a real application call site; verified revised Fineract example explicitly distinguishes application and framework pins.
+
+#### Current Focus:
+All 32 references present; final reconciliation and upstream pin audit running
+
+#### Next Steps:
+- Reconcile all links, pins, four researcher handoffs, graph limits, final artifact counts and no staged files.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 32 content reviews performed, 0 partial and 0 blocked subject to final file/remote audit.
+
+### Session: 2026-12-01 14:40:08Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- coverage_and_provenance: passed - 32 unique scope pins = 32 PRD assignments = 32 direct files = 32 local index links; no subfolder duplicates. Confirmed exact origin, shallow HEAD and Git ignore for every checkout.
+- immutable_evidence_ranges: passed - 400 primary line links in 234 repository-specific source files matched full GitHub blob identities and existing line ranges. Four extra cross-repo spans verified in Fineract and Spark. All 32 filenames, headings and upstream identifiers checked.
+- architecture_and_decision_review: passed - Per-study graph symbol or edge reconciled with direct source and a counterexample or test. Scope-limited graphs were used when root coverage failed; no guarantee inferred from missing edges. Reviewed default, exception, cost, failure and distinguishing check in all 32.
+
+#### Implementation Progress:
+- All four Astra High workers handed off eight files each. Accepted all 25 core studies and seven comparisons as independent direct-in-S06 references. First column of CLONE_SCOPE.md opens each local reference.
+
+#### Current Focus:
+Complete: 32 standalone idiomatic references reviewed and reconciled
+
+#### Next Steps:
+- No outstanding work in this goal. To validate a particular runtime promise later, run that reference-specific proposed check on its stated pin and workload before promoting the claim.
+
+#### Context Notes:
+- Runtime coverage is intentionally different from document coverage. One pinned bytes test passed; retention fixture rerun, SQL microchecks are illustrative, Node check used a different version. The other cited tests and proposed checks retain their individual read/not-run labels.
+
+#### Performance/Metrics:
+- Reviewed: 32. Partial: 0. Blocked: 0. Remaining: 0. Nothing staged, committed or pushed.
