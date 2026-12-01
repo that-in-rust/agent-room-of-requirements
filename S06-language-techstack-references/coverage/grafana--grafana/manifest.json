@@ -15,21 +15,23 @@
   "shards": [
     "0001.jsonl",
     "0002.jsonl",
-    "0003.jsonl"
+    "0003.jsonl",
+    "0004.jsonl",
+    "0005.jsonl"
   ],
   "counts": {
-    "read": 9,
+    "read": 24,
     "nontext-inspected": 0,
-    "partial": 3,
-    "pending": 25309,
+    "partial": 1,
+    "pending": 25296,
     "blocked": 0
   },
   "next": {
-    "path": "pkg/services/provisioning/dashboards/file_reader_test.go",
+    "path": "pkg/services/ngalert/schedule/recording_rule_stale_test.go",
     "spans": [
       [
-        30164,
-        32540
+        0,
+        7665
       ]
     ]
   },
@@ -61,6 +63,15 @@
       "batch": "Classic dashboard provisioning",
       "graph": "Provisioner and saveDashboard not resolved in scheduler-scoped graph. Read pinned file reader, caller and tests.",
       "limits": "Dispatch evidence only; no database operations tested."
+    },
+    {
+      "batch": "Observe conflicting dashboard writers",
+      "graph": "Validator search returned zero; verified initial caller, poller, save guard and same/different org integration fixtures directly.",
+      "limits": "Classic provisioning, no timing or database test executed."
+    },
+    {
+      "batch": "Close dashboard reader tests and recording evaluator",
+      "limits": "Storage writes are mocked in provisioning tests; read, not run."
     }
   ]
 }

@@ -6,6 +6,9 @@
 | Send arbitrary matches through a JSON API | [I-002: Tag bytes separately from text](#i-002-tag-bytes-separately-from-text) | A text-only field suffices when valid Unicode is an enforced input contract, not a guess. |
 | Stream a helper's stdout and retain its diagnostics | [I-003](#i-003-drain-the-second-pipe-concurrently) | Avoid a drain thread when stderr is inherited or redirected and need not be captured in a pipe. |
 | Stop searching a helper's output early | [I-004](#i-004-distinguish-early-close-from-eof) | A complete-output or integrity check must surface a failed producer even if it wrote no diagnostics. |
+| Export enabled search rules to a pattern file | [I-005](#i-005-keep-zero-patterns-distinct-from-one-empty-pattern) | An intentionally empty expression is a real rule; preserve its line, including under inversion. |
+| Choose the input for an editor search | [I-006](#i-006-give-stdin-one-role-per-invocation) | Use stdin for a manifest only when the searchable contents live elsewhere. |
+| Make a workspace search reproducible across user profiles | [I-007](#i-007-choose-whether-a-search-inherits-user-configuration) | Honor the rc file when the feature promises the same search preferences as the user's terminal. |
 
 ## Architecture and Guarantees
 
@@ -14,6 +17,32 @@ The CLI's core crate decides which paths to walk, which reader to use, and which
 ### Journey: Search a preprocessor's output
 
 For a non-stdin input selected by the [preprocessor predicate and dispatch](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/core/search.rs#L257-L268), the [worker](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/core/search.rs#L298-L325) opens the file for the helper's stdin, also passes its path, and searches the child's stdout under the original path. It calls close even when the search has already returned an error, then reports the search error before any close error. Thus “matching bytes arrived” and “the helper finished successfully” are different observations. The [xzcat fixture](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/tests/misc.rs#L929-L942) expects matches in decompressed text; it skips when the helper is absent and says nothing about a failing helper. Read, not run.
+
+### Journey: Search a workspace for the selected rules
+
+## I-005: Keep zero patterns distinct from one empty pattern
+
+An editor with no enabled rules might serialize its list by joining with newlines and always appending a final newline. With `rg -f rules workspace`, that last byte changes the answer. The [line reader](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/cli/src/pattern.rs#L141-L157) appends one pattern per input line, including the empty string. A zero-byte file contributes no pattern. A single newline contributes one expression that matches empty text. The [collector](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/core/flags/hiargs.rs#L1047-L1077) deduplicates expressions, but does not discard empty ones.
+
+The distinction survives into [search dispatch](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/core/main.rs#L85-L100): [the early exit](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/core/flags/hiargs.rs#L534-L548) checks for zero patterns **and** no inversion. The [four-way regression](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/tests/regression.rs#L959-L992) uses a three-line haystack: zero patterns select no lines, one blank pattern selects all three, and `-v` reverses each answer. For a rule picker, serialize one record per enabled rule, not one newline per invocation. Do not implement “zero rules means skip the search” for an exclusion list: with inversion, those same three lines should survive. The fixture was read, not run.
+
+### Journey: Search an unsaved buffer or a selected set of files
+
+## I-006: Give stdin one role per invocation
+
+An unsaved document is not a path list. To search its current text, supply the expression via `-e`, the explicit haystack `-`, and send the document to stdin. To search a selection of saved files instead, supply the expression via `-e` and send a NUL-delimited path list to `--in0=-`; do not append a haystack `-`. NUL framing keeps a newline inside a filename from turning it into two records. It does not create another input stream.
+
+The [CLI caller](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/core/flags/hiargs.rs#L145-L150) collects patterns before paths. Reading patterns with [`-f -`](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/core/flags/hiargs.rs#L1056-L1073) marks stdin consumed; [path selection](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/core/flags/hiargs.rs#L1116-L1155) checks that state and requires at least one path when the manifest flags are the sole path sources. [Record decoding](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/core/flags/hiargs.rs#L1246-L1295) also interprets a record equal to `-` as stdin, not an ordinary filename: use `./-` for a file literally named `-` in the working directory. The [CLI controls](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/tests/input.rs#L92-L120) expect status 2 for `--in0 -` plus `-` and for asking to search stdin twice. The [empty-selection case](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/tests/input.rs#L178-L186) expects status 2 even in a directory containing matches. An editor can return an empty selection locally; omitting the manifest flag is not equivalent, since [implicit input selection](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/core/flags/hiargs.rs#L1156-L1183) may choose stdin or the working directory. Tests inspected, not run.
+
+### Journey: Run the same editor query under two user profiles
+
+## I-007: Choose whether a search inherits user configuration
+
+Two editors launch the same binary with identical arguments. One finds capitalized `Sherlock` for lowercase `sherlock`; the other finds nothing. The [integration fixture](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/tests/feature.rs#L322-L339) changes only the config environment between calls. Its [test command factory](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/tests/util.rs#L152-L169) normally removes `RIPGREP_CONFIG_PATH`, so the difference is deliberate.
+
+The [first parse](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/core/flags/parse.rs#L69-L94) handles the actual command line. Help and version can return immediately; `--no-config` also returns before loading the rc file. Otherwise [the second parse](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/core/flags/parse.rs#L95-L114) starts from fresh defaults with rc arguments first and the command line second. This is an argument sequence, not a dictionary of settings: an extra `-e` in the rc file can add a pattern rather than being canceled by an explicit editor pattern. Each [nonblank, noncomment rc line](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/core/flags/config.rs#L85-L107) is one argument, not shell syntax. Use `--context=2`, for example, not a single line containing `--context 2`.
+
+For a reproducible query, pass `--no-config` on the actual search, not merely on a version probe. For a terminal-compatible UI, honor the config but do not promise that a successful probe validated it: an unknown flag can fail the real parse. Conversely an [unreadable rc file](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/core/flags/config.rs#L31-L49) emits a nonfatal message and supplies no arguments; that is not proof that the requested preferences were applied. This decision isolates rc settings, not filesystem ignore rules or every environmental difference. Test read, not run.
 
 ## I-003: Drain the second pipe concurrently
 

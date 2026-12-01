@@ -12,6 +12,7 @@
 | Skip index maintenance during a base-column update | [I-008](#i-008-track-membership-as-well-as-key-changes): propagate indirect changes before pruning | Maintain the index conservatively when a dependency cannot be proved unaffected. |
 | Substitute an indexed value for an expression | [I-009](#i-009-check-the-representation-before-reusing-an-index-value): check type as well as expression | Compute from the base row when storage changes the value's observable type. |
 | Update a row after a mutating callback | [I-010](#i-010-reload-only-fields-the-statement-does-not-own): preserve assigned results and refresh untouched fields | A side-effect-free hook that cannot change the row needs no reload. |
+| Instrument writes from one connection without changing every writer | [I-011](#i-011-scope-the-trigger-to-its-owner): use a connection-local trigger | A rule that every writer must follow cannot depend on a TEMP trigger installed by one connection. |
 
 ## Architecture and Guarantees
 
@@ -112,6 +113,12 @@ The [paired fixture](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc692
 For an editor applying a patch after a synchronous extension hook, define whether expressions use the pre-hook snapshot, and carry an assigned-field mask through the hook. Revalidate row identity before merging. If extensions only validate and cannot mutate, keep the simpler prepared write. If independent writers can intervene, this local sequencing alone is not concurrency control.
 
 **Coordinator CLI run.** On the same pinned build, the verbatim SQL body of `trigger1-18.0` returned `1|1000|2`; after resetting the row, `trigger1-18.1` returned `1|3|2`. These are observed CLI results, not a run of the Tcl harness.
+
+## I-011: Scope the Trigger to Its Owner
+
+Choosing the table a trigger observes does not choose the lifetime of the trigger. The [INSERT compiler](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/insert.c#L999-L1005) asks which triggers apply while preparing work on the target. [Trigger installation](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/trigger.c#L423-L437) records a trigger in its owning schema; it attaches the trigger directly to the table's list only when trigger and table share a schema. [Statement compilation](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/trigger.c#L59-L76) combines the table's list with matching triggers from **this connection's** TEMP schema, checking the target schema as well as the table name. [The caller filters by operation](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/trigger.c#L837-L859). The scoped graph had no trigger-list symbol; these are direct calls from the pin.
+
+[The two-connection control](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/test/trigger1.test#L360-L379) installs a TEMP trigger on the first connection. Its insert adds a row to the log; the second connection inserts into the same database, but the log does not grow. Contrast the [persistent trigger found after close and reopen](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/test/trigger1.test#L430-L443). For a one-session import, a TEMP trigger can collect side effects without changing the behavior of unrelated writers. In a connection pool it belongs to the physical connection, not to the logical job: explicitly remove it or retire that connection after the import. For a database-wide invariant use a persistent rule; installing a TEMP trigger on whichever connection runs migrations leaves normal writers outside it. The two-connection cases were read, not run.
 
 ## Coverage and Handoff
 

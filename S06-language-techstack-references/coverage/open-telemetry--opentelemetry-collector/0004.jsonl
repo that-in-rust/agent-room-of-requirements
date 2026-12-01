@@ -1,0 +1,2 @@
+{"path":"service/internal/graph/graph_update.go","mode":"100644","type":"blob","oid":"56a438e192cf73a5bbe757f809097612380358e9","status":"partial","spans":[[1628,6901]],"note":"Shared receiver expansion, partial-reload applicability and stop/build/start sequencing."}
+{"path":"service/internal/graph/graph_update_test.go","mode":"100644","type":"blob","oid":"ee56766fa00bc078dcbb045cfb70fd714c4ad0d9","status":"partial","spans":[[27516,29374]],"note":"Changing traces only rebuilds one physical receiver shared with metrics; both signals registered at start."}

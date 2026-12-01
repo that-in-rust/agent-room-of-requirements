@@ -17,15 +17,49 @@
     "0005.jsonl",
     "0006.jsonl",
     "0007.jsonl",
-    "0008.jsonl"
+    "0008.jsonl",
+    "0009.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 25,
+    "read": 26,
     "nontext-inspected": 2,
-    "partial": 5,
-    "pending": 2296,
+    "partial": 6,
+    "pending": 2294,
     "blocked": 0
   },
-  "next": "test/trigger1.test bytes [0,6000) of 24442; [19513,20542) already read."
+  "next": "src/trigger.c bytes [0,1169) of 56935.",
+  "latest_batch": {
+    "test/trigger1.test": [
+      [
+        0,
+        19513
+      ],
+      [
+        20542,
+        24442
+      ]
+    ],
+    "src/insert.c": [
+      [
+        36125,
+        36646
+      ]
+    ],
+    "src/trigger.c": [
+      [
+        1169,
+        3386
+      ],
+      [
+        14884,
+        16015
+      ],
+      [
+        28458,
+        31087
+      ]
+    ]
+  },
+  "open_question": "How does schema reloading reattach a TEMP trigger when an attached database is replaced?"
 }

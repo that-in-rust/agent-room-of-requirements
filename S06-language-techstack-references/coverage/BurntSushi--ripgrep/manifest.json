@@ -16,17 +16,19 @@
   "shards": [
     "0001.jsonl",
     "0002.jsonl",
-    "0003.jsonl"
+    "0003.jsonl",
+    "0004.jsonl",
+    "0005.jsonl"
   ],
   "counts": {
-    "read": 11,
+    "read": 17,
     "nontext-inspected": 1,
-    "partial": 2,
-    "pending": 217,
+    "partial": 6,
+    "pending": 207,
     "blocked": 0
   },
   "cursor": {
-    "path": "crates/core/search.rs",
+    "path": "crates/core/main.rs",
     "line": 1,
     "byte": 0
   },

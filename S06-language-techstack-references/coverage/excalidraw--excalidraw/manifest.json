@@ -24,21 +24,22 @@
     "0010.jsonl",
     "0011.jsonl",
     "0012.jsonl",
-    "0013.jsonl"
+    "0013.jsonl",
+    "0014.jsonl"
   ],
   "counts": {
-    "read": 70,
+    "read": 73,
     "nontext-inspected": 6,
-    "partial": 1,
-    "pending": 1297,
+    "partial": 2,
+    "pending": 1293,
     "blocked": 0
   },
   "next": {
     "path": "packages/excalidraw/components/App.tsx",
     "spans": [
       [
-        121723,
-        129915
+        130478,
+        138670
       ]
     ]
   },
@@ -93,6 +94,11 @@
     {
       "batch": "Finish live input on mode change",
       "graph": "Sparse graph lacks terminateActiveInteraction; caller and tests read directly."
+    },
+    {
+      "batch": "Library template insertion",
+      "graph": "Library search returned storage adapters and serialization, not the copier; duplicateElements inbound trace unresolved. Used pinned App, duplicate and binding source.",
+      "limits": "Mocked drops; built-in reference fields only. No runtime execution."
     }
   ]
 }

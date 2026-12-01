@@ -2,8 +2,8 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 16:43:54Z
-- Current Phase: Green
+- Updated: 2026-12-01 16:47:02Z
+- Current Phase: Red
 - Status: Reopened under the revised PRD. Earlier 32-file acceptance describes the first pass only; no reference is accepted against the deeper standard yet.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
 
@@ -1096,3 +1096,28 @@ First verified complete pinned file census: bytes 47/47. C is conducting the non
 
 #### Performance/Metrics:
 - 144 written, 64 new, at least five established entries strengthened, no mergers claimed. 37 distinct fresh entry verdicts recorded plus inherited bytes I-001. 512 full text, 11 nontext and 93 partial across 1,045,448 paths. One complete census; zero whole-guide acceptances verified.
+
+### Session: 2026-12-01 16:47:02Z
+
+#### Current Phase: Red
+
+#### Tests Written:
+- bytes_guide_review_round1: RETURN - C checked all 47 files/422646 bytes/7 shards and tested transfer of all five decisions against pinned source. I-001 (inherited), I-002 and I-003 already had verdicts; fresh I-004 PASS for invalid width versus incomplete font-offset data; I-005 PASS for a renderer retaining a frozen sibling while a scanner tries to reclaim capacity. Missing: safe put_slice copies then advances; manually advancing exposes only the initialized prefix. B has been given source targets buf_mut.rs:246-263 and bytes_mut.rs:1291-1317 and the 64 offered/12 filled counterexample. No new ID. C to reread and explicitly rule on the repair.
+- E_reviews_F_depth: 4 entry PASS - SQLite I-008: unchanged count can hide a different loading bay entering a dispatch index. I-009: rounded display weights need not preserve ordering by actual weight. I-010: retain an assigned print quote and reload an unassigned tray that a hook changed. Collector I-003: resend the sheets identified as failed, not a number of failures. Enforcement and contrasting fixtures confirmed; tests read, not run by reviewer E.
+- coordinator_checks_reader_choices: 2 entry PASS - Grafana I-006: two editorial feeds can publish a conflicting catalog entry before a periodic validator quarantines the feeds. For attribution before any write, arbitrate at publication; provider-name validation is not content ownership. Zed I-006: a rehearsal program should restore eligible scores before ranking by a sampled front-to-back list, reverse when the last-opened score gains focus; exact layouts require a coherent snapshot. Checked previous session ID, filtering, order and fixtures. Source clarifies nonempty local paths all must exist and include a directory. Fixtures read, not run.
+- snapshot_integrity: passed - 32 maps; 457 pinned map and journey ranges and 346 numbered-source ranges; index targets, frozen objects and status counts, library and staged whitespace passed.
+
+#### Implementation Progress:
+- Nine additional choices since faf92dd include three ripgrep CLI cases (absent patterns vs an empty pattern; stdin ownership; inherited configuration), template identity remapping in Excalidraw, duplicate handling in Grafana, response trailers in Hyper, Collector instance rebuilds, SQLite trigger ownership and Zed session restore.
+
+#### Current Focus:
+Close the independent bytes guide-level RETURN. Passing five entry reviews and reconciling all files did not establish that the architecture explains initialized length versus writable storage.
+
+#### Next Steps:
+- A hyperium--hyper {'path': 'src/proto/h1/decode.rs', 'line': 1, 'byte': 0}; B tokio-rs--bytes None; C temporalio--temporal {'path': 'chasm/request_ids_test.go', 'line': 1, 'byte': 0}; D apache--flink {'path': 'flink-streaming-java/src/test/java/org/apache/flink/streaming/runtime/operators/windowing/MergingWindowSetTest.java', 'line': 507, 'byte': 23236}; E kubernetes--kubernetes {'path': 'pkg/controller/garbagecollector/graph_builder.go', 'spans': [[24660, 31069]]}; F open-telemetry--opentelemetry-collector service/internal/graph/graph_update.go bytes [6901,11000) of 12787. B to fix bytes before C rechecks; then resume B ripgrep at current manifest cursor. C continues Sail, E Grafana, F Collector; refresh the owner-specific pointers on resume. No full corpus acceptance until all 32 guides independently pass and all file inventories reconcile.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 153 patterns written, 73 new, at least five established decisions substantively strengthened and zero merges claimed; 45 fresh patterns independently checked plus inherited bytes I-001. 558 complete text paths, 12 nontext-inspected, 100 partial of 1,045,448. One complete census and zero accepted whole guides.

@@ -12,15 +12,15 @@
   "license": "crates/project/Cargo.toml: GPL-3.0-or-later for the project crate; do not assume uniform licensing.",
   "missing_receipt": "pending",
   "cursor": {
-    "path": "crates/project/src/git_store.rs",
-    "line": 3356,
-    "byte": 130140
+    "path": "crates/workspace/src/persistence.rs",
+    "line": 2381,
+    "byte": 87894
   },
   "totals": {
-    "read": 5,
-    "partial": 8,
-    "pending": 4391,
-    "nontext-inspected": 0,
+    "read": 7,
+    "partial": 10,
+    "pending": 4386,
+    "nontext-inspected": 1,
     "blocked": 0
   }
 }
