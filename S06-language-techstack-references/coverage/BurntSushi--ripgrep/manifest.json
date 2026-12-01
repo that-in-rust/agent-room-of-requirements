@@ -35,17 +35,19 @@
     "0019.jsonl",
     "0020.jsonl",
     "0021.jsonl",
-    "0022.jsonl"
+    "0022.jsonl",
+    "0023.jsonl",
+    "0024.jsonl"
   ],
   "counts": {
-    "read": 118,
+    "read": 123,
     "nontext-inspected": 10,
     "partial": 0,
-    "pending": 103,
+    "pending": 98,
     "blocked": 0
   },
   "cursor": {
-    "path": "crates/ignore/src/incremental.rs",
+    "path": "crates/ignore/src/dir.rs",
     "line": 1,
     "byte": 0
   },

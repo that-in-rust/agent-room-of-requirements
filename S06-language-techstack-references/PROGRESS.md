@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 17:32:43Z
+- Updated: 2026-12-01 17:35:29Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1497,3 +1497,29 @@ Check concrete reader choices at the form, service and fulfillment boundaries.
 
 #### Performance/Metrics:
 - 238 written; 158 genuinely new; at least six inherited decisions strengthened; no merges claimed. 92 distinct fresh entries independently checked plus four inherited. 1,194 fully read text files, 21 nontext inspected, 192 partial of 1,045,448 paths. 2/32 whole guides accepted.
+
+### Session: 2026-12-01 17:35:29Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- ripgrep_persist_matching_policy: independent entry PASS, runtime - I-014: pinned globset serde_impl.rs:8-42 writes glob text and reads it with default Glob::new. Five upstream serde_impl tests passed. Independent Rust executable linked the pinned globset+serde_json: custom literal_separator=true and *.rs serialized as just the pattern string. (a.rs,src/a.rs) matched (true,false) originally, (true,true) after normal reload, (true,false) after explicitly restoring option. Transfer: a saved root-scoped asset filter must persist matching policy as well as user text. First direct rustc harness needed the dependency search path corrected; final fixture passed.
+- ripgrep_ignore_reload: independent entry PASS, runtime - I-015: incremental.rs:351-377 reuses parent policy; 853-875 edits rules on disk and distinguishes behavior of old vs rebuilt matcher on both previously seen and newly arrived files. All 34 pinned incremental:: upstream tests passed after obtaining the missing locked dev dependency. For a media-library index, refreshing only the next arrival omits files newly allowed by a policy change: rebuild the matcher and reconsider affected descendants. No watcher or performance benchmark was run.
+- metabase_retain_clicked_bucket: independent entry PASS, source plus SQL transfer - I-005: zoom_in_timeseries.cljc:64-95,113-142 filters the old bucket and replaces the breakout; pinned CLJC fixtures 49-75,185-197 read only. On isolated PostgreSQL, a room-visits drill for 2022 by quarter and room produced Q1 A=1/B=1 and Q2 A=1. Merely regrouping added a 2023 B visit to Q1; filtering alone returned annual A=2/B=1 without quarters. Aggregate, population and sibling grouping are separate. SQL transfer, not Metabase end-to-end; stopped server.
+- fineract_servicing_vs_journal: independent entry PASS, source only - I-010: WorkingCapitalLoanChargeOffWriteServiceImpl.java:101-133 reads outstanding balance, records tag/allocations and calls accounting; feature lines 259-273,333-341 preserve active status, later repayment and block undo after same-day activity. Accounting integration fixture:145-155,225-244 contrasts principal-only product with two postings and disabled accounting with no posting but real charge-off ID. For a reconciliation dashboard in this product, neither summing face amounts nor looking exclusively for a journal entry proves servicing status. Tests read, not executed; implementation semantics only.
+- staged_integrity: passed - 32 guides and 1,083 mapped ranges; 341 additional headed-section ranges, frozen file receipts, independent accepted blobs, staged whitespace and library check passed.
+
+#### Implementation Progress:
+- Two new decisions: ripgrep cached directory policy after a rule edit and Fineract backdated payoff quotes versus statements. Independent checks also covered custom glob persistence, drilling into time buckets, and charge-off accounting versus servicing state.
+
+#### Current Focus:
+Verify policy reconstruction and the meaning of scoped aggregate results.
+
+#### Next Steps:
+- A metabase--metabase {'path': 'src/metabase/query_processor/streaming/common.clj', 'line': 1, 'byte': 0}; B BurntSushi--ripgrep {'path': 'crates/ignore/src/dir.rs', 'line': 1, 'byte': 0}; C apache--fineract {'path': 'fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloan/domain/WorkingCapitalLoanBalance.java', 'line': 1, 'byte': 0}; D nodejs--node {'path': 'lib/internal/http/client.js', 'line': 1144, 'byte': 36897}; E spring-projects--spring-framework {'path': 'spring-webmvc/src/main/java/org/springframework/web/servlet/DispatcherServlet.java', 'spans': [[11120, 19312]]}; F mysql--mysql-server storage/innobase/srv/srv0start.cc bytes [82160,86256) of 98050. A: preserve the selected population when refining a chart. B: finish contiguous remaining frozen-tree files in ripgrep and prepare whole-guide review. C: when can a backdated quote actually be posted? D: distinguish start/completion ownership on the next Node path. E: find a real state/lifecycle counterexample in Spring. F: identify the next effect boundary in MySQL. Resume on actual next unread spans in the scoped manifests.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 240 written; 160 genuinely new; at least six inherited decisions strengthened; no merges claimed. 96 distinct fresh entries independently checked plus four inherited. 1,215 fully read text files, 21 nontext inspected, 191 partial of 1,045,448 paths. 2/32 whole guides accepted.
