@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 17:35:29Z
+- Updated: 2026-12-01 17:38:12Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1523,3 +1523,28 @@ Verify policy reconstruction and the meaning of scoped aggregate results.
 
 #### Performance/Metrics:
 - 240 written; 160 genuinely new; at least six inherited decisions strengthened; no merges claimed. 96 distinct fresh entries independently checked plus four inherited. 1,215 fully read text files, 21 nontext inspected, 191 partial of 1,045,448 paths. 2/32 whole guides accepted.
+
+### Session: 2026-12-01 17:38:12Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- kubernetes_slow_start: independent entry PASS, source only - I-005: replica_set.go:691-710 pre-registers bounded creation expectations; 944-967 doubles only after an entire successful batch. A failed callback does not undo concurrent successes. Lines 730-752 subtract deficit minus successes, not just calls not launched. replica_set_test.go:1905-1946 controls zero, full and partial quota: 10 requested, capacity 5, 7 attempts, 5 successes, 5 expectations to cancel. Transfer: a shared printer spool quota can justify stopping future batches; an invalid individual envelope is not evidence that unrelated envelopes should be dropped. Go tests inspected, not executed.
+- zed_fold_overlap: review finding, not credited as PASS yet - I-008: fold.rs:924-940 records first and last up to 32 bytes; restore:1097-1116 checks exact offsets first, but searches for a distinct ending sample only after the starting sample. Independent ASCII simulation: 48-byte A*16+B*16+C*16 shifted one byte yields no fallback unless a repeated ending sample occurs later; with later suffix it yielded [1,82) instead of [1,49). Disjoint 64-byte control relocated correctly. Regression is not asserted; observed source behavior and standalone transfer, not a live Zed run. Owner notified to strengthen I-008 then rereview. Reversible visual state should not serve as an automatic edit anchor.
+- ripgrep_inventory_audit: passed, incomplete - Compared all 231 frozen path names against actual current receipt rows early in the interval. In that snapshot 98 remained: 30 benchsuite paths (901680 unread bytes), 21 core, 16 ignore, and root/build/docs/other files. No coverage granted for enumerating them. Assigned C an independent decision-level review of B while B completes the inventory; do not accept the whole guide until its final body and complete receipts pass.
+- staged_integrity: passed - 32 maps, 1116 mapped ranges and 341 additional headed-section ranges; frozen per-file receipts, accepted guide hashes, library and whitespace checks passed.
+
+#### Implementation Progress:
+- Three decisions added: MySQL rejects nonmatching rows from a committed view but must lock/recheck before writing; Node tracks partial-write offsets within the current buffer batch; Spring separates durable redirect identity from a single-use notice. One Zed transfer counterexample sent for revision, not counted as a discovery or pass.
+
+#### Current Focus:
+Audit remaining source-reading work and narrow the fold-relocation guarantee.
+
+#### Next Steps:
+- A apache--iggy {'path': 'core/partitions/src/iggy_partition.rs', 'line': 2378, 'byte': 102105}; B BurntSushi--ripgrep {'path': 'benchsuite/benchsuite', 'line': 1, 'byte': 0}; C apache--fineract {'path': 'fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloan/domain/WorkingCapitalLoanBalance.java', 'line': 1, 'byte': 0}; D nodejs--node {'path': 'lib/internal/http/client.js', 'line': 1144, 'byte': 36897}; E spring-projects--spring-framework {'path': 'spring-webmvc/src/main/java/org/springframework/web/servlet/support/RequestContextUtils.java', 'spans': [[0, 9050]]}; F mysql--mysql-server storage/innobase/row/row0sel.cc bytes [165506,169602) of 219007. A: follow a new ordinary append/read or UI journey. B: resolve outstanding frozen-tree paths, including benchmark data. C: non-author ripgrep review against current exact blob, then return to Fineract. D: add the Zed overlap distinction and follow actual Node write offsets. E: what survives a redirect and when is flash consumed? F: which row version may reject or authorize an update?
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 243 written; 163 genuinely new; at least six inherited decisions strengthened; no merges claimed. 97 distinct fresh entries independently checked plus four inherited; Zed I-008 follow-up pending. 1,257 fully read text files, 21 nontext inspected, 199 partial of 1,045,448 paths. 2/32 guides accepted.

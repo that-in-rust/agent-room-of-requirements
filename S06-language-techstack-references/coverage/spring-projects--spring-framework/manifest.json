@@ -16,21 +16,22 @@
     "0003.jsonl",
     "0004.jsonl",
     "0005.jsonl",
-    "0006.jsonl"
+    "0006.jsonl",
+    "0007.jsonl"
   ],
   "counts": {
-    "read": 13,
+    "read": 21,
     "nontext-inspected": 0,
-    "partial": 3,
-    "pending": 11450,
+    "partial": 5,
+    "pending": 11440,
     "blocked": 0
   },
   "next": {
-    "path": "spring-webmvc/src/main/java/org/springframework/web/servlet/DispatcherServlet.java",
+    "path": "spring-webmvc/src/main/java/org/springframework/web/servlet/support/RequestContextUtils.java",
     "spans": [
       [
-        11120,
-        19312
+        0,
+        9050
       ]
     ]
   },
@@ -62,6 +63,11 @@
     {
       "batch": "Dispatcher prefix and two MVC contracts read. No guide change.",
       "limits": "API contracts, not tests or claims of a particular deployed resolver order."
+    },
+    {
+      "batch": "I-005: choose redirect URL attributes, flash, or the current form model. DispatcherServlet.java now covered end to end.",
+      "graph": "Exact search and inbound trace missed flash retrieval; index covers 12 files vs 11,466 tracked paths. Verified handler, adapter, redirect view, servlet and session implementation on the pin.",
+      "limits": "Manager tests use mock storage; standalone GET explicitly injects flash. No tests run, tab isolation or delivery guarantee."
     }
   ]
 }

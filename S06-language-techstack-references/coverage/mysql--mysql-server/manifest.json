@@ -14,48 +14,105 @@
     "0002.jsonl",
     "0003.jsonl",
     "0004.jsonl",
-    "0005.jsonl"
+    "0005.jsonl",
+    "0006.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 9,
+    "read": 17,
     "nontext-inspected": 0,
-    "partial": 10,
-    "pending": 61051,
+    "partial": 14,
+    "pending": 61039,
     "blocked": 0
   },
-  "next": "storage/innobase/srv/srv0start.cc bytes [82160,86256) of 98050.",
+  "next": "storage/innobase/row/row0sel.cc bytes [165506,169602) of 219007.",
   "latest_batch": {
-    "storage/innobase/srv/srv0start.cc": [
+    "sql/sql_update.cc": [
       [
-        78064,
-        82160
+        31675,
+        35111
       ]
     ],
-    "sql/handler.cc": [
+    "storage/innobase/row/row0sel.cc": [
       [
-        324413,
-        327829
+        164188,
+        165506
+      ],
+      [
+        177477,
+        181747
+      ],
+      [
+        205913,
+        206586
       ]
     ],
-    "sql/binlog/recovery.cc": [
+    "storage/innobase/include/trx0trx.h": [
+      [
+        47934,
+        48910
+      ]
+    ],
+    "storage/innobase/row/row0vers.cc": [
+      [
+        52715,
+        56053
+      ]
+    ],
+    "storage/innobase/include/row0vers.h": [
       [
         0,
-        2525
+        6922
       ]
     ],
-    "sql/binlog/recovery.h": [
+    "storage/innobase/include/row0vers.ic": [
       [
         0,
-        6662
+        1525
       ]
     ],
-    "sql/xa/recovery.cc": [
+    "mysql-test/suite/innodb/t/innodb-semi-consistent.test": [
       [
         0,
-        18873
+        7087
+      ]
+    ],
+    "mysql-test/suite/innodb/r/innodb-semi-consistent.result": [
+      [
+        0,
+        3799
+      ]
+    ],
+    "mysql-test/suite/innodb/t/innodb-semi-consistent-master.opt": [
+      [
+        0,
+        29
+      ]
+    ],
+    "mysql-test/t/partition_innodb_semi_consistent.test": [
+      [
+        0,
+        4265
+      ]
+    ],
+    "mysql-test/r/partition_innodb_semi_consistent.result": [
+      [
+        0,
+        3694
+      ]
+    ],
+    "mysql-test/t/partition_innodb_semi_consistent-master.opt": [
+      [
+        0,
+        29
+      ]
+    ],
+    "storage/innobase/handler/ha_innodb.cc": [
+      [
+        360733,
+        363256
       ]
     ]
   },
-  "open_question": "Which restart fixture distinguishes an engine-only prepare from coordinator-prepared before XA RECOVER lists the XID?"
+  "open_question": "How does InnoDB restore the scan cursor when a provisional candidate is moved or deleted before the locking reread? XA restart fixture question from 0005 remains open."
 }
