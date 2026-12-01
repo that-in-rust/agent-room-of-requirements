@@ -25,13 +25,14 @@
     "0011.jsonl",
     "0012.jsonl",
     "0013.jsonl",
-    "0014.jsonl"
+    "0014.jsonl",
+    "0015.jsonl"
   ],
   "counts": {
-    "read": 73,
+    "read": 76,
     "nontext-inspected": 6,
     "partial": 2,
-    "pending": 1293,
+    "pending": 1290,
     "blocked": 0
   },
   "next": {
@@ -99,6 +100,11 @@
       "batch": "Library template insertion",
       "graph": "Library search returned storage adapters and serialization, not the copier; duplicateElements inbound trace unresolved. Used pinned App, duplicate and binding source.",
       "limits": "Mocked drops; built-in reference fields only. No runtime execution."
+    },
+    {
+      "batch": "Host veto across editor interactions",
+      "graph": "Neither reconcileDuplicatedElements nor duplicateDraggedSelection resolved in sparse graph; read action, App delegate, reconciliation and full test suite source.",
+      "limits": "No UI tests run; whole-element paths only, not line-point editing."
     }
   ]
 }

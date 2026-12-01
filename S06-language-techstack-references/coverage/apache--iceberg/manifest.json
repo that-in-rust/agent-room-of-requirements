@@ -10,15 +10,65 @@
   "inventory_method": "Compared recursive NUL Git inventory at detached HEAD with frozen tree; counted NUL entries.",
   "status": "partial",
   "shards": [
-    "0001.jsonl"
+    "0001.jsonl",
+    "0002.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 3,
+    "read": 4,
     "nontext-inspected": 0,
-    "partial": 1,
-    "pending": 6755,
+    "partial": 4,
+    "pending": 6751,
     "blocked": 0
   },
-  "next": "core/src/test/java/org/apache/iceberg/TestIncrementalDataTableScan.java bytes [0,4132) of 13070."
+  "next": "core/src/main/java/org/apache/iceberg/BaseUpdatePartitionSpec.java bytes [0,4096) of 19440.",
+  "latest_batch": {
+    "core/src/test/java/org/apache/iceberg/TestIncrementalDataTableScan.java": [
+      [
+        0,
+        4132
+      ],
+      [
+        5744,
+        11841
+      ],
+      [
+        12990,
+        13070
+      ]
+    ],
+    "core/src/main/java/org/apache/iceberg/BaseTable.java": [
+      [
+        5281,
+        5591
+      ]
+    ],
+    "core/src/main/java/org/apache/iceberg/BaseUpdatePartitionSpec.java": [
+      [
+        9250,
+        10241
+      ],
+      [
+        11453,
+        13140
+      ]
+    ],
+    "core/src/test/java/org/apache/iceberg/TestUpdatePartitionSpec.java": [
+      [
+        7537,
+        9182
+      ],
+      [
+        12629,
+        14239
+      ]
+    ],
+    "core/src/main/java/org/apache/iceberg/FastAppend.java": [
+      [
+        2804,
+        3524
+      ]
+    ]
+  },
+  "open_question": "When can re-adding a previously dropped transform reuse a historical field ID?"
 }

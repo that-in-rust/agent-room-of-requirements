@@ -2,9 +2,9 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 16:47:02Z
-- Current Phase: Red
-- Status: Reopened under the revised PRD. Earlier 32-file acceptance describes the first pass only; no reference is accepted against the deeper standard yet.
+- Updated: 2026-12-01 16:50:12Z
+- Current Phase: Green
+- Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
 
 ## Sessions
@@ -1121,3 +1121,29 @@ Close the independent bytes guide-level RETURN. Passing five entry reviews and r
 
 #### Performance/Metrics:
 - 153 patterns written, 73 new, at least five established decisions substantively strengthened and zero merges claimed; 45 fresh patterns independently checked plus inherited bytes I-001. 558 complete text paths, 12 nontext-inspected, 100 partial of 1,045,448. One complete census and zero accepted whole guides.
+
+### Session: 2026-12-01 16:50:12Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- bytes_rereview: whole-guide ACCEPT - C reread guide blob 38a79b24056ae20c1e78766fc55fdfd36c9d05d3 after B closed the initialized-length gap. Verified pinned safe put_slice copies before advance and BytesMut checks physical capacity, not initialization. Rereview sustained I-001–005; no extra ID or new review count. Manifest records owner B, reviewer C, source pin, accepted blob, IDs and 47 verified paths. Coordinator checked staged guide matches the reviewed blob and frozen recursive tree equals Git; 47 distinct text blobs, 422646 bytes, zero pending. This verdict does not apply to the older guide blob.
+- short_read_transfer: passed - Compiled and ran the safe short-read example against the pinned default-feature bytes crate: 13 bytes read into a 4096-byte array, exactly 13 visible, next read at EOF appended zero. No uninitialized memory was read. This check is not proof that 13 bytes form a complete protocol frame.
+- hyper_server_trailers: 7 passed - Exact aae34e972239d1c960a1f746bdca5eaf1bb5f0ec source archive, cargo test --features full --test server http1_trailer_: all seven passed, 94 other server tests filtered. No upstream lockfile; compatible dependencies resolved on this host. Initial offline dependency resolution lacked want 0.3.2 and ran no tests; later standard Cargo run succeeded. Not the full Hyper suite.
+- D_reviews_C_depth: 4 entry PASS - Debezium I-004: a print spooler with the same admission and spill limits never reaches spill. dbt I-003: a last-shard hook cannot safely publish an index while one middle shard failed. Sail I-003: signalling streaming stop does not join or prove completion. Temporal I-003: a bounded store can evict an ID while retry is still possible. D read callers, branches and controls; covered scope only, no upstream runtime checks in this review.
+- snapshot_integrity: passed - 32 maps, 476 pinned map/journey ranges; 333 numbered-entry ranges. All fresh task links and all 32 manifest counts and receipt bounds pass. Accepted manifest additionally matches staged guide ID, actual pinned recursive tree, complete coverage, distinct author/reviewer and all decision IDs. Library and staged whitespace pass.
+
+#### Implementation Progress:
+- Five additional distinct decisions since 24b2df7: three ripgrep output/completion choices, positional identity in a compact layout, and rejecting new embedded-editor objects without consuming every interaction. The initialization fix strengthens I-003 rather than earning a sixth bytes entry.
+
+#### Current Focus:
+First guide accepted against the architecture-first requirements: tokio-rs/bytes. Publication is tied to the exact guide Git blob the independent reviewer saw.
+
+#### Next Steps:
+- A hyperium--hyper {'path': 'src/proto/h1/decode.rs', 'line': 1, 'byte': 0}; B tokio-rs--bytes None; C temporalio--temporal {'path': 'chasm/request_ids_test.go', 'line': 1, 'byte': 0}; D apache--flink {'path': 'flink-streaming-java/src/test/java/org/apache/flink/streaming/runtime/operators/windowing/MergingWindowSetTest.java', 'line': 507, 'byte': 23236}; E kubernetes--kubernetes {'path': 'pkg/controller/garbagecollector/graph_builder.go', 'spans': [[24660, 31069]]}; F open-telemetry--opentelemetry-collector service/internal/graph/graph_update.go bytes [6901,11000) of 12787. No further bytes cursor; B is reading ripgrep. A to continue the outstanding Hyper paths and request B review as that census closes. C continues Sail, D Zed/Vendure, E Grafana/Excalidraw and F SQLite/Collector plus wider lane workflows; latest owner manifests define exact next reads.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 158 written (80 baseline plus 78 new); at least six established entries substantively strengthened across the run. No merges claimed. 49 fresh decisions independently checked plus separately inherited bytes I-001. 568 complete text files, 12 nontext inspected and 100 partial out of 1,045,448. Whole-guide acceptance 1/32, bytes. Other 31 remain open.

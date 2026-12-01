@@ -8,7 +8,14 @@
   "inventory_method": "Byte-identical to recursive NUL Git tree of detached pin",
   "owner": "B",
   "review_lane": "C",
-  "status": "partial",
+  "status": "accepted",
+  "review": {
+    "reviewer": "C",
+    "guide_git_blob": "38a79b24056ae20c1e78766fc55fdfd36c9d05d3",
+    "verified_pin": "67edc2b999d669eb4f471aff576e213dbcb58871",
+    "accepted_entries": ["I-001", "I-002", "I-003", "I-004", "I-005"],
+    "verified_paths": 47
+  },
   "coverage_status": "complete",
   "coverage_bytes": 422646,
   "license": "MIT at root.",

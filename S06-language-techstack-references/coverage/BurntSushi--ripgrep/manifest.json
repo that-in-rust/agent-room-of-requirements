@@ -18,17 +18,18 @@
     "0002.jsonl",
     "0003.jsonl",
     "0004.jsonl",
-    "0005.jsonl"
+    "0005.jsonl",
+    "0006.jsonl"
   ],
   "counts": {
-    "read": 17,
+    "read": 23,
     "nontext-inspected": 1,
-    "partial": 6,
-    "pending": 207,
+    "partial": 3,
+    "pending": 204,
     "blocked": 0
   },
   "cursor": {
-    "path": "crates/core/main.rs",
+    "path": "tests/misc.rs",
     "line": 1,
     "byte": 0
   },
