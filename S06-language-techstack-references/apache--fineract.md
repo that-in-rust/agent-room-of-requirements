@@ -10,6 +10,16 @@
 | Run today's standing instructions on a shared close-of-business worker | [I-006: Scope business date to the worker step](#i-006-scope-business-date-to-the-worker-step) | A true close-of-business job should retain the inherited closing date. |
 | Decide which failure should stop a partition | [I-007: Skip items but fail unreadable pages](#i-007-skip-items-but-fail-unreadable-pages) | Stop the step when identity, cursor progress, or the storage needed to record the failure is unavailable. |
 
+## Architecture and Guarantees
+
+The command layer owns request identity and the recorded outcome (I-001); loan services calculate the resulting account state. Standing instructions live in the account-transfer domain. When the instruction that pays a loan is itself recurring, a journal posting records what happened today, not whether the mandate should remain eligible tomorrow. The sparse architecture graph reports 47 Java files under a single package label, not all the provider, job, migration and integration-test code in the verified 9,305-path tree.
+
+### Journey: Retire standing instructions when a loan closes
+
+The trigger is not just a repayment. The [interest-waiver service](https://github.com/apache/fineract/blob/1252055d17f7505767477f8f6bf729f22c209fdc/fineract-provider/src/main/java/org/apache/fineract/portfolio/loanaccount/service/LoanTransactionWritePlatformServiceImpl.java#L206-L229) recalculates, validates and flushes the loan, then [calls the cleanup](https://github.com/apache/fineract/blob/1252055d17f7505767477f8f6bf729f22c209fdc/fineract-provider/src/main/java/org/apache/fineract/portfolio/loanaccount/service/LoanTransactionWritePlatformServiceImpl.java#L231-L241). The graph identifies this caller and the [repayment caller](https://github.com/apache/fineract/blob/1252055d17f7505767477f8f6bf729f22c209fdc/fineract-provider/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/LoanAccountDomainServiceJpa.java#L290-L304). Both arrive at a decision about the **resulting loan**, not about the name of the transaction. The [domain method](https://github.com/apache/fineract/blob/1252055d17f7505767477f8f6bf729f22c209fdc/fineract-provider/src/main/java/org/apache/fineract/portfolio/loanaccount/domain/LoanAccountDomainServiceJpa.java#L773-L788) does nothing for a missing loan, missing status or nonclosed status. For a closed loan it loads active instructions, sets them to disabled and saves each. The [repository predicate](https://github.com/apache/fineract/blob/1252055d17f7505767477f8f6bf729f22c209fdc/fineract-account-transfer/src/main/java/org/apache/fineract/portfolio/account/domain/StandingInstructionRepository.java#L29-L45) puts the status check outside the disjunction: the loan can be *either* end of the transfer. An already disabled instruction is not rewritten, nor is an unrelated active mandate belonging to the same client.
+
+**I-008: Retire recurring authority on the resulting state.** A final payment by another channel and an interest waiver can both leave no debt. Cleaning up only in the recurring-payment job misses the latter; disabling every mandate for the borrower reaches too far. Keep the instruction and its history while changing future eligibility. The [integration fixture](https://github.com/apache/fineract/blob/1252055d17f7505767477f8f6bf729f22c209fdc/integration-tests/src/test/java/org/apache/fineract/integrationtests/StandingInstructionLoanAccountTest.java#L97-L117) expects the job to close a loan and still return one history entry for 1,000. It does **not** assert that both directions were disabled or that another worker could not already have selected an instruction. If no transfer may post after closure, recheck eligibility at the debit boundary under concurrency control: a status query is not a fence around work already claimed. No job or database test was run.
+
 ## When is a second loan repayment a retry?
 
 **Source:** [Apache Fineract at `1252055d17f7505767477f8f6bf729f22c209fdc`](https://github.com/apache/fineract/commit/1252055d17f7505767477f8f6bf729f22c209fdc). Worker C, S06 first wave; Astra High requested, actual model/effort not independently exposed. Scope: ordinary synchronous loan repayment, not a bank transfer or settlement.
@@ -94,7 +104,7 @@ A failed debit can belong to one mandate; a failed query for the next page does 
 
 ## Full-tree handoff
 
-[Manifest and exact next read](coverage/apache--fineract/manifest.json) | [receipt shards](coverage/apache--fineract/). **33 text read, 0 nontext-inspected, 0 partial, 9,272 pending, 0 blocked = 9,305 paths.** First-pass citations are not receipts. Lane C owns; lane D reviews. No application tests run or decisions accepted in this pass.
+[Manifest, counts and next read](coverage/apache--fineract/manifest.json) | [receipt shards](coverage/apache--fineract/). Partial; lane C owns, lane D reviews. No application tests run or decisions accepted in this pass.
 
 ## Checkpoints
 

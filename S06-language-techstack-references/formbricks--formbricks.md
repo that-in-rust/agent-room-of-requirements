@@ -1,5 +1,17 @@
 # Formbricks: Survey Delivery and Embedded Interaction
 
+## Architecture and Guarantees
+
+The survey UI collects an answer; the web application records it. Delivering that answer to an integration is a separate operation. The jobs package supplies the [worker contract and missing-override fallback](https://github.com/formbricks/formbricks/blob/c501eaad411d3fe0d81b0cf0a7ba0c40e3084b0c/packages/jobs/src/processors/webhook-delivery.ts#L4-L18); the web application owns the database reads and outbound effect. The pin-scoped graph maps web, surveys and database but contains 552 file nodes against 9,531 tracked paths. Search and inbound trace did not resolve the delivery handler. The caller below is from the frozen blob, not an inferred queue edge.
+
+### Journey: Deliver a response after a subscription changes
+
+**I-012: Freeze the event, not the subscription.** Suppose a response finishes on Monday and an administrator removes that survey from a webhook before the worker runs. The [fan-out caller](https://github.com/formbricks/formbricks/blob/c501eaad411d3fe0d81b0cf0a7ba0c40e3084b0c/apps/web/modules/response-pipeline/lib/process-response-pipeline-job.ts#L233-L281) passes the response and survey metadata with a message ID derived from event, pipeline job and destination. It can queue a child job or call the same handler inline for compatibility. The payload answers *what happened*; it does not grant an irrevocable instruction to send.
+
+At execution the worker [loads the current destination, triggers and survey list](https://github.com/formbricks/formbricks/blob/c501eaad411d3fe0d81b0cf0a7ba0c40e3084b0c/apps/web/modules/response-pipeline/lib/process-webhook-delivery-job.ts#L91-L107), then [returns before the network call](https://github.com/formbricks/formbricks/blob/c501eaad411d3fe0d81b0cf0a7ba0c40e3084b0c/apps/web/modules/response-pipeline/lib/process-webhook-delivery-job.ts#L222-L255) for a deleted destination, a changed subscription or a survey no longer visible for export. A failed destination lookup instead [throws for the runner](https://github.com/formbricks/formbricks/blob/c501eaad411d3fe0d81b0cf0a7ba0c40e3084b0c/apps/web/modules/response-pipeline/lib/process-webhook-delivery-job.ts#L109-L129): an unavailable database is not an observed unsubscribe. The [rescoping fixture](https://github.com/formbricks/formbricks/blob/c501eaad411d3fe0d81b0cf0a7ba0c40e3084b0c/apps/web/modules/response-pipeline/lib/process-webhook-delivery-job.test.ts#L437-L454) expects a successful skip and **no request**. Read, not run.
+
+This costs fresh reads per attempt. It permits revocation up to the check, not recall of an in-flight POST; a stable [message ID](https://github.com/formbricks/formbricks/blob/c501eaad411d3fe0d81b0cf0a7ba0c40e3084b0c/apps/web/modules/response-pipeline/lib/process-webhook-delivery-job.ts#L153-L166) helps receivers recognize retries but cannot force them to deduplicate. Choose a different contract for an immutable audit journal: persist the event for its designated archive at occurrence, and manage access to that archive separately. Otherwise a later subscription edit could silently erase required history.
+
 ## Find the Decision
 
 | Task | Decision | Choose differently when |
@@ -15,6 +27,7 @@
 | Advance a survey card on a choice without skipping follow-ups | [I-009: Advance only on a complete choice](#i-009-advance-only-on-a-complete-choice) | Another answer could be revealed, typed, skipped or selected. |
 | Submit a validated card whose attachments are still local | [I-010: Capture all answers before awaiting uploads](#i-010-capture-all-answers-before-awaiting-uploads) | Edits made during upload are intended to replace the submitted version. |
 | Clean up a shared stylesheet after one render replaces another | [I-011: Release only the current generation](#i-011-release-only-the-current-generation) | Multiple mounted instances require distinct styles simultaneously. |
+| Deliver an event after its destination changes | [I-012: Freeze the event, not the subscription](#journey-deliver-a-response-after-a-subscription-changes) | The destination is an immutable audit archive. |
 
 ## I-001: Separate Response Identity From Survey Completion
 

@@ -1,4 +1,30 @@
-# Validate highlighting replies before updating the cache
+# Zed: language-server results in an interactive editor
+
+## Find the Decision
+
+| Task | Decision | When the alternative wins |
+| --- | --- | --- |
+| Publish asynchronous highlighting results | [I-001: Validate highlighting replies before updating the cache](#i-001-validate-highlighting-replies-before-updating-the-cache) | A content version suffices when immutable text is the only input. |
+| Show declaration context in a symbol picker | [I-002: Separate outline labels from preview targets](#i-002-separate-outline-labels-from-preview-targets) | Without trustworthy source context, display the provider name and keep its selection range. |
+| Choose the default row of a filtered tree | [I-003: Rank matches without ranking their ancestors](#i-003-rank-matches-without-ranking-their-ancestors) | With no query, select by caret containment and depth instead of search score. |
+
+## I-003: Rank matches without ranking their ancestors
+
+**Task.** A search result needs parent rows to explain where it lives. Those rows are useful even when pressing Enter should take the user to the matching child. Presentation order and selection priority are different contracts.
+
+**Observed.** The [outline index](https://github.com/zed-industries/zed/blob/c7bb7fe2f8138f8c5fc4cd09a780833530aaea44/crates/language/src/outline.rs#L151-L176) records the offset of the leaf label inside each full search path. The [search](https://github.com/zed-industries/zed/blob/c7bb7fe2f8138f8c5fc4cd09a780833530aaea44/crates/language/src/outline.rs#L215-L262) uses the full path for context, translates match positions back into leaf coordinates, and preserves document order. A single-atom query discards hits that rely on parent characters; a multi-atom query can retain context with no leaf positions. [Tree expansion](https://github.com/zed-industries/zed/blob/c7bb7fe2f8138f8c5fc4cd09a780833530aaea44/crates/language/src/outline.rs#L277-L311) inserts missing ancestors as a distinct row type. The [picker](https://github.com/zed-industries/zed/blob/c7bb7fe2f8138f8c5fc4cd09a780833530aaea44/crates/outline/src/outline.rs#L356-L397) ranks only real matches with nonempty positions, breaking score ties toward the earlier row. With no eligible candidate it falls back to index zero; it does not promise that a context row can never receive focus.
+
+**Transfer and check.** Keep context rows visible but out of the scored candidate set. For a browse-only tree with an empty query, use the deepest declaration containing the caret; for a flat search palette, synthetic ancestors have no purpose. The [tie regression](https://github.com/zed-industries/zed/blob/c7bb7fe2f8138f8c5fc4cd09a780833530aaea44/crates/outline/src/outline.rs#L892-L936) expects the first scored hit even after moving the caret. Read, not run. Additional check: put a nonmatching parent before a child that matches, then assert the parent remains visible and the child is selected. Checking only row order would miss the broken default action.
+
+## I-002: Separate outline labels from preview targets
+
+**Task.** A list containing two entries named `Foo` is hard to navigate. Showing `struct Foo` and `impl Foo` helps, but the prefix must not become the preview target. Keep label text, byte ranges inside the label, and source anchors as distinct data.
+
+**Observed.** The [outline converter](https://github.com/zed-industries/zed/blob/c7bb7fe2f8138f8c5fc4cd09a780833530aaea44/crates/project/src/lsp_store/document_symbols.rs#L331-L370) clips server UTF-16 positions against the buffer snapshot and builds separate declaration and selection anchors. The [label builder](https://github.com/zed-industries/zed/blob/c7bb7fe2f8138f8c5fc4cd09a780833530aaea44/crates/project/src/lsp_store/document_symbols.rs#L374-L410) reads a prefix on the identifier's line, not preceding decorator lines. It uses that text only if the trimmed slice is longer than and ends with the reported name; otherwise the converter keeps the normalized provider name. The picker [renders the resulting label](https://github.com/zed-industries/zed/blob/c7bb7fe2f8138f8c5fc4cd09a780833530aaea44/crates/outline/src/outline.rs#L472-L485) but [targets the selection anchors for preview](https://github.com/zed-industries/zed/blob/c7bb7fe2f8138f8c5fc4cd09a780833530aaea44/crates/outline/src/outline.rs#L299-L320).
+
+**Check and transfer.** The [fixture assertions](https://github.com/zed-industries/zed/blob/c7bb7fe2f8138f8c5fc4cd09a780833530aaea44/crates/project/src/lsp_store/document_symbols.rs#L503-L548) expect different labels for the two declarations but a three-character selection for each name. A child field with no useful prefix stays bare. Compare both label and preview; a screenshot of the list alone misses the wrong-target failure. For synthetic symbols with no matching source text, the bare name is the better label. Reading the source slice costs work, but needs no second server request. Tests read, not run.
+
+## I-001: Validate highlighting replies before updating the cache
 
 For a language server's semantic highlighting, authorize a reply to update the cache using **both** the document version and the cache generation it was requested for. A document version answers whether the text changed; a generation answers whether the server data was invalidated. The invariant is that an old reply cannot overwrite raw highlighting data for a newer context.
 

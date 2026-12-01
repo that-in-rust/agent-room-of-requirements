@@ -1,4 +1,11 @@
-# Keep streamed changes over snapshot reads
+# Debezium: source progress and snapshot consistency
+
+| Task | Decision | When the choice changes |
+| --- | --- | --- |
+| Resolve an update racing an online backfill | [I-001: Keep streamed changes over snapshot reads](#i-001-keep-streamed-changes-over-snapshot-reads) | After the window closes, both the baseline read and the later update are legitimate. |
+| Report source progress during quiet periods | [I-002: Separate offset heartbeats from database actions](#i-002-separate-offset-heartbeats-from-database-actions) | Add a source-side action only when the source itself needs activity and the connector supplies a connection. |
+
+## I-001: Keep streamed changes over snapshot reads
 
 For an online PostgreSQL backfill, resolve overlap **inside the open snapshot chunk**. If the stream changes a key already buffered for that table, discard its buffered READ, not its streamed UPDATE or DELETE. Do not mark the primary key permanently “seen”: the next legitimate update has the same key. Scope: Debezium [3.8.0-SNAPSHOT, Apache-2.0](https://github.com/debezium/debezium/blob/ec4585219c79f154f7c0f0e88ee3dfeef0f49d57/pom.xml#L11-L36), signal-based incremental snapshots, not initial snapshots or a sink delivery guarantee.
 
@@ -15,3 +22,17 @@ For an online PostgreSQL backfill, resolve overlap **inside the open snapshot ch
 **Research checkpoint:** Worker C, 2026-12-01. Verified ignored shallow checkout at `ec4585219c79f154f7c0f0e88ee3dfeef0f49d57`; graph discovery scoped to that sparse repository, cited lines checked in source. No upstream build or live service run. Ready for review.
 
 Graph evidence: `SignalBasedIncrementalSnapshotChangeEventSource.processMessage -> AbstractIncrementalSnapshotChangeEventSource.deduplicateWindow`. The dispatcher and close-signal path below were checked separately in source; sink delivery is outside this graph.
+
+## I-002: Separate offset heartbeats from database actions
+
+**Use when** a quiet capture stream needs to report its current position. A heartbeat record says which offset the connector supplied; it does not by itself advance the source database, prove a Kafka offset commit, or acknowledge sink work.
+
+**Observed.** The [dispatcher](https://github.com/debezium/debezium/blob/ec4585219c79f154f7c0f0e88ee3dfeef0f49d57/debezium-connector-common/src/main/java/io/debezium/pipeline/EventDispatcher.java#L467-L488) offers immediate and interval-gated dispatch. The [queue emitter](https://github.com/debezium/debezium/blob/ec4585219c79f154f7c0f0e88ee3dfeef0f49d57/debezium-connector-common/src/main/java/io/debezium/heartbeat/HeartbeatImpl.java#L128-L145) needs a nonempty source offset: it attaches that offset and partition to the record and enqueues it. The timestamp is [payload, not position](https://github.com/debezium/debezium/blob/ec4585219c79f154f7c0f0e88ee3dfeef0f49d57/debezium-connector-common/src/main/java/io/debezium/heartbeat/HeartbeatImpl.java#L159-L167). A [separate delegate](https://github.com/debezium/debezium/blob/ec4585219c79f154f7c0f0e88ee3dfeef0f49d57/debezium-connector-common/src/main/java/io/debezium/heartbeat/DatabaseHeartbeatImpl.java#L53-L79) executes the configured SQL on its own connection. Its [factory](https://github.com/debezium/debezium/blob/ec4585219c79f154f7c0f0e88ee3dfeef0f49d57/debezium-connector-common/src/main/java/io/debezium/heartbeat/DatabaseHeartbeatFactory.java#L25-L44) requires a relational configuration, nonblank SQL and a connection provider. The [composite](https://github.com/debezium/debezium/blob/ec4585219c79f154f7c0f0e88ee3dfeef0f49d57/debezium-connector-common/src/main/java/io/debezium/heartbeat/CompositeHeartbeat.java#L64-L87) can be enabled with only the scheduled emitter.
+
+**Choice and cost.** Use the queue record when the connector already has a position to report. Add a source-side action when the deployment needs a change visible to capture during idle periods; choose an operation with that property on the actual source. A successful read-only query is not proof of a new captured change. Conversely, absence of a database delegate does not justify disabling progress records. The extra action consumes database work and has a separate failure path.
+
+**Check.** The [factory tests](https://github.com/debezium/debezium/blob/ec4585219c79f154f7c0f0e88ee3dfeef0f49d57/debezium-connector-common/src/test/java/io/debezium/heartbeat/DatabaseHeartbeatFactoryTest.java#L29-L66) check construction with and without a provider; the [composite tests](https://github.com/debezium/debezium/blob/ec4585219c79f154f7c0f0e88ee3dfeef0f49d57/debezium-connector-common/src/test/java/io/debezium/heartbeat/CompositeHeartbeatTest.java#L19-L34) check enablement without extra delegates. Read, not run. Proposed: with only a queue heartbeat, compare empty versus known offset contexts and inspect actual record metadata. With a database action enabled, observe its source-side effect separately. Neither test substitutes for a downstream commit check.
+
+## Coverage and handoff
+
+Lane C owns; lane D reviews. Full census partial: [manifest, counts and next path](coverage/debezium--debezium/manifest.json) and [pinned receipts](coverage/debezium--debezium/). The earlier review note above is historical, not acceptance. CBM 0.12.1 isolated-cache indexing failed because the active account daemon uses a different cache directory. The existing Debezium-only sparse index locates the inherited window method but reports the dispatcher as not tracked and the composite as missing. The heartbeat paths above were checked against Git blobs, not inferred from absent graph edges. No connector or broker test run.

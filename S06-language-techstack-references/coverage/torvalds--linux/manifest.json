@@ -1,0 +1,17 @@
+{
+  "repo":"torvalds/linux",
+  "origin":"https://github.com/torvalds/linux.git",
+  "sha":"19cc08c1a6a650f8e54c0461ff198be6448f425d",
+  "owner":"F",
+  "review_lane":"E",
+  "handoff":"Existing first-pass guide by B retained; no prior coverage directory present on reassignment.",
+  "tree":"ignore-repos/.s06-trees/torvalds--linux/19cc08c1a6a650f8e54c0461ff198be6448f425d/tree.nul",
+  "tree_relative_to":"workspace root",
+  "denominator":97390,
+  "inventory_method":"Verified origin and HEAD, cmp of recursive full-tree NUL output at pin and saved inventory, NUL count.",
+  "status":"partial",
+  "shards":["0001.jsonl"],
+  "missing_receipts":"pending",
+  "counts":{"read":4,"nontext-inspected":0,"partial":0,"pending":97386,"blocked":0},
+  "next":"drivers/rtc/interface.c bytes [0,28903) in adjacent line batches"
+}

@@ -1,4 +1,13 @@
-# Choose the search reader before the optimization
+# ripgrep: Decisions for search and machine-readable results
+
+| Task | Decision | What changes the choice |
+| --- | --- | --- |
+| Pick a reader for a search workload | [I-001: Choose the search reader before the optimization](#i-001-choose-the-search-reader-before-the-optimization) | Consider mapping when the file is stable and the matcher needs whole-input access. |
+| Send arbitrary matches through a JSON API | [I-002: Tag bytes separately from text](#i-002-tag-bytes-separately-from-text) | A text-only field suffices when valid Unicode is an enforced input contract, not a guess. |
+| Stream a helper's stdout and retain its diagnostics | [I-003: Drain the second pipe concurrently](#i-003-drain-the-second-pipe-concurrently) | Avoid a drain thread when stderr is inherited or redirected and need not be captured in a pipe. |
+| Stop searching a helper's output early | [I-004: Distinguish early close from EOF](#i-004-distinguish-early-close-from-eof) | A complete-output or integrity check must surface a failed producer even if it wrote no diagnostics. |
+
+## I-001: Choose the search reader before the optimization
 
 Prefer buffered reads when a search service cannot promise that a file will stay unchanged. Consider a mapping for a stable file, especially when the matcher needs the whole input. Keep the read path correct even when a mapping cannot be created. The invariant is the same matches, not the same memory strategy.
 
@@ -11,3 +20,9 @@ Prefer buffered reads when a search service cannot promise that a file will stay
 **Read / ran / proposed.** Read both callers and the macOS counterexample: even an explicit attempt need not map. No search suite or benchmark ran. On a fixed text fixture with a match spanning two lines, compare match spans under mapping-eligible and forced-reader modes, then repeat with a line-local pattern. Verify the chosen path separately from result equality and measure peak heap with increasing file size. Otherwise two runs on a platform that declines mapping could misleadingly appear to compare two strategies.
 
 **Checkpoint.** Worker D, S06. Verified depth-one sparse checkout at [3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f](https://github.com/BurntSushi/ripgrep/commit/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f); discovery graph scoped to this checkout. Linked file spans checked against the pin. Graph trace: `Searcher.search_file` -> `search_file_maybe_path` -> `MmapChoice.open` / `search_reader`; the platform choice and fallback conditions were read in the linked source.
+
+## I-002: Tag bytes separately from text
+
+**Task.** Return paths, matching lines and submatches to an editor without corrupting a byte that was not valid UTF-8. Use one tagged field per value, not one encoding flag for the whole record. The [match serializer](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/printer/src/jsont.rs#L86-L107) handles path and line independently; [each submatch](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/printer/src/jsont.rs#L136-L157) carries its own representation and byte offsets. The [encoder](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/printer/src/jsont.rs#L174-L219) borrows valid text and base64-encodes the byte variant. Decode that variant *before* applying the offsets. A replacement character can look fine on screen while destroying the original data and moving the byte positions.
+
+**Flip and check.** A validated text field does not need base64. A lossy rendering can be appropriate for a display label, not for a key used to reopen a file. In particular, this pin [preserves raw path bytes on Unix but uses lossy conversion elsewhere](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/printer/src/jsont.rs#L182-L200); do not advertise portable path round-tripping. The [CLI consumer test](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/tests/json.rs#L515-L555) expects a text path, a byte-encoded line, and a one-byte match at offsets 4..5. The [multibyte text case](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/tests/json.rs#L283-L325) places a match after a Greek letter at byte 2, not character 1. Both assertions were read, not run.

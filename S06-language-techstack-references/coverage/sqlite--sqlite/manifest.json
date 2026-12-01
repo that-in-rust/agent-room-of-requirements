@@ -9,8 +9,21 @@
   "tree": "ignore-repos/.s06-trees/sqlite--sqlite/acfc08509d16b1c8cc6923e72add62ca889cdc24/tree.nul",
   "tree_relative_to": "workspace root",
   "inventory_method": "Compared git ls-tree -rz --full-tree at verified HEAD to tree.nul using cmp; counted NUL terminators.",
-  "shards": ["0001.jsonl","0002.jsonl","0003.jsonl","0004.jsonl","0005.jsonl"],
+  "shards": [
+    "0001.jsonl",
+    "0002.jsonl",
+    "0003.jsonl",
+    "0004.jsonl",
+    "0005.jsonl",
+    "0006.jsonl"
+  ],
   "missing_receipts": "pending",
-  "counts": {"read":22,"nontext-inspected":2,"partial":2,"pending":2302,"blocked":0},
-  "next": "src/update.c bytes [0,8192) of 51608, then confirm the limited-DML caller; SQLite remains partial on handoff."
+  "counts": {
+    "read": 22,
+    "nontext-inspected": 2,
+    "partial": 3,
+    "pending": 2301,
+    "blocked": 0
+  },
+  "next": "src/update.c bytes [0,8192); caller region [15569,16918) already receipted."
 }

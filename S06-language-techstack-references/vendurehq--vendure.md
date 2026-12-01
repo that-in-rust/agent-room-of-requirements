@@ -1,5 +1,17 @@
 # Vendure: payment configuration, checkout and settlement
 
+## Architecture and Guarantees
+
+The GraphQL request and the background processor have different owners. A resolver can finish its transaction; a polling worker still has to decide whether it owns the next job. The checkout graph identifies the core transaction decorator and payment-process hooks, not the queue implementation: its one reported package is not the whole 5,953-path tree. The following boundary was checked in the pinned blobs after the graph returned no job-queue symbol.
+
+### Journey: Stop a worker while it is claiming a job
+
+Stopping the poll timer prevents another poll, but it cannot recall a claim already sent. In the [in-memory strategy](https://github.com/vendurehq/vendure/blob/0e5c675fa49ce13833bf8c7f71b29d34d73d65b3/packages/core/src/job-queue/in-memory-job-queue-strategy.ts#L111-L129), taking a ready job starts it *before* returning it. The [polling caller](https://github.com/vendurehq/vendure/blob/0e5c675fa49ce13833bf8c7f71b29d34d73d65b3/packages/core/src/job-queue/polling-job-queue-strategy.ts#L130-L162) therefore tracks the outstanding claim, adds a returned job to its active list before awaiting the initial status update, and checks for a forced stop on both sides of that update. Otherwise a worker could start a handler after shutdown had already announced that it was done.
+
+**I-010: Count outstanding claims when draining a worker.** The [shutdown decision](https://github.com/vendurehq/vendure/blob/0e5c675fa49ce13833bf8c7f71b29d34d73d65b3/packages/core/src/job-queue/polling-job-queue-strategy.ts#L237-L265) distinguishes an empty queue of active jobs from a worker with no claim in flight. At timeout it both broadcasts a signal and leaves a flag set. The signal reaches an [already subscribed processor](https://github.com/vendurehq/vendure/blob/0e5c675fa49ce13833bf8c7f71b29d34d73d65b3/packages/core/src/job-queue/polling-job-queue-strategy.ts#L173-L201); the flag catches a late claim that missed the broadcast. That path [updates the deferred job before releasing its active slot](https://github.com/vendurehq/vendure/blob/0e5c675fa49ce13833bf8c7f71b29d34d73d65b3/packages/core/src/job-queue/polling-job-queue-strategy.ts#L282-L296). Deferral [resets a running job to pending with zero attempts](https://github.com/vendurehq/vendure/blob/0e5c675fa49ce13833bf8c7f71b29d34d73d65b3/packages/core/src/job-queue/job.ts#L192-L205), not a failed execution charged to its retry budget.
+
+The [two gated cases](https://github.com/vendurehq/vendure/blob/0e5c675fa49ce13833bf8c7f71b29d34d73d65b3/packages/core/src/job-queue/polling-job-queue-strategy.spec.ts#L237-L275) release either the claim or the initial update *after* stop resolves. They [require a later status write, a pending job and zero processor calls](https://github.com/vendurehq/vendure/blob/0e5c675fa49ce13833bf8c7f71b29d34d73d65b3/packages/core/src/job-queue/polling-job-queue-strategy.spec.ts#L284-L303). Read, not run. Use this hand-back for work the handler has not started. If a handler is already talking to an external system, winning a race against its promise does not undo the effect: give the downstream operation its own reconciliation key. If claims and stopping can instead be serialized synchronously by one owner, there is no asynchronous claim interval to track.
+
 ## Find the Decision
 
 | Task | Decision | Choose the alternative when |

@@ -11,12 +11,13 @@
   "status": "partial",
   "license": "Root LICENSE: AGPLv3 outside listed exceptions; named packages MIT, enterprise subtree separately licensed, third-party terms retained.",
   "receipt_convention": "One row per inspected path across *.jsonl; spans are half-open byte offsets in the pinned blob. Absent paths remain pending.",
-  "text_read": 27,
-  "pending": 9504,
+  "text_read": 28,
+  "pending": 9500,
   "cursor": {
-    "path": "packages/js-core/src/lib/common/timeout-stack.ts",
-    "line": 1,
-    "byte": 0
+    "path": "apps/web/modules/response-pipeline/lib/process-response-pipeline-job.ts",
+    "line": 283,
+    "byte": 11551
   },
-  "last_shard": "0010.jsonl"
+  "last_shard": "0011.jsonl",
+  "partial_paths": 3
 }

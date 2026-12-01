@@ -1,0 +1,26 @@
+{
+  "repo": "zed-industries/zed",
+  "origin": "https://github.com/zed-industries/zed.git",
+  "sha": "c7bb7fe2f8138f8c5fc4cd09a780833530aaea44",
+  "denominator": 4404,
+  "owner": "D",
+  "review_lane": "A",
+  "handoff": "No prior coverage directory present at lane D takeover; inherited standalone guide retained as I-001.",
+  "tree_pointer_base": "workspace root",
+  "tree_pointer": "ignore-repos/.s06-trees/zed-industries--zed/c7bb7fe2f8138f8c5fc4cd09a780833530aaea44/tree.nul",
+  "status": "partial",
+  "license": "crates/project/Cargo.toml: GPL-3.0-or-later for the project crate; do not assume uniform licensing.",
+  "missing_receipt": "pending",
+  "cursor": {
+    "path": "crates/project/src/debounced_delay.rs",
+    "line": 1,
+    "byte": 0
+  },
+  "totals": {
+    "read": 3,
+    "partial": 1,
+    "pending": 4400,
+    "nontext-inspected": 0,
+    "blocked": 0
+  }
+}

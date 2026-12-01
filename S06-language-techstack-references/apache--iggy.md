@@ -1,4 +1,14 @@
-# Commit only completed partition work
+# Apache Iggy: Publishing and Consuming Partitioned Messages
+
+| Task | Decision | When the alternative wins |
+| --- | --- | --- |
+| Recover a consumer after a sink write | [I-001: Commit only completed partition work](#i-001-commit-only-completed-partition-work) | On-read progress is acceptable when an unprocessed observation may be lost. |
+| Resend a chunk after a missing acknowledgement | [I-002: Preserve identity across uncertain resends](#i-002-preserve-identity-across-uncertain-resends) | The broker refused the chunk before any attempt became ambiguous. |
+| Cancel a send and move on to *different* data | [I-003: Retire the abandoned sequence on drop](#i-003-retire-the-abandoned-sequence-on-drop) | An owner keeps the original request alive and can finish it before accepting the next chunk. |
+
+| Expire a lease after a distributed session census | [I-004: Distinguish incomplete reports from inactivity](#i-004-distinguish-incomplete-reports-from-inactivity) | An authoritative source can establish an individual session's end without inferring it from silence. |
+
+## I-001: Commit Only Completed Partition Work
 
 When consuming Iggy messages that change another system, make that change replay-safe first. Then commit the checkpoint of the last **contiguous** message whose effect is durable in its partition. A broker checkpoint answers “where should this reader resume?”, not “did the customer's account change?” This is scoped to the [Rust SDK, 0.12.1-edge.2, Apache-2.0](https://github.com/apache/iggy/blob/1fee10c53d10dca530d8cd569f26e07fa8cd698e/core/sdk/Cargo.toml#L1-L21).
 
@@ -15,3 +25,25 @@ When consuming Iggy messages that change another system, make that change replay
 **Research checkpoint:** Worker C, 2026-12-01. Verified ignored shallow checkout at `1fee10c53d10dca530d8cd569f26e07fa8cd698e`; graph discovery scoped to that sparse repository, cited lines checked in source. No upstream build or live service run. Ready for review.
 
 Graph evidence: `IggyConsumerState.store_offset -> Progress.store` when a prior delivery supplies context ([call site](https://github.com/apache/iggy/blob/1fee10c53d10dca530d8cd569f26e07fa8cd698e/core/sdk/src/clients/consumer.rs#L140-L154)). The graph did not resolve callers of `store_due`; the callback and tests below establish the counting boundary.
+
+## I-002: Preserve Identity Across Uncertain Resends
+
+**Choice.** A producer sends one chunk, then loses the acknowledgement. Keep the selected partition, producer ID, epoch and base sequence attached to that *chunk*. A new session or a later rejection does not prove the original write failed. The [send loop](https://github.com/apache/iggy/blob/1fee10c53d10dca530d8cd569f26e07fa8cd698e/core/sdk/src/clients/producer.rs#L239-L297) locks the partition sequence, assigns the producer section once, then resends that same section on uncertainty. Success advances by the message count. A bounded retry budget limits how long this send can occupy the partition; it does not convert uncertainty into rejection.
+
+**When to switch.** If the broker reports an unknown producer *before* any ambiguous attempt, the SDK can start a fresh epoch and renumber. Once a send may have landed, renumbering the same bytes could append them twice. The [paired wire fixtures](https://github.com/apache/iggy/blob/1fee10c53d10dca530d8cd569f26e07fa8cd698e/core/sdk/src/clients/producer.rs#L1725-L1751) and [silence-then-unknown case](https://github.com/apache/iggy/blob/1fee10c53d10dca530d8cd569f26e07fa8cd698e/core/sdk/src/clients/producer.rs#L1925-L1960) distinguish those paths: the latter returns uncertainty for the old chunk, even though the last request got a definite refusal. Read, not run. This is a producer protocol, not sink deduplication or crash recovery for an application's new producer instance.
+
+## I-003: Retire the Abandoned Sequence on Drop
+
+**Choice.** Now suppose the application cancels the future and sends *different* data. Reusing the first chunk's sequence could acknowledge that old chunk as the new one; advancing as if it succeeded could leave a hole. The [pending guard](https://github.com/apache/iggy/blob/1fee10c53d10dca530d8cd569f26e07fa8cd698e/core/sdk/src/clients/producer_idempotence.rs#L176-L225) owns the partition lock. Confirming a write advances the sequence; dropping an unwritten guard retires its epoch before releasing the lock, even when cancellation bypasses normal return. The [conditional epoch change](https://github.com/apache/iggy/blob/1fee10c53d10dca530d8cd569f26e07fa8cd698e/core/sdk/src/clients/producer_idempotence.rs#L153-L169) checks the old ID and epoch so two partitions reacting to the same generation do not increment it twice.
+
+**Cost and alternative.** The new generation affects later chunks across the topic producer, not just the canceled partition. A design with a long-lived sender that retains responsibility after a caller times out can instead finish the original chunk before reusing the sequence. Do not implement that design by simply dropping the future and treating cancellation as proof of no write. The [timeout and reconnect fixture](https://github.com/apache/iggy/blob/1fee10c53d10dca530d8cd569f26e07fa8cd698e/core/sdk/src/clients/producer.rs#L1753-L1784) checks the *new* payload uses epoch 1, sequence 0; the [same-payload retry fixture](https://github.com/apache/iggy/blob/1fee10c53d10dca530d8cd569f26e07fa8cd698e/core/sdk/src/clients/producer.rs#L1786-L1812) expects epoch 0, sequence 0 on every retry. Tests read, not run. Neither establishes which data landed in a live cluster.
+
+## I-004: Distinguish Incomplete Reports From Inactivity
+
+**Choice.** A backup reports no active sessions. Did it inspect every connection, or did its collection pass time out? Carry completeness independently of the list. The [reporting pass](https://github.com/apache/iggy/blob/1fee10c53d10dca530d8cd569f26e07fa8cd698e/core/server/src/consumer_group/liveness.rs#L403-L448) gathers observations and reconciles registered identities, but only renews leases for sessions actually observed. Even an empty backup gather reports incompleteness. The [primary](https://github.com/apache/iggy/blob/1fee10c53d10dca530d8cd569f26e07fa8cd698e/core/server/src/consumer_group/lease.rs#L334-L380) defers expiry after a valid incomplete report; it does **not** mark absent sessions as seen. Expiry requires both an old matching lease and a full timeout since the last incomplete report. A [change of view or session](https://github.com/apache/iggy/blob/1fee10c53d10dca530d8cd569f26e07fa8cd698e/core/server/src/consumer_group/lease.rs#L226-L266) starts a new lease interval rather than inheriting old negative evidence.
+
+**Tradeoff and check.** This protects live clients during partial observation but can postpone cleanup of genuinely dead clients as long as incomplete reports keep arriving. If each session has an authoritative termination signal, act on that identity instead of consulting global absence. The [remote-gather test](https://github.com/apache/iggy/blob/1fee10c53d10dca530d8cd569f26e07fa8cd698e/core/server/src/consumer_group/liveness.rs#L2206-L2241) sends three empty incomplete reports and then an empty complete report. The complete report halfway through the last grace period must not expire the lease early; one full timeout after the last incomplete report, it can expire. An implementation that treats every empty report alike fails one of those checks. This is a lease-eligibility test, not proof of committed logout; read, not run.
+
+## Coverage and Handoff
+
+**Partial; not accepted.** The earlier ready-for-review note describes the first pass. Lane A owns the deeper guide; B reviews. The [manifest and cursor](coverage/apache--iggy/manifest.json) cover the entire 4,596-path pin. [G/H's original shard](coverage/apache--iggy/0001.jsonl) is retained, with identities and spans verified. The private-cache CBM wrapper failed on the active account daemon's different cache directory; a nonpersistent Iggy-only project succeeded on that daemon. Exact-path coverage reported both producer modules missing from the sparse graph. I-002 and I-003 were checked against pinned Git blobs and scripted-cluster tests, not inferred from graph absence.

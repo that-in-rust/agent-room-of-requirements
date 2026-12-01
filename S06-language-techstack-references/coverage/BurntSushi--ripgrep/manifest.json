@@ -2,8 +2,10 @@
   "repo": "BurntSushi/ripgrep",
   "origin": "https://github.com/BurntSushi/ripgrep.git",
   "sha": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
-  "owner": "H",
-  "review_lane": "E",
+  "owner": "B",
+  "review_lane": "C",
+  "handoff": "Initial ledger by H, initially assigned reviewer E. B verified the 9 inherited rows against the frozen tree and pinned contents, including the symlink target.",
+  "license": "Unlicense OR MIT at root (COPYING); check notices for individual files.",
   "status": "partial",
   "denominator": 231,
   "tree": "ignore-repos/.s06-trees/BurntSushi--ripgrep/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/tree.nul",
@@ -11,6 +13,8 @@
   "tree_sha256": "3262b7c8004aee86c0fab23692fbdc5c6daa4a78d15f17c68b3eb3fc115eff8a",
   "inventory_method": "Compared saved bytes with git ls-tree -r -z --full-tree of verified HEAD; counted NUL entries.",
   "spans_unit": "zero-based half-open byte offsets within the pinned blob",
-  "shards": [],
+  "shards": ["0001.jsonl","0002.jsonl"],
+  "counts": {"read":10,"nontext-inspected":1,"partial":0,"pending":220,"blocked":0},
+  "cursor": {"path":"crates/cli/src/process.rs","line":1,"byte":0},
   "missing_receipts": "pending"
 }

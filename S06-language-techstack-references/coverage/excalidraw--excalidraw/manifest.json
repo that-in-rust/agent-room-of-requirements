@@ -11,7 +11,57 @@
   "inventory_method": "Verified origin and HEAD, compared git ls-tree -r -z --full-tree at sha with tree.nul using cmp, counted NUL records.",
   "spans_unit": "zero-based half-open blob bytes",
   "missing_receipts": "pending",
-  "shards": ["0001.jsonl", "0002.jsonl", "0003.jsonl", "0004.jsonl", "0005.jsonl", "0006.jsonl", "0007.jsonl"],
-  "counts": {"read": 48, "nontext-inspected": 6, "partial": 1, "pending": 1319, "blocked": 0},
-  "next": {"path": "scripts/stats/perf.mjs", "spans": [[13640,21832]]}
+  "shards": [
+    "0001.jsonl",
+    "0002.jsonl",
+    "0003.jsonl",
+    "0004.jsonl",
+    "0005.jsonl",
+    "0006.jsonl",
+    "0007.jsonl",
+    "0008.jsonl"
+  ],
+  "counts": {
+    "read": 48,
+    "nontext-inspected": 6,
+    "partial": 2,
+    "pending": 1318,
+    "blocked": 0
+  },
+  "next": {
+    "path": "excalidraw-app/collab/Collab.tsx",
+    "spans": [
+      [
+        12415,
+        16000
+      ]
+    ]
+  },
+  "previous_inventory_cursor": {
+    "path": "scripts/stats/perf.mjs",
+    "spans": [
+      [
+        13640,
+        21832
+      ]
+    ]
+  },
+  "architecture_sweep": {
+    "graph_project": "s06-lane-e-excalidraw-ea74995",
+    "indexed_files": 11,
+    "journey": "beforeUnload -> saveCollabRoomToFirebase -> saveToFirebase",
+    "reread_existing": {
+      "path": "excalidraw-app/data/firebase.ts",
+      "spans": [
+        [
+          3520,
+          4358
+        ],
+        [
+          5221,
+          8040
+        ]
+      ]
+    }
+  }
 }

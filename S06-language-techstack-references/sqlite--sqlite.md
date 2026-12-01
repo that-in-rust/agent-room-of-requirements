@@ -9,6 +9,18 @@
 | Ship an optional grammar feature in generated C | [I-005: Separate parser capability from enablement](#i-005-separate-parser-capability-from-enablement) | A feature only changes compiled C, not generated tables. |
 | Distribute a CLI with an embedded engine | [I-006: Separate embedding from static linkage](#i-006-separate-embedding-from-static-linkage) | The deployment must run without dynamic dependencies at all. |
 
+## Architecture and Guarantees
+
+SQLite has a compiler boundary before its storage boundary. The grammar and statement compiler decide *which rows* an operation means; the B-tree and pager below them decide how page changes survive a rollback. An error in the first decision can produce a perfectly recoverable update to the wrong rows. The sparse architecture graph resolves five C files, including calls from update to delete and from B-tree to pager. It is not a map of the whole 2,328-entry pin: in particular the parser generator, extensions, packaging tools and Tcl fixtures do not appear in those five files.
+
+### Journey: Update a bounded set of composite keys
+
+**I-007: Carry the complete row identity through selection.** With limited DML enabled, [the UPDATE compiler](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/update.c#L402-L416) hands an ordinary non-view update without FROM to the same helper used for DELETE. It replaces its predicate and clears its order and limit pointers. The rewritten predicate means “is this row one of the selected identities?”, not “stop the storage writer after N changes.” [The compiler builds the ordered, limited inner SELECT and outer membership test](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/delete.c#L268-L276). This makes the sort specify membership; it does not promise a physical write order.
+
+What goes on either side of that test matters. [A rowid table can use its rowid; a WITHOUT ROWID table uses its primary key](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/delete.c#L223-L251), including *every* component of a compound key in the same order. In the [regression fixture](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/test/wherelimit2.test#L77-L109), OFFSET skips (1,2) but the next three include (1,1). Matching on column 1 alone would null out the skipped sibling as well. That is a stronger check than counting how many keys the inner query returned.
+
+Use this design when selection order differs from mutation order and the target has a stable identity for the statement. Carrying a wide tuple costs more than carrying a rowid, but truncating it changes the answer. [Without a limit the helper returns the original predicate; order alone is rejected](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/delete.c#L198-L212). Views and UPDATE FROM do not take this caller branch: do not invent a persistent key for a view to reuse the optimization. The fixture's [view control](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/test/wherelimit2.test#L37-L71) observes trigger effects instead. Graph inbound edges named UPDATE and DELETE; the UPDATE call, key construction and expected sibling values were read at the pin, not executed.
+
 ## I-001: Quarantine the Suspect Cache
 
 **Decision.** In a disk-backed rollback-journal pager, report failure of the rollback itself and quarantine the page cache if journal playback hits an I/O error. Returning the original statement error and letting the next caller read from the existing cache confuses two promises: the write failed, and its old contents were restored. Only the first is known.

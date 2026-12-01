@@ -1,5 +1,17 @@
 # Excalidraw: Decisions for a Collaborative Editor
 
+## Architecture and Guarantees
+
+The reusable editor owns the live elements; the collaboration app owns the socket, pending file work and the decision to warn on departure. Firestore owns the room document. These are three different answers to "is my drawing saved?" The sparse architecture graph separates element, editor, collab and data packages (11 indexed files against 1,374 tracked paths). It resolves the call from Collab into the Firebase adapter; the unload policy below comes from the caller itself.
+
+### Journey: Leave a room with unsaved edits
+
+While a user is collaborating, the [before-unload handler](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/excalidraw-app/collab/Collab.tsx#L310-L331) takes the syncable scene, checks pending file work **or** a scene-version mismatch, starts a save, then requests the browser warning unless configured otherwise. It never waits for the write. Staying gives the save a chance to finish; leaving does not. Even the [saved predicate](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/excalidraw-app/data/firebase.ts#L117-L142) means something narrower than "we have a backup": it compares a number cached per socket, and returns true when the room cannot be addressed.
+
+The [save caller](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/excalidraw-app/collab/Collab.tsx#L334-L373) clones the input before yielding. The [transaction](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/excalidraw-app/data/firebase.ts#L209-L249) may merge a newer stored scene; the adapter decodes its returned document and caches the version of **that result**, not of the drawing currently on screen. The caller reconciles that result only while still collaborating. If the write throws, it reports an error rather than publishing a stored scene. The [explicit stop path](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/excalidraw-app/collab/Collab.tsx#L376-L397) also initiates a last save without awaiting it before proceeding with teardown.
+
+**I-006: Treat an exit warning as a chance to save, not a receipt.** For a shared whiteboard, separate "should we interrupt departure?" from "which revision did storage acknowledge?" and from "are all attachments available?" Clearing one flag cannot answer all three. For a sign-off flow where leaving means a particular revision is durable, make submission an explicit awaited operation, check its revision and required files, and keep a recoverable draft on failure. That costs a round trip on the exit path; moving the same asynchronous call into an unload handler does not buy the guarantee. Source and contrasting branches read; no browser or Firebase run.
+
 | When I am doing this | Consider this decision | Use the alternative when |
 | --- | --- | --- |
 | Adding state to a shared drawing | [I-001: Separate undo history from scene export](#i-001-separate-undo-history-from-scene-export) | A private form must rewind its entire draft. |

@@ -1,0 +1,1 @@
+{"path":"crates/project/Cargo.toml","mode":"100644","type":"blob","oid":"eb7e0ba9c446d124d11d61084ed033b19fa702b1","size":3825,"spans":[[0,3825]],"status":"read","note":"Project crate is GPL-3.0-or-later; integration target uses test-support and a named test entry point, while library doctests are disabled."}

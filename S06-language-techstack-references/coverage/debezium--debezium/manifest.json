@@ -1,0 +1,16 @@
+{
+  "repo": "debezium/debezium",
+  "origin": "https://github.com/debezium/debezium.git",
+  "sha": "ec4585219c79f154f7c0f0e88ee3dfeef0f49d57",
+  "denominator": 4980,
+  "owner": "C",
+  "review_lane": "D",
+  "handoff": "Inherited the first-pass I-001 guide; no previous coverage directory found.",
+  "tree_pointer_base": "workspace root",
+  "tree_pointer": "ignore-repos/.s06-trees/debezium--debezium/ec4585219c79f154f7c0f0e88ee3dfeef0f49d57/tree.nul",
+  "license": "Apache-2.0; consult LICENSE-3rd-PARTIES.txt for bundled components",
+  "status": "partial",
+  "counts": {"read":15,"nontext-inspected":0,"partial":0,"pending":4965,"blocked":0},
+  "next": {"path":"LICENSE.txt","line":1,"byte":0},
+  "receipt_format": "Zero-based half-open byte spans in pinned blobs; absent paths are pending."
+}
