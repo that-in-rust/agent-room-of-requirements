@@ -1,4 +1,12 @@
-# Separate undo history from scene export
+# Excalidraw: Decisions for a Collaborative Editor
+
+| When I am doing this | Consider this decision | Use the alternative when |
+| --- | --- | --- |
+| Adding state to a shared drawing | [I-001: Separate undo history from scene export](#i-001-separate-undo-history-from-scene-export) | A private form must rewind its entire draft. |
+| Reconciling two copies of the same shape | [I-002: Choose the winning element revision](#i-002-choose-the-winning-element-revision) | Independent edits within one shape must both survive. |
+| Ordering layers inserted by different clients | [I-003: Break position ties before repairing indices](#i-003-break-position-ties-before-repairing-indices) | A single writer's complete array is authoritative. |
+
+## I-001: Separate undo history from scene export
 
 **Default:** Decide separately what Undo should reverse, what this browser should remember, and what travels with a shared drawing. Selection belongs to the editor session. A background color belongs to the drawing. Putting both in one React object doesn't give them the same lifetime.
 
@@ -13,3 +21,33 @@ The [storage policy](https://github.com/excalidraw/excalidraw/blob/ea74995af2260
 **Research checkpoint | 2026-12-01 19:58 IST.** Worker A, S06. [excalidraw/excalidraw @ ea74995af2260a06eae269a4fc814d7b574dbd71](https://github.com/excalidraw/excalidraw/commit/ea74995af2260a06eae269a4fc814d7b574dbd71). Ran: ignored-destination check, detached-SHA and shallow checks, and bounded graph discovery. Graph traced the browser projection to the local save and restore callers; read the fast-index-excluded tests directly. Coverage: app state, element store, history/action/tests and two persistence destinations. [Package manifest](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/packages/excalidraw/package.json#L1-L5) (0.18.0; [MIT](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/packages/excalidraw/package.json#L47-L49)). Source and test assertions were read, not executed; no application build, dependency installation, or live-service test.
 
 Graph evidence: `clearAppStateForLocalStorage` (327-329); inbound `saveDataStateToLocalStorage` and `importFromLocalStorage`. The graph omits fast-index-excluded tests.
+
+## I-002: Choose the winning element revision
+
+**Use when.** Two peers can send different revisions of the same shape, messages can arrive in different orders, and one whole revision may legitimately win. Compare revisions, not receipt times. Keep IDs seen in the remote batch, then append local-only elements; absence from a partial update is not a deletion.
+
+**Observed.** The [merge predicate and ID loop](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/packages/excalidraw/data/reconcile.ts#L23-L46) prefer the higher version and, on a tie, the lower nonce. An exact version/nonce tie keeps the local copy. A local resize or creation takes precedence while active; an open text editor does **not**. Its draft is separate from the underlying scene. Discarding a newer scene copy on the assumption that it will be sent again can leave clients on different texts. The [existing-room save](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/excalidraw-app/data/firebase.ts#L209-L240) actually applies this policy inside its transaction to incoming stored elements; it does not blindly write the caller's array.
+
+**Cost and alternative.** This selects an object, not a merge of its properties. If a concurrent rename and color change must *both* survive, use field-level revisions or operations with defined composition rules. That adds metadata and conflict rules; a nonce alone cannot reconstruct the losing operation. Do not claim convergence for unequal payloads with identical version and nonce, for an active gesture, or for malformed duplicate IDs in a message: the [loop](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/packages/excalidraw/data/reconcile.ts#L80-L110) considers only the first remote copy per ID.
+
+**Check.** The [text-edit test](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/packages/excalidraw/tests/data/reconcile.test.ts#L307-L319) expects the newer remote value and rejects the local reference. The [table-driven helper](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/packages/excalidraw/tests/data/reconcile.test.ts#L78-L114) checks ordered IDs, which cannot distinguish two differently colored copies of A. **Proposed, not run:** give idle peers red and blue A at the same version with nonces 7 and 9; swap local/remote roles. Both should retain the payload with nonce 7. With only the ID assertion, an implementation that always keeps its own color would pass.
+
+## I-003: Break position ties before repairing indices
+
+**Use when.** Two distinct layers can be inserted into the same gap without coordination. Both layers must survive, but their relative draw order must not depend on which peer received them first.
+
+**Observed.** After choosing one object per ID, the [reconciler sorts before repairing](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/packages/excalidraw/data/reconcile.ts#L104-L119). For present keys the [comparator orders by fractional index, then by ID](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/packages/element/src/fractionalIndex.ts#L145-L168). The repair step [finds invalid groups and mutates their indices](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/packages/element/src/fractionalIndex.ts#L218-L235) with [keys generated between bounding neighbors](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/packages/element/src/fractionalIndex.ts#L430-L457). An index collision is not an ID collision: dropping a layer because its key is taken loses data. Repairing duplicates in arrival order can instead preserve both layers in opposite orders.
+
+**Cost and alternative.** Sorting and repair have distinct owners; repair may mutate selected element objects and cannot always infer which element moved. This is not a guarantee for arbitrary missing keys. With a single authoritative complete order, use the supplied array instead. For a known local move, the [move-aware path](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/packages/element/src/fractionalIndex.ts#L175-L215) proposes keys for the moved group, validates the candidate list before mutation, and falls back to a general repair. An array encodes an order cheaply, but an isolated remote element does not carry its array position relative to absent neighbors.
+
+**Check.** The [opposite-order input](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/packages/excalidraw/tests/data/reconcile.test.ts#L343-L361) expects A then B although both have key `a0`; another [helper assertion](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/packages/excalidraw/tests/data/reconcile.test.ts#L84-L90) checks output key uniqueness. **Proposed, not run:** make separate fresh inputs for each peer, insert B and A at the same valid key, swap arrival order, then reconcile again. Assert both IDs survive in A,B order with strictly increasing keys. Checking only IDs would miss an unrepaired key; checking only uniqueness would miss divergent draw order.
+
+## Source and Declared Coverage
+
+Lane E, reviewer F; deeper pass partial, no accepted decisions. Root LICENSE is MIT, not a blanket conclusion about fonts or other assets. This pass verified the ignored clone's origin, HEAD and full tree. The nonpersistent, repo-only fast graph (`s06-lane-e-excalidraw-ea74995`, CBM 0.12.1) covered the expanded sparse worktree, **not** the tree census. It found the two fractional-index helpers and the Firebase and live collaboration callers. The Firebase caller was verified in full; the live caller was initially only a graph lead. Four test files and LICENSE were excluded by the index. The isolated wrapper encountered an active-daemon cache mismatch; no shared daemon was stopped.
+
+The [manifest and current cursor](coverage/excalidraw--excalidraw/manifest.json) and [individual receipts](coverage/excalidraw--excalidraw/) distinguish whole text reads from binary metadata inspection. The first-pass I-001 spans are preserved, not automatically credited as whole blobs. Banner fonts, inputs and outputs explain how the README illustration is made, not how a real collaboration session converges. The mock SDK-load failure is evidence about upload failure scope, not about retry succeeding.
+
+## Checkpoints
+
+- 2026-12-01 21:14 IST | RED: the inherited guide had no packet-winner or ordering decision and no deeper-pass ledger. Denominator 1,374. GREEN for source-backed candidates I-002 and I-003 only. Read tests, did not execute any. Content coverage, transfer review, and overall acceptance remain open; reviewer F is not a gate on further reads. The manifest is authoritative for the latest counts and next byte.

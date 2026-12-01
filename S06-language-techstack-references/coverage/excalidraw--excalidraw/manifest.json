@@ -11,7 +11,7 @@
   "inventory_method": "Verified origin and HEAD, compared git ls-tree -r -z --full-tree at sha with tree.nul using cmp, counted NUL records.",
   "spans_unit": "zero-based half-open blob bytes",
   "missing_receipts": "pending",
-  "shards": ["0001.jsonl"],
-  "counts": {"read": 12, "nontext-inspected": 0, "partial": 0, "pending": 1362, "blocked": 0},
-  "next": {"path": "packages/excalidraw/data/reconcile.ts", "spans": [[0,3811]]}
+  "shards": ["0001.jsonl", "0002.jsonl", "0003.jsonl", "0004.jsonl"],
+  "counts": {"read": 20, "nontext-inspected": 6, "partial": 0, "pending": 1348, "blocked": 0},
+  "next": {"path": ".github/assets/crowdin.svg", "start": 0}
 }

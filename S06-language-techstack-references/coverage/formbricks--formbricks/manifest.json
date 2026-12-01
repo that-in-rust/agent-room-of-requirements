@@ -10,5 +10,13 @@
   "tree_order_first_path": ".agents/skills/code-review/SKILL.md",
   "status": "partial",
   "license": "Root LICENSE: AGPLv3 outside listed exceptions; named packages MIT, enterprise subtree separately licensed, third-party terms retained.",
-  "receipt_convention": "One row per inspected path across *.jsonl; spans are half-open byte offsets in the pinned blob. Absent paths remain pending."
+  "receipt_convention": "One row per inspected path across *.jsonl; spans are half-open byte offsets in the pinned blob. Absent paths remain pending.",
+  "text_read": 17,
+  "pending": 9514,
+  "cursor": {
+    "path": "packages/types/visit.ts",
+    "line": 1,
+    "byte": 0
+  },
+  "last_shard": "0006.jsonl"
 }

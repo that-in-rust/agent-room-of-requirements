@@ -10,5 +10,17 @@
   "tree_method": "git ls-tree -r -z --full-tree at sha; one record per path",
   "status": "partial",
   "missing_receipt": "pending",
-  "license": "Root LICENSE.md lines 1-8: GPLv3 Community Edition by default, commercial terms under a valid VCL agreement."
+  "license": "Root LICENSE.md lines 1-8: GPLv3 Community Edition by default, commercial terms under a valid VCL agreement.",
+  "cursor": {
+    "path": "packages/core/src/service/helpers/refund-state-machine/refund-state.ts",
+    "line": 1,
+    "byte": 0
+  },
+  "totals": {
+    "read": 9,
+    "partial": 1,
+    "pending": 5943,
+    "nontext-inspected": 0,
+    "blocked": 0
+  }
 }

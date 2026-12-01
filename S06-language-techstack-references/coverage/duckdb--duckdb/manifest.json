@@ -10,6 +10,8 @@
   "tree": "ignore-repos/.s06-trees/duckdb--duckdb/793e4b02a8a9619364bd0bce9209e8abf102bc78/tree.nul",
   "tree_relative_to": "workspace root",
   "inventory_method": "git ls-tree -rz --full-tree of verified HEAD; one NUL per path",
-  "shards": ["0001.jsonl"],
-  "missing_receipts": "pending"
+  "shards": ["0001.jsonl","0002.jsonl","0003.jsonl","0004.jsonl","0005.jsonl","0006.jsonl"],
+  "missing_receipts": "pending",
+  "counts": {"read":36,"nontext-inspected":0,"partial":0,"pending":18878,"blocked":0},
+  "cursor": {"path":"src/storage/buffer/buffer_pool_reservation.cpp","line":1,"byte":0}
 }

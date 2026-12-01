@@ -1,4 +1,13 @@
-# Do not reuse a cache after rollback fails
+# SQLite: Pager and Membership Decisions
+
+| Task | Decision | When the alternative wins |
+| --- | --- | --- |
+| Recover after journal playback fails | [I-001: Quarantine the suspect cache](#i-001-quarantine-the-suspect-cache) | Validation failed before any page changed. |
+| Track which original pages have a journal record | [I-002: Adapt the membership representation](#i-002-adapt-the-membership-representation) | The entire domain fits comfortably in a direct bitmap. |
+| Remove an entry during error cleanup | [I-003: Rebuild a short probe chain](#i-003-rebuild-a-short-probe-chain) | Deletes are frequent enough to justify maintaining deletion metadata. |
+| Check an adaptive structure against simple semantics | [I-004: Test the reference comparison](#i-004-test-the-reference-comparison) | A full independent reference cannot fit at the target scale. |
+
+## I-001: Quarantine the Suspect Cache
 
 **Decision.** In a disk-backed rollback-journal pager, report failure of the rollback itself and quarantine the page cache if journal playback hits an I/O error. Returning the original statement error and letting the next caller read from the existing cache confuses two promises: the write failed, and its old contents were restored. Only the first is known.
 
@@ -13,3 +22,33 @@ Graph evidence: `s06-sqlite-sqlite` returned `sqlite3BtreeRollback -> sqlite3Pag
 Scope: pinned [public-domain SQLite source](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/LICENSE.md#L1-L12); bounded graph identified pager_error, with partial C parser coverage. Recovery after physical media loss and WAL recovery are outside this trace.
 
 **Checkpoint:** 2026-12-01 19:57 IST | Worker B, S06 expansion, I-001 | Verified shallow sparse checkout of [sqlite/sqlite@acfc08509d16b1c8cc6923e72add62ca889cdc24](https://github.com/sqlite/sqlite/commit/acfc08509d16b1c8cc6923e72add62ca889cdc24). Linked implementation and checks reviewed at this pin; no engine or upstream suite built or run.
+
+## I-002: Adapt the Membership Representation
+
+**Task.** The pager knows how many pages existed when a transaction began, not how many will change. It needs exact membership: a false positive can skip journaling an original page. [Opening the journal](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/pager.c#L5928-L5934) allocates the set before dirtying the cache. [The writer](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/pager.c#L6103-L6123) records membership after writing page number, contents and checksum; [its caller](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/pager.c#L6170-L6200) propagates failure rather than granting write permission. A newly appended page has no original contents to save.
+
+**Observed mechanism.** Keep the fixed, one-based domain separate from the number of members. A [512-byte node](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/bitvec.c#L39-L109) is a direct bitmap for a small domain; a large one starts as a hash of present IDs. [Insertion](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/bitvec.c#L170-L234) can split a crowded hash into lazily allocated child ranges and reinsert the values. It does **not** split on every crossing of half capacity: a collision-free insertion can bypass that test while leaving an empty slot. [Lookup](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/bitvec.c#L131-L157) treats a missing child as absent. Inserts can allocate and fail; the caller cannot treat a journal write alone as successful bookkeeping.
+
+**Transfer and check.** Use this shape for a bounded ID domain whose active subset can be tiny or dense. It buys a small initial allocation at the price of conversion work and fallible growth. Prefer a direct bitmap when its worst-case size is affordable and predictable, especially if inserts must not allocate. [Dense and strided fills](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/test/bitvec.test#L37-L69) check membership across these regimes; they do not measure performance. Proposed: compare successful inserts across a split against a flat bitmap, including the first and last IDs and duplicate inserts. Assess memory on the real workload separately.
+
+## I-003: Rebuild a Short Probe Chain
+
+**Task.** Remove a membership bit from the pager's rollback bookkeeping even when another operation has just failed. During [page-move cleanup](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/pager.c#L7361-L7389), a failure to reload the old page prevents restoring its need-sync flag. For an original page the pager instead clears its journal-membership bit using existing scratch storage and returns the original error. The source explicitly tolerates journaling the page twice rather than relying on a sync obligation that no cache entry now remembers.
+
+**Observed mechanism.** A [lookup stops on the first empty hash slot](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/bitvec.c#L145-L152). Zeroing only the deleted slot would hide surviving IDs displaced beyond it. [Clear](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/bitvec.c#L238-L275) copies one bounded leaf's hash into caller-owned scratch, empties it, then reinserts all survivors using the original probe rule. A bitmap leaf simply masks the bit; a missing child needs no work. No fresh allocation is needed for the delete. The accepted cost is rebuilding a leaf on a rare operation, not rebuilding the whole set.
+
+**Transfer and check.** Prefer this when deletes are rare, leaves are bounded, and the cleanup caller can supply scratch. For frequent deletes, a tombstone-aware table is a legitimate alternative, provided both lookup and insertion account for tombstones. [The strided collision cases](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/test/bitvec.test#L102-L115) exercise clears but clear a broad range. A sharper proposed check: insert two distinct IDs with the same home slot in a hash leaf, clear only the first, then verify the second remains findable and the first does not. This can fail even when representation selection in I-002 is correct.
+
+## I-004: Test the Reference Comparison
+
+**Task.** A successful return from a representation change doesn't prove the old members survived. For a tractable domain, run the same operations on the optimized structure and a flat bit array with independent indexing. [The built-in test](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/bitvec.c#L394-L414) allocates both, [mutates them](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/bitvec.c#L438-L467), then [compares each valid bit and frees both](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/bitvec.c#L474-L494). Test the comparator as well: opcode 5 sets only the reference. [Two Tcl controls](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/test/bitvec.test#L20-L35) require the *position* of the mismatch (1 or 234), not just a nonzero result. A test that accidentally interrogates the optimized structure twice would wrongly pass ordinary traces and fail these controls.
+
+**Limit and alternative.** A flat oracle costs memory proportional to the domain and a full final scan; matching final states says nothing about an intermediate mistake that was later overwritten. For critical intermediate states, break the trace into shorter prefixes. For domains too large for the oracle, pair smaller exact comparisons with large-domain completion or invariant checks. The [nonpositive-size branch](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/bitvec.c#L402-L412) omits the reference, so a zero there is not evidence of exact equality. The Tcl workload and failure/mismatch controls were read, not run.
+
+## Coverage and Handoff
+
+Pin: SQLite 3.55.0 at the commit above. [License boundaries](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/LICENSE.md#L39-L78) distinguish the public-domain runtime and tests from bundled build tools. Author F; non-author reviewer E. Model/effort not independently verifiable in this thread. No acceptance claimed.
+
+The [coverage manifest](coverage/sqlite--sqlite/manifest.json) is authoritative for counts and next byte. Missing rows are pending. Earlier I-001 citations remain historical evidence; no whole-file receipt was inferred from them. The repo-only graph found `pagerAddPageToRollbackJournal` and `sqlite3BitvecBuiltinTest` as inbound callers of `sqlite3BitvecSet`. The index covered the materialized sparse checkout only; pager and B-tree parses were partial. The pinned calls and Tcl controls, not graph counts, support the new entries.
+
+**2026-12-01 21:11 IST | RED to candidate GREEN.** The old guide lacked a decision for recording original pages before modification, and no check distinguished a working representation from a working comparator. I-002 through I-004 now have direct caller, implementation and test or counterexample evidence. No test program run. Coverage and independent transfer review remain pending.

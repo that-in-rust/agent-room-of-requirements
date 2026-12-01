@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 15:44:06Z
+- Updated: 2026-12-01 15:47:25Z
 - Current Phase: Green
 - Status: Reopened under the revised PRD. Earlier 32-file acceptance describes the first pass only; no reference is accepted against the deeper standard yet.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -780,3 +780,26 @@ First publishable read batches; latest user direction: six researchers, two-minu
 
 #### Performance/Metrics:
 - Queue 24, researching 6, partial/handoff 2 (Iggy and ripgrep), blocked 0, reviewed 0. Accepted decisions 0. Corpus denominator 1,045,448.
+
+### Session: 2026-12-01 15:47:25Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- staged_guide_decisions: passed - Enumerated headings and bodies in the staged Markdown against c912b94; each of the 24 new IDs has its own substantive body and pinned upstream link. Eight were already on origin in 25ca9da; 16 added since. Editorial/independent acceptance remains open.
+- staged_file_receipts: passed - Verified pinned path/mode/type/OID, no duplicate receipts per repo, and byte-span boundaries/extent. 129 read; 10 nontext-inspected; 2 partial. Existing library checker and staged diff --check both passed.
+
+#### Implementation Progress:
+- 32 inherited primary decisions (one substantive first-pass finding per pinned guide) plus 24 new, developed entries. New per guide: Formbricks 6, Vendure 5, DuckDB 4, Fineract 4, SQLite 3, Excalidraw 2. The other 26 guides still have their original decision. Counting unit is repo + decision, not globally deduplicated concepts. No index links, partial leads or retitled original entries are counted.
+
+#### Current Focus:
+Field guide output: 56 written repo-level decisions. The six researcher lanes and the user-requested publication cadence remain in effect.
+
+#### Next Steps:
+- formbricks--formbricks {path: packages/types/visit.ts, line: 1, byte: 0}; duckdb--duckdb {path: src/storage/buffer/buffer_pool_reservation.cpp, line: 1, byte: 0}; apache--fineract {path: fineract-account-transfer/src/main/java/org/apache/fineract/portfolio/account/jobs/executestandinginstructions/StandingInstructionBusinessDateListener.java, line: 1, byte: 0}; vendurehq--vendure {path: packages/core/src/service/helpers/refund-state-machine/refund-state.ts, line: 1, byte: 0}; excalidraw--excalidraw {path: .github/assets/crowdin.svg, start: 0}; sqlite--sqlite autoconf/Makefile.in bytes [0,9903);
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- Written patterns 56; new in deeper pass 24; independently accepted in deeper pass 0. Repos: 6 researching, 2 partial on handoff, 24 queued, 0 blocked, 0 reviewed.
