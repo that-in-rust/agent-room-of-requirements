@@ -26,21 +26,23 @@
     "0012.jsonl",
     "0013.jsonl",
     "0014.jsonl",
-    "0015.jsonl"
+    "0015.jsonl",
+    "0016.jsonl",
+    "0017.jsonl"
   ],
   "counts": {
-    "read": 76,
+    "read": 97,
     "nontext-inspected": 6,
     "partial": 2,
-    "pending": 1290,
+    "pending": 1269,
     "blocked": 0
   },
   "next": {
     "path": "packages/excalidraw/components/App.tsx",
     "spans": [
       [
-        130478,
-        138670
+        139821,
+        148013
       ]
     ]
   },
@@ -105,6 +107,15 @@
       "batch": "Host veto across editor interactions",
       "graph": "Neither reconcileDuplicatedElements nor duplicateDraggedSelection resolved in sparse graph; read action, App delegate, reconciliation and full test suite source.",
       "limits": "No UI tests run; whole-element paths only, not line-point editing."
+    },
+    {
+      "batch": "Math primitives and editor mounting",
+      "limits": "Geometry search unresolved in index; type, implementation and assertion reads only. No user-facing recognition claim or new ID."
+    },
+    {
+      "batch": "Autoshape recognition versus relationship creation",
+      "graph": "Recognition and draw-shape search returned zero; pinned classifier, finalize action, editor delegate and both fixture suites read directly.",
+      "limits": "Synthetic pointer sequences and shape fixtures; no pen hardware, benchmark or tests run."
     }
   ]
 }

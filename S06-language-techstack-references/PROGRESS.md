@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 16:54:12Z
+- Updated: 2026-12-01 16:56:59Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1171,3 +1171,27 @@ Reliability choices in database rollback, durable checkpoints, task recovery and
 
 #### Performance/Metrics:
 - 163 written (80 baseline plus 83 new); at least six observed strengthened, no mergers claimed. 49 fresh entry passes independently recorded plus inherited bytes I-001; 1/32 whole guides accepted. 620 full text, 12 nontext, 112 partial of 1,045,448 pinned entries.
+
+### Session: 2026-12-01 16:56:59Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- pinned_ripgrep_integration: 29 passed - Locked source archive at 3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f, isolated rustc 1.96.0. cargo +1.96.0 test --locked --test integration -- r1334_invert_empty_patterns r1159_exit_status input:: matching_files_inconsistent_with_count: 29 passed, 348 filtered, no failures. Not the complete suite, PCRE2 or another host.
+- ripgrep_independent_transfer: 4 entry PASS - I-005: a notification exclusion list with no rules should keep all records; a serialized blank rule excludes all. On the pinned 119-line Cargo.toml, zero-byte and one-newline rules selected 0/119 lines, inversion 119/0. I-006: an unsaved log and a path selection cannot both own stdin; use literal input or a NUL manifest, never silently broaden an empty selection. Input fixture checks statuses. I-008: quiet is sufficient for a build badge saying a marker exists, not an audit of every artifact; a hit plus a missing input returned 0 quiet, 2 nonquiet, missing plus a miss returned 2 quiet. I-009: a binary-classified artifact can occur in a quick results list but disappear from counts; a dashboard must mark its count unknown/excluded, not zero. Same content, distinct scanning stop conditions. Read selection/dispatch, sink and fixtures against pin and ran discriminating cases.
+- all_s06_checks: passed - 32 source-backed maps/journeys, 581 map/journey citations and 337 numbered-entry ranges validated. Immutable bytes-per-blob verification batched by repository, retained full-span, uniqueness and exact manifest checks. Fresh IDs and table anchors, accepted guide identity, library and whitespace pass.
+
+#### Implementation Progress:
+- Six new bodies: Excalidraw recognition vs editor connections, Sentry timeout vs untrusted ingestion, Grafana annotation replay, Hyper receive-window credit, Node startup worker environment and Collector downstream reference stability. Ripgrep test results improve existing decisions, not ID count.
+
+#### Current Focus:
+Differentiate a match from a complete scan; deepen application and infrastructure examples.
+
+#### Next Steps:
+- A hyperium--hyper {'path': 'CHANGELOG.md', 'byte': 0, 'line': 1}; B tokio-rs--bytes None; C temporalio--temporal {'path': 'chasm/request_ids_test.go', 'line': 1, 'byte': 0}; D apache--flink {'path': 'flink-runtime/src/main/java/org/apache/flink/runtime/scheduler/DefaultScheduler.java', 'line': 369, 'byte': 15953}; E kubernetes--kubernetes {'path': 'pkg/controller/garbagecollector/garbagecollector.go', 'spans': [[0, 8192]]}; F open-telemetry--opentelemetry-collector service/internal/graph/graph_update_test.go bytes [0,4096) of 41035. Hyper last unread is CHANGELOG.md at staged cursor; B independent review when complete. Lane B continues ripgrep with pinned test results now in guide; others continue assigned systems and source reads.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 169 written, 89 genuinely new vs 80 inherited; at least six established entries strengthened, zero merges claimed. 53 distinct new decisions independently checked plus inherited bytes I-001. 672 text files fully read, 12 nontext-inspected, 115 partial across 1,045,448 paths. Bytes remains the single accepted guide. Hyper at 139 full text + 1 nontext among 141 in this staged snapshot: 1 path still pending.

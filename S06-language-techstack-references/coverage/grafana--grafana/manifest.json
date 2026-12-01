@@ -18,13 +18,14 @@
     "0003.jsonl",
     "0004.jsonl",
     "0005.jsonl",
-    "0006.jsonl"
+    "0006.jsonl",
+    "0007.jsonl"
   ],
   "counts": {
-    "read": 28,
+    "read": 39,
     "nontext-inspected": 0,
     "partial": 0,
-    "pending": 25293,
+    "pending": 25282,
     "blocked": 0
   },
   "next": {
@@ -77,6 +78,11 @@
     {
       "batch": "Bounded marker memory",
       "limits": "Scheduler and budget fixtures read in full; fake writer checks calls, not delivery."
+    },
+    {
+      "batch": "Classic frontend annotation replay",
+      "graph": "Query runner search returned zero; checked refresh subscription, both worker predicates, capture, replay and fixtures in pinned source.",
+      "limits": "Not a guarantee of complete capture or of behavior in dashboard-scene. Tests not run."
     }
   ]
 }

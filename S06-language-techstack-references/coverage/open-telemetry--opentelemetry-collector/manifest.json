@@ -17,13 +17,13 @@
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 19,
+    "read": 20,
     "nontext-inspected": 0,
-    "partial": 2,
+    "partial": 1,
     "pending": 2965,
     "blocked": 0
   },
-  "next": "service/internal/graph/graph_update.go bytes [6901,11000) of 12787.",
+  "next": "service/internal/graph/graph_update_test.go bytes [0,4096) of 41035.",
   "latest_batch": {
     "service/internal/graph/graph.go": [
       [
@@ -37,16 +37,28 @@
     ],
     "service/internal/graph/graph_update.go": [
       [
-        1628,
-        6901
+        0,
+        12787
       ]
     ],
     "service/internal/graph/graph_update_test.go": [
       [
+        12913,
+        13759
+      ],
+      [
+        15289,
+        17576
+      ],
+      [
         27516,
         29374
+      ],
+      [
+        37261,
+        39609
       ]
     ]
   },
-  "open_question": "Which processor changes force a full reload rather than a downstream rebuild?"
+  "open_question": "Which shutdown and start failures leave an already-mutated graph for the service caller to discard?"
 }
