@@ -2,8 +2,8 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 15:16:54Z
-- Current Phase: Red
+- Updated: 2026-12-01 15:44:06Z
+- Current Phase: Green
 - Status: Reopened under the revised PRD. Earlier 32-file acceptance describes the first pass only; no reference is accepted against the deeper standard yet.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
 
@@ -703,3 +703,80 @@ Align the PRD, goal/SOP, scope and guide template with the requested launch cont
 
 #### Performance/Metrics:
 - Deeper pass: queued 32, researching 0, partial 0, blocked 0, reviewed 0.
+
+### Session: 2026-12-01 15:21:16Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- four_lanes_without_gate: passed - 8 rows x 4 lanes = 32 unique repos; exactly the 32 pinned guide filenames. Four concurrent authors and rotating non-author reviewers.
+- every_pinned_file_accounted: specified, not executed - GOAL defines full pinned inventory, content reads, typed non-text handling, receipt fields, span reconciliation and zero incomplete paths for acceptance.
+- inventory_denominator: passed - Verified local HEAD against all 32 listed SHAs and counted 1,045,448 recursive Git tree entries; 43,703 in the four opening repos. Enumeration only.
+- library_checker: passed - python3 S03-how-to-use-skills/check.py: local Markdown paths resolve; 33 skills indexed; Rust blocks in sync. git diff --check passed.
+
+#### Implementation Progress:
+- Aligned PRD, GOAL/SOP, CLONE_SCOPE and NOTEBOOK_TEMPLATE; added FINAL_GOAL.md. Confirmed graph service exposes repository-scoped indexes, including a DuckDB subtree; existing indexes do not establish full-file reading.
+
+#### Current Focus:
+Launch instructions verified; research itself remains queued. This checkpoint supersedes earlier staffing and pilot proposals.
+
+#### Next Steps:
+- On launch, start four GPT-6.2 Astra High workers using FINAL_GOAL.md; record actual worker IDs and SHAs, create each repo ledger manifest, then save the first verified read range.
+
+#### Context Notes:
+- The seven focused comparisons are mandatory. Narrow teaching scope does not narrow file coverage. No new researchers dispatched and no guide accepted in this instruction-editing turn.
+
+#### Performance/Metrics:
+- Deeper pass: queued 32; researching 0; partial 0; blocked 0; reviewed 0. No file reads credited by this inventory check.
+
+### Session: 2026-12-01 15:37:36Z
+
+#### Current Phase: Red
+
+#### Tests Written:
+- four_actual_researchers: passed - Native dispatch returned four distinct IDs at explicitly selected gpt-6.2-astra/high.
+- frozen_git_inventories: passed - All 32 exact detached shallow clone pins and upstream origins verified. Saved NUL-delimited tree files under ignore-repos/.s06-trees/<slug>/<sha>/tree.nul; byte-for-byte comparison to git ls-tree passed on 32 pins, 1,045,448 paths. Initial shell count/locale output discarded; binary-safe recount verified.
+- full_tree_semantic_coverage: pending - Trees are not receipts. Every active repo still needs complete file reads and non-author review.
+
+#### Implementation Progress:
+- Lane A, Lorentz, worker 01a23240-2f2a-75c1-9537-95cf401f9e46, gpt-6.2-astra/high, formbricks/formbricks@c501eaad411d3fe0d81b0cf0a7ba0c40e3084b0c, reviewer B; guide and coverage folder named formbricks--formbricks.
+- Lane B, Hilbert, worker 01a23240-2f74-7ef2-a4b6-8970493133db, gpt-6.2-astra/high, duckdb/duckdb@793e4b02a8a9619364bd0bce9209e8abf102bc78, reviewer C; guide and coverage folder named duckdb--duckdb.
+- Lane C, Tesla, worker 01a23240-2fb2-70c3-b836-d9f023233453, gpt-6.2-astra/high, apache/fineract@1252055d17f7505767477f8f6bf729f22c209fdc, reviewer D; guide and coverage folder named apache--fineract.
+- Lane D, James, worker 01a23240-2ff0-7a62-9147-db20af3f0682, gpt-6.2-astra/high, vendurehq/vendure@0e5c675fa49ce13833bf8c7f71b29d34d73d65b3, reviewer A; guide and coverage folder named vendurehq--vendure.
+
+#### Current Focus:
+Execution started: four independent Astra High authors, no pilot. Full-file reading and guide review are outstanding.
+
+#### Next Steps:
+- Verify the first persisted receipt batches against pinned blobs; record each next cursor and transfer-test new decisions. Use the worker IDs above to continue the same lanes.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- Repositories: queued 28; researching 4; partial 0; blocked 0; reviewed 0. Accepted deeper-pass decisions: 0.
+
+### Session: 2026-12-01 15:44:06Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- staged_receipt_integrity: passed - Verified all 62 rows of the staged snapshot against the pinned Git trees by path/mode/type/OID; pinned blob sizes and byte spans verified. 54 full text, 4 nontext-inspected, 4 partial. Content/transfer review still outstanding.
+- publication_checks: passed - Existing library checker and staged whitespace check passed; staged paths limited to S06 Markdown and research JSON/JSONL.
+
+#### Implementation Progress:
+- A-D retain their recorded worker IDs. Added E 01a23242-633a-7a50-91cf-fa4289ea5c5f excalidraw/excalidraw@ea74995af2260a06eae269a4fc814d7b574dbd71; F 01a23242-6809-7b10-a5a5-bbf2fdc1e99c sqlite/sqlite@acfc08509d16b1c8cc6923e72add62ca889cdc24. A-F were dispatched using gpt-6.2-astra and high effort. Fixed PRD assignment grid covers all 32. The coordinator alone publishes verified progress; no empty commits.
+- The native dispatcher rejected two extra slots. Separate same-model High local tasks G (01a23243-6da2-7403-9ae8-1bb57985a3c7) and H (01a23243-78a8-75f3-967f-f15d8157ac29) briefly began Iggy/ripgrep. Stopped on user six-worker instruction; both local threads confirmed idle. Preserve receipts for A and B to inherit, respectively.
+- Fineract I-002/I-003 distinguish audit target identity and invalid versus omitted filters; Vendure separates eligibility quote from creation and omission from removal; Formbricks separates announcing status from redirecting focus. Candidates only. Tests read, not run.
+
+#### Current Focus:
+First publishable read batches; latest user direction: six researchers, two-minute incremental publication to origin/main.
+
+#### Next Steps:
+- Continue A widget-show-conditions.test.ts byte 0; C LICENSE_SOURCE byte 396; D payment-method.e2e-spec.ts byte 7303; other cursors in the lane manifests and guides. Lane F owns torvalds/linux after SQLite: 97,390 tracked paths at 19cc08c1a6a650f8e54c0461ff198be6448f425d; inventory only.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- Queue 24, researching 6, partial/handoff 2 (Iggy and ripgrep), blocked 0, reviewed 0. Accepted decisions 0. Corpus denominator 1,045,448.

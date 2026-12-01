@@ -1,6 +1,34 @@
-# Vendure: what does retrying a payment settlement actually prove?
+# Vendure: payment configuration, checkout and settlement
 
-Worker D, first S06 batch, Node.js payment lane. Requested staffing: Astra High; exact runtime model/effort not independently exposed to this worker.
+## Find the Decision
+
+| Task | Decision | Choose the alternative when |
+| --- | --- | --- |
+| Recover from an uncertain capture | [I-001: Reuse the intended capture identity](#i-001-reuse-the-intended-capture-identity) | The provider already captured funds; record its receipt without initiating another movement. |
+| Present payment methods for a mutable order | [I-002: Recheck eligibility before creating payment](#i-002-recheck-eligibility-before-creating-payment) | Listing active methods without an order needs no order-specific eligibility claim. |
+| Edit a configured payment method | [I-003: Distinguish omission from explicit removal](#i-003-distinguish-omission-from-explicit-removal) | A replacement API requires the complete configuration and rejects incomplete submissions. |
+
+## I-002: Recheck eligibility before creating payment
+
+**Task.** A storefront needs to explain why a method is unavailable, but showing a method must not promise that the order will still qualify when the shopper submits it. Keep one business rule and give its two callers different jobs.
+
+**Observed.** The [order query](https://github.com/vendurehq/vendure/blob/0e5c675fa49ce13833bf8c7f71b29d34d73d65b3/packages/core/src/service/services/order.service.ts#L1309-L1316) loads the order. The [quote builder](https://github.com/vendurehq/vendure/blob/0e5c675fa49ce13833bf8c7f71b29d34d73d65b3/packages/core/src/service/services/payment-method.service.ts#L305-L339) starts with enabled methods in the current channel and returns a quote even when the checker rejects: the client gets a flag and optionally a reason. The [checker contract](https://github.com/vendurehq/vendure/blob/0e5c675fa49ce13833bf8c7f71b29d34d73d65b3/packages/core/src/config/payment/payment-method-eligibility-checker.ts#L63-L88) accepts synchronous or asynchronous results; a string is a rejection reason, not a truthy success. Separately, [add-payment](https://github.com/vendurehq/vendure/blob/0e5c675fa49ce13833bf8c7f71b29d34d73d65b3/packages/core/src/service/services/order.service.ts#L1495-L1542) passes the order and amount to creation. Creation [resolves the enabled method in this channel](https://github.com/vendurehq/vendure/blob/0e5c675fa49ce13833bf8c7f71b29d34d73d65b3/packages/core/src/service/services/payment-method.service.ts#L341-L365) and [evaluates its configured checker before invoking the handler](https://github.com/vendurehq/vendure/blob/0e5c675fa49ce13833bf8c7f71b29d34d73d65b3/packages/core/src/service/services/payment.service.ts#L140-L160). A rejection returns a typed business result rather than attempting payment.
+
+**Transfer.** Make the preview informative and the command authoritative. Keep the checker free of side effects: these paths can evaluate it more than once. Rechecking costs another evaluation and is not a reservation or a concurrency guarantee. For an order-independent directory, the [active-method query](https://github.com/vendurehq/vendure/blob/0e5c675fa49ce13833bf8c7f71b29d34d73d65b3/packages/core/src/service/services/payment-method.service.ts#L367-L372) is sufficient; label the results active, not eligible.
+
+**Distinguishing check.** The [shop tests](https://github.com/vendurehq/vendure/blob/0e5c675fa49ce13833bf8c7f71b29d34d73d65b3/packages/core/e2e/payment-method.e2e-spec.ts#L239-L323) expect the under-minimum method to be listed with a reason, the disabled method absent, and direct submission of the under-minimum method to yield the typed error with one checker call during submission. Read, not run. Proposed extension: quote a qualifying order, change it below the minimum, then submit. Expect the reason and zero handler invocations; the existing spy counts checker calls, not handler calls.
+
+## I-003: Distinguish omission from explicit removal
+
+**Task.** An admin changes the enabled flag on a payment method. The edit must neither remove its checker nor tell observers the checker was removed. Preserve three input states: absent means keep, a supplied operation means configure, explicit null means clear.
+
+**Observed.** The [admin mutation](https://github.com/vendurehq/vendure/blob/0e5c675fa49ce13833bf8c7f71b29d34d73d65b3/packages/core/src/api/resolvers/admin/payment-method.resolver.ts#L60-L68) forwards the input. The [update service](https://github.com/vendurehq/vendure/blob/0e5c675fa49ce13833bf8c7f71b29d34d73d65b3/packages/core/src/service/services/payment-method.service.ts#L118-L149) parses a supplied checker with the prior configuration, but clears it only for explicit null. The [post-save read](https://github.com/vendurehq/vendure/blob/0e5c675fa49ce13833bf8c7f71b29d34d73d65b3/packages/core/src/service/services/payment-method.service.ts#L150-L170) matters independently: the saver result can show null for a nullable column the patch omitted. The service reloads before publishing the update event and returning the method. A correct database write alone would not fix a misleading response.
+
+**Transfer and cost.** Preserve field presence through the request mapper. When the persistence helper returns a partial representation, spend a read to return the authoritative one. A write API that returns only an acknowledgement need not reload solely for its response; a full replacement contract can instead require the caller to supply every relevant field. Neither is a reason to treat omission as removal in a patch.
+
+**Distinguishing check.** The [paired tests](https://github.com/vendurehq/vendure/blob/0e5c675fa49ce13833bf8c7f71b29d34d73d65b3/packages/core/e2e/payment-method.e2e-spec.ts#L182-L215) compare both the immediate mutation result and a separate query. An enabled-only patch keeps the configured checker in both; an explicit null clears it in both. Tests read, not run. They do not inspect event subscribers: comparing the published entity with the subsequent query is a proposed additional check.
+
+## I-001: Reuse the intended capture identity
 
 **I-001 | Decision:** For an already authorized payment, reuse the identity of the *intended capture* across retries. A database transaction protects the local payment update; it cannot tell a payment provider that two requests represent the same movement of money. A fresh order query answers "what state did we save?", not "how many times did the provider capture funds?"
 
@@ -39,7 +67,15 @@ If a provider accepts a capture but local finalization fails, the local transact
 - **Method.** Depth-one, blob-filtered, detached sparse checkout at the exact SHA. Selected core admin/order resolvers, payment configuration and entity, order/payment services, transaction helpers, payment state machine, order/payment test fixtures and manifests. Isolated graph wrapper hit a daemon cache conflict; the connected graph indexed only the sparse clone, non-persistently (321 nodes, 1,312 edges). It found the order-service caller and save helper but did not resolve the configured handler callback; source supplies that edge. The graph excluded core e2e; test assertions above were read directly.
 - **Boundary.** Vendure is useful because the real mutation, configurable handler, write and independent order query are visible together. The selected handler and tests do not establish a deployed provider's capture policy, isolation behavior, settlement report, or receipt count. No provider traffic, upstream tests, dependency installs or builds. This is a payment-adapter decision, not a framework-wide default.
 
-## Checkpoints and handoff
+## Coverage and handoff
+
+Deeper pass: **partial**, author D, independent reviewer A; no review or acceptance claimed. The coordinator journal identifies lane D as James, `01a23240-2ff0-7a62-9147-db20af3f0682`, gpt-6.2-astra/high. The earlier “Ready for review” below the settlement analysis applies only to that first-pass finding.
+
+[Manifest](coverage/vendurehq--vendure/manifest.json) and [first](coverage/vendurehq--vendure/batch-0001.jsonl) and [second](coverage/vendurehq--vendure/batch-0002.jsonl) receipt shards: **4 read, 0 nontext-inspected, 3 partial, 5,946 pending, 0 blocked = 5,953 paths**. Verified the frozen NUL tree against the pinned recursive tree byte-for-byte. Prior settlement citations are preserved but do not count as new full-file reads.
+
+2026-12-01 21:10 IST | RED: settlement alone did not explain pre-payment eligibility or admin patch semantics. Provisional GREEN: I-002 and I-003 trace separate entry points, decisions and counterexamples. The isolated CLI wrapper (0.12.1) exited 1 because the active account daemon uses a different cache directory. The existing clone-only graph resolves the order-service quote caller; its coverage metadata explicitly excludes core e2e. Callback behavior and test expectations above are from pinned blobs. No upstream tests run. Next: `packages/core/e2e/payment-method.e2e-spec.ts:216`, bytes starting at 7303; finish lines 216-238, then resume at 325. The two large service files remain partial.
+
+## First-pass checkpoints
 
 - 2026-12-01 19:51 IST | Scope | Confirmed the fresh checkout destination is ignored; selected settlement as the transition. No tests run. Next: verify SHA, then trace the admin caller.
 - 2026-12-01 19:52 IST | I-001 | Verified detached shallow HEAD; traced the caller and save path in the clone-only graph. No tests run. Next: check the callback and independent order read in source.

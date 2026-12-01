@@ -28,7 +28,9 @@ Repeat only for independent decisions: could an engineer get one right and the o
 
 **Provenance.** Upstream URL, full SHA, license/per-file limits, relevant version, local pin/ignore verification and graph indexing scope. Record author, actual agent mode/effort, reviewer, status and opening question.
 
-**Scope selection.** Map the major responsibilities before deep reading. Explain the selected independent workflows and significant deferred ones. A narrow library can have fewer than an application; a focused comparison stays in its domain. A graph index is not proof of semantic coverage.
+**Full-tree receipt.** Link the durable `coverage/<owner>--<repo>/` ledger; give the pin, tree total, text read, nontext-inspected, partial, pending and blocked. Report exactly which path/range comes next while incomplete. Identify the graph scope and gaps separately. A non-author verifies the path/object sets and complete text ranges against the pin before accepting. See the [reading SOP](GOAL.md#read-every-pinned-file) for the receipt format.
+
+**Teaching scope.** Explain which independent workflows yielded decisions and which did not. A narrow library can teach fewer families than an application; a focused comparison narrows publication, never the full-tree census. Multiple independent decisions may come from one function. Name each decision with a descriptive handle of at least four words.
 
 For each selected subsystem, repeat this compact record:
 
@@ -37,7 +39,7 @@ For each selected subsystem, repeat this compact record:
 - **Selected because:** Importance and distinctness from the other workflows.
 - **Inspected:** Pinned entry, implementation, caller, failure/cleanup and test paths actually read.
 - **Yield:** Developed decision IDs, rejected/merged leads, or an evidenced negative finding.
-- **Limits:** Sparse/index gaps, unexamined paths and remaining uncertainty.
+- **Limits:** Unread paths/ranges while incomplete, graph gaps, unverified guarantees and the conditions under which this advice no longer holds.
 - **State:** Investigated / partial / blocked, with exact next read.
 
 ## Provisional and Rejected Leads
@@ -48,4 +50,4 @@ Keep raw observations, inference, source pointer and next question here. Mark re
 
 Append meaningful phase changes: **time with zone | STUB/RED/GREEN/REFACTOR/VERIFY | assertion and evidence | decision/rationale | next action | blockers**. Notify the coordinator, who alone updates the shared journal.
 
-At handoff identify selected scope, accepted/candidate decision IDs, failing or pending assertions, tests read/run/proposed, unresolved source gaps and precise next action. An author can mark ready for review, not self-accept. Stopping after the opening question does not close the repo; review must reconcile all selected subsystems and challenge the selection.
+At handoff identify ledger shard and cursor, accepted/candidate IDs, failed or pending assertions, tests read/run/proposed and the next exact action. The coordinator checkpoints these with `tdd-task-progress-context-retainer`. An author can mark ready for review, never self-accept. Record the independent reviewer's source spot-check, fresh transfer scenario, limitations and verdict.

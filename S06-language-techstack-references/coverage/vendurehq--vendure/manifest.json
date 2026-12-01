@@ -1,0 +1,14 @@
+{
+  "repo": "vendurehq/vendure",
+  "origin": "https://github.com/vendurehq/vendure.git",
+  "sha": "0e5c675fa49ce13833bf8c7f71b29d34d73d65b3",
+  "denominator": 5953,
+  "owner": "D",
+  "review_lane": "A",
+  "tree_pointer_base": "workspace root",
+  "tree_pointer": "ignore-repos/.s06-trees/vendurehq--vendure/0e5c675fa49ce13833bf8c7f71b29d34d73d65b3/tree.nul",
+  "tree_method": "git ls-tree -r -z --full-tree at sha; one record per path",
+  "status": "partial",
+  "missing_receipt": "pending",
+  "license": "Root LICENSE.md lines 1-8: GPLv3 Community Edition by default, commercial terms under a valid VCL agreement."
+}

@@ -1,0 +1,14 @@
+{
+  "repo": "formbricks/formbricks",
+  "origin": "https://github.com/formbricks/formbricks.git",
+  "sha": "c501eaad411d3fe0d81b0cf0a7ba0c40e3084b0c",
+  "denominator": 9531,
+  "owner": "A",
+  "review_lane": "B",
+  "tree_base": "workspace root",
+  "tree": "ignore-repos/.s06-trees/formbricks--formbricks/c501eaad411d3fe0d81b0cf0a7ba0c40e3084b0c/tree.nul",
+  "tree_order_first_path": ".agents/skills/code-review/SKILL.md",
+  "status": "partial",
+  "license": "Root LICENSE: AGPLv3 outside listed exceptions; named packages MIT, enterprise subtree separately licensed, third-party terms retained.",
+  "receipt_convention": "One row per inspected path across *.jsonl; spans are half-open byte offsets in the pinned blob. Absent paths remain pending."
+}

@@ -1,0 +1,1 @@
+{"path":"LICENSE","mode":"100644","type":"blob","oid":"b8f5f04b6d5369cd84a8a2d5fad09e3b465963f9","status":"read","size":35154,"spans":[[0,35154]],"note":"Directory split precedes the full AGPLv3 terms: surveys and five other named packages use MIT, the web ee subtree has separate terms, and incorporated third-party components retain theirs."}

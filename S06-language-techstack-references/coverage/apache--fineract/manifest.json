@@ -1,0 +1,13 @@
+{
+  "repo": "apache/fineract",
+  "origin": "https://github.com/apache/fineract.git",
+  "sha": "1252055d17f7505767477f8f6bf729f22c209fdc",
+  "denominator": 9305,
+  "owner": "C",
+  "review_lane": "D",
+  "tree_pointer_base": "workspace root",
+  "tree_pointer": "ignore-repos/.s06-trees/apache--fineract/1252055d17f7505767477f8f6bf729f22c209fdc/tree.nul",
+  "license": "Apache-2.0 (LICENSE_SOURCE); check individual notices",
+  "status": "partial",
+  "receipt_format": "One current row per pinned path across *.jsonl; spans are zero-based half-open byte intervals. Missing rows are pending."
+}

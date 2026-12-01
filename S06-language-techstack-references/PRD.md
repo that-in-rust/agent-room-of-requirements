@@ -4,7 +4,7 @@
 
 **Depth correction:** The existing 32 studies are starting findings, not evidence that the intended pattern library is complete. Preserve their useful observations and immutable citations; reopen their coverage under the standard below. A file count or a successful citation audit does not establish breadth or teaching value. This PRD revision defines the deeper pass; it does not claim that cloning, expanded research or runtime checks have happened on this machine.
 
-**Execution:** [GOAL.md](GOAL.md) is the copyable goal and documentation-only TDD SOP. [PROGRESS.md](PROGRESS.md) holds current assignments, failed/pending assertions, reviews and next actions. Keep changed requirements in these documents rather than chat alone.
+**Execution:** [GOAL.md](GOAL.md) specifies the SOP; [FINAL_GOAL.md](FINAL_GOAL.md) is the launch prompt; [PROGRESS.md](PROGRESS.md) is the resumable journal. Start six GPT-6.2 Astra researchers at High effort on all 32 pins, without a pilot. Each owner uses `codebase-memory-evidence-reader` and reports frequent file-level checkpoints through `tdd-task-progress-context-retainer`.
 
 ## Who this is for
 
@@ -26,7 +26,7 @@ These refine the four reading levels below; they are not three mandatory entries
 
 ### Breadth comes from subsystem coverage, not a pattern quota
 
-Before deep reading, map the repository's major responsibilities and select several independent workflows in a large codebase. For an editor, semantic highlighting, editing/undo, project loading and collaboration are possible candidates; they are not claims that those paths have been inspected. A focused library may have one central mechanism with several important API, ownership and failure decisions.
+Read every tracked file at the pin; select workflows for **what to teach**, not files to skip. An editor might teach semantic highlighting, undo, project loading and collaboration; these are leads until confirmed. A focused library may have one central mechanism with several important API, ownership and failure decisions.
 
 Use the graph to find boundaries and callers, then confirm them in source, configuration and tests. Record a compact coverage ledger **inside the same reference**, with one row per selected subsystem:
 
@@ -34,7 +34,7 @@ Use the graph to find boundaries and callers, then confirm them in source, confi
 | --- | --- | --- |
 | A named operation, with its selection reason | Pinned entry point, implementation/caller/test paths inspected, and stable decision IDs; or a negative finding with reasons | Investigated / partial / blocked / deferred, missing evidence and the next useful read |
 
-The selection must explain why it represents the repository's responsibilities rather than several variants of the first convenient path. Record significant unselected areas and why they were deferred. A graph index covering the whole checkout is **not** a claim that the whole checkout was understood.
+The selection must explain why the published decisions represent the repository rather than the first convenient path. Link the separate per-file ledger prescribed in the [reading SOP](GOAL.md#read-every-pinned-file). A workflow may be outside the teaching focus after its files were read. Neither a graph nor a subsystem summary proves complete reads.
 
 Use the catalog's families as search lenses, adapting them to the stack:
 
@@ -176,7 +176,7 @@ For each selected repository, record why it is unusually informative **and** one
 ## How to extract a pattern
 
 1. **Pin and orient locally.** Shallow-clone the selected upstream under this machine's ignored `ignore-repos/`, or verify a reusable checkout already here. Record its URL, full commit SHA, license and relevant stack version. Prior notebooks are leads, not proof that their clones or graph indexes exist here. Preserve the recorded pin when extending a study; label any deliberate revision change and revalidate affected claims. The clone is disposable; published evidence must remain usable after it is deleted.
-2. **Map before narrowing.** Use `codebase-memory-mcp` (through `codebase-memory-evidence-reader` where available) to map responsibilities and independent workflows. Confirm graph coverage, especially sparse exclusions. Select representative subsystems and record the coverage ledger before deep reading. Use direct source and tests for graph gaps; a missing edge is not proof of absence.
+2. **Inventory, then trace.** Freeze the full recursive Git tree and read every tracked text blob, irrespective of sparse checkout. Use `codebase-memory-evidence-reader` to map workflows and trace callers; verify candidate edges against direct source. Track path, object and contiguous read spans in the per-repo ledger. Index coverage is not read coverage.
 3. **Read for multiple consequential choices.** Trace an entry point through its decision, effects and cleanup. At each meaningful boundary, inspect the language construct, the procedure/module and the system guarantee. Note surprising ownership transfers, representations, tolerated duplication, omitted abstractions and failed hypotheses. Follow sibling workflows rather than ending with the opening answer.
 4. **Try to disprove each candidate rule.** Read a failure path, a relevant test, and a caller or contrasting implementation where available. Check the actual library/runtime contract when it determines the advice. Separate observed behavior, inferred explanation and actual execution. Link to commit-pinned source and test spans; never present a suggested check as a passing upstream test.
 5. **Teach and consolidate.** Write the judgment in your own words, including a concrete implementation shape, a good alternative and the condition that selects it. Separate **observed**, **inferred** and **recommended**; do not invent maintainer intent, benchmarks or ecosystem consensus. Merge overlapping candidates while preserving their evidence and exceptions. Keep graph dumps, cloned code and local filesystem paths out of the published guidance.
@@ -184,26 +184,24 @@ For each selected repository, record why it is unusually informative **and** one
 
 ## Deeper-pass research SOP
 
-**Execution boundary:** The user has requested execution under the revised goal, using the TDD philosophy without new implementation code. Keep work on the current VM. Resolve the proposed resumable workflow, concurrency and orchestration-only script approval in [GOAL.md](GOAL.md) before dispatch; do not start agents merely because the earlier pass used them. Use one owner per repo/file and the agreed available mode; report unavailable capabilities rather than silently substituting.
+**Execution boundary:** Use six concurrent GPT-6.2 Astra High researchers on the current VM, plus a coordinating session. The table below is the fixed owner map; start row 1 concurrently and advance each lane independently. No pilot and no intermediate permission or cross-lane gate. Reviews run within the same six slots. If the required model/effort cannot be selected, record the blocker, not a substitute.
 
-The earlier pass used four GPT-6.2 Astra High research queues. The table preserves its assignment history and repository scope, **not an instruction to launch four researchers now**:
+Each column owns five or six pinned guides and their file ledgers. B reviews A, C reviews B, D reviews C, A reviews D; F reviews E and E reviews F. No self-acceptance.
 
-| Work order | A | B | C | D |
-| --- | --- | --- | --- | --- |
-| 1 | `formbricks/formbricks` | `duckdb/duckdb` | `apache/fineract` | `vendurehq/vendure` |
-| 2 | `excalidraw/excalidraw` | `sqlite/sqlite` | `apache/iggy` | `BurntSushi/ripgrep` |
-| 3 | `LadybirdBrowser/ladybird` | `mozilla-firefox/firefox` | `debezium/debezium` | `zed-industries/zed` |
-| 4 | `grafana/grafana` | `apache/iceberg` | `temporalio/temporal` | `apache/flink` |
-| 5 | `metabase/metabase` | `apache/kafka` | `dbt-labs/dbt` | `getsentry/sentry` |
-| 6 | `discourse/discourse` | `torvalds/linux` | `kubernetes/kubernetes` | `open-telemetry/opentelemetry-collector` |
-| 7 | `zulip/zulip` | `postgres/postgres` | `lakehq/sail` | `nodejs/node` |
-| 8 | `spring-projects/spring-framework` | `mysql/mysql-server` | `tokio-rs/bytes` | `hyperium/hyper` |
+| Work order | A | B | C | D | E | F |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | `formbricks/formbricks` | `duckdb/duckdb` | `apache/fineract` | `vendurehq/vendure` | `excalidraw/excalidraw` | `sqlite/sqlite` |
+| 2 | `apache/iggy` | `BurntSushi/ripgrep` | `debezium/debezium` | `zed-industries/zed` | `grafana/grafana` | `torvalds/linux` |
+| 3 | `LadybirdBrowser/ladybird` | `mozilla-firefox/firefox` | `dbt-labs/dbt` | `getsentry/sentry` | `discourse/discourse` | `apache/iceberg` |
+| 4 | `metabase/metabase` | `apache/kafka` | `lakehq/sail` | `nodejs/node` | `spring-projects/spring-framework` | `mysql/mysql-server` |
+| 5 | `zulip/zulip` | `postgres/postgres` | `temporalio/temporal` | `apache/flink` | `kubernetes/kubernetes` | `open-telemetry/opentelemetry-collector` |
+| 6 | `hyperium/hyper` | `tokio-rs/bytes` | - | - | - | - |
 
-1. **Dispatch.** Record owner, repository, SHA, selected subsystems and notebook path in the workstream journal; use `tdd-task-progress-context-retainer` if available. Only the coordinator updates the shared journal; researchers write their own files. Do not fill an idle slot merely because it is available.
-2. **Orient.** Verify the local clone's SHA, license and materialized paths. Index only that checkout. Extend `<owner>--<repo>.md` directly under S06, preserving existing useful entries and stable idea IDs. Use the [notebook template](NOTEBOOK_TEMPLATE.md) for provenance and handoff, adding the decision index and coverage ledger required here; its initial single-lead wording is not a completion rule. Record what was indexed, the first source read and the next question, then save.
+1. **Dispatch.** Record each worker ID, actual model/effort, repository, SHA, guide, coverage ledger and first unread file in `PROGRESS.md` using `tdd-task-progress-context-retainer`. Only the coordinator writes the shared journal; researchers write only their assigned guide and ledger. Advance available lanes while others work.
+2. **Orient.** Verify origin, SHA and license; enumerate the entire pinned tree, including unmaterialized paths. Index only that repository with `codebase-memory-evidence-reader`. Extend the existing guide and preserve stable IDs. Use the [template](NOTEBOOK_TEMPLATE.md) and [file-reading SOP](GOAL.md#read-every-pinned-file); save the initial denominator and first unread path.
 3. **Follow intuition across the map.** Inspect several independent workflows in a large repository; inspect the relevant API, mechanism and failure boundaries of a small one. Extract multiple decisions from a path when they pass the independence test. Save after each useful path or disproved idea; no minimum idea count. Short leads stay provisional until they earn the full entry.
 4. **Checkpoint.** On each meaningful step (source path located, idea revised, test run or blocked, handoff), the researcher appends a short notebook checkpoint: what changed, evidence/test status, and where to resume. The coordinator records that event with a journal update and the notebook/idea ID. Do not have multiple writers race on a single journal. After an interruption, read the latest journal snapshot, open the named notebook and re-check the last source pointer before resuming.
-5. **Stop and hand off honestly.** A bounded session may stop for time, a missing dependency, repetitive findings within a subsystem, or a need for another source. Record that as a handoff, not completion. A repository earns **reviewed for the declared scope** only when every selected subsystem has inspected-path evidence and distinct developed entries or a justified negative finding, the decision index agrees with the body, and material gaps/deferred areas are explicit. Repetition in one workflow is not a reason to skip another selected workflow. A reviewer must challenge the representativeness of the selected scope, not merely check its boxes. If a selected subsystem is partial or blocked, so is the repository; deferring it later requires a stated reason and renewed scope review.
+5. **Stop and hand off honestly.** A time limit or missing object is a checkpoint, not completion. A non-author must reconcile all pinned paths and read spans, challenge missed decisions, check evidence against source, and try the advice on an unfamiliar task. Repetition is a reason not to publish another entry, never a reason to skip reading. Record partial or blocked work and its next path/range.
 
 **Artifacts:** 25 core references and seven focused comparisons from the [pinned scope](CLONE_SCOPE.md), all required, each capable of containing many decisions. Reconcile 32 names to 32 files **and** reconcile each file's scope to its actual investigations. The existing journal's completed first-pass status records that earlier pass; do not erase it or use it to claim the deeper standard has passed. Preserve important negative findings, distinguish tests read from tests run, and keep unfinished work resumable. Do not produce a merged guide, skill, or copy of upstream source.
 
@@ -231,9 +229,9 @@ Entries need not repeat these field labels mechanically, but must contain their 
 
 ## Delivery and acceptance
 
-Reopen a contrasting pilot before repeating the process across all 32: use a broad application and an infrastructure/library study to calibrate coverage, distinctness and teaching depth. The Zed calibration above shows why an already-read path can yield more decisions without another repository. The original Formbricks/DuckDB breadth-versus-mechanism comparison and Fineract/Vendure payment comparison remain useful, but one traced promise does not finish any of those references. Do not manufacture equivalence between different payment semantics.
+All 32 studies are eligible immediately. Formbricks and DuckDB illustrate application and infrastructure choices, not prerequisites for other studies. The Zed calibration above shows why one function may yield several decisions. Fineract and Vendure may illustrate different payment semantics; do not manufacture equivalence.
 
-The repo-level decision index is required **now**; a cross-repo question-led index and standalone stack synthesis can come later. Review three independent things: **source accuracy**, **coverage of the declared scope**, and **usefulness on a new implementation decision**. Passing one does not pass the others. Contracts 001-007, 010 and 013-015 apply to published guidance; 008-009, 011-012 and 016 govern discovery, coverage and handoff.
+The repo-level decision index is required now; cross-repo synthesis comes later. Review source accuracy, full pinned-tree reading coverage, and transfer to an unfamiliar implementation independently. Passing one does not pass the others.
 
 | Acceptance contract | How to verify it |
 | --- | --- |
@@ -247,11 +245,13 @@ The repo-level decision index is required **now**; a cross-repo question-led ind
 | REQ-S06-008.1: One owner and one reference per checkout. | Reconcile dispatch rows with file metadata: distinct owner/repo paths, matching immutable pins, no overlapping writers, and execution within the user-approved machine, model and concurrency limits. |
 | REQ-S06-009.0: A different researcher can resume before synthesis. | From the latest journal snapshot, open the notebook, last evidence pointer, check status and next question. A proposed rule need not have passed a test, but no unrun test or blocked repo may be counted as verified. |
 | REQ-S06-010.0: Framework guidance puts reliability before convenience. | For a proposed framework default, locate the versioned contract, application call site and failure test or counterexample. Without all three, keep it scoped to the observation or label it a hypothesis. |
-| REQ-S06-011.0: The pilot exercises both dimensions. | Review the user journey in the Formbricks notebook and the mechanism under pressure in DuckDB. Can a new reader identify the promise, the enforcement point, a failure or limit, and which links are proven versus unverified? If not, revise the notebook or document the gap before accepting either reference. |
+| REQ-S06-011.1: The corpus teaches application and infrastructure decisions. | Inspect a user journey (e.g. Formbricks) and a mechanism under pressure (e.g. DuckDB). For each, locate the promise, enforcement point and failure boundary. This is a quality check, not a dispatch gate. |
 | REQ-S06-012.0: A repository is reviewed by declared subsystem coverage, not its opening answer. | Inspect the coverage ledger and source paths. Every selected subsystem must have developed entries or a justified negative result. Challenge missing independent workflows; mark partial/blocked scope honestly. Answering the opening question or indexing the whole repo cannot pass this check. |
 | REQ-S06-013.0: Each counted entry represents an independent implementation decision. | Compare adjacent entries and synonymous catalog terms. Keep two only if an engineer could implement one correctly and the other incorrectly; otherwise merge their evidence and exceptions. Multiple citations or renamed versions do not count as new patterns. |
 | REQ-S06-014.0: The insight is concrete enough to change code. | Apply an entry to an unfamiliar task: identify the changed signature, ownership, control flow, state representation, resource boundary or query. Inspect its example and alternate condition. Pattern names, paraphrased call chains and “best practice” slogans without that change fail. |
 | REQ-S06-015.0: Examples and rules survive technical scrutiny. | Check relevant API/runtime versions and distinguish runnable code, partial snippets and pseudocode. For runnable examples, report what was actually executed or explicitly say not run. Challenge universal advice with a legitimate counterexample; unverified APIs, unmeasured speed claims and proposed tests reported as passing fail. |
 | REQ-S06-016.0: Completion claims separate old audits from the deeper pass. | Reconcile the current decision index, coverage ledger and entry review with the new research journal checkpoint. Existing first-pass completion and valid source URLs are not evidence of expanded coverage. Leave unresolved scope partial; do not use a target pattern count as a substitute. |
+| REQ-S06-017.0: Every pinned file has a verifiable reading outcome. | Re-enumerate the full Git tree; compare path, mode/type and object ID to exactly one ledger record per path. For every text blob require uninterrupted full-content spans and a content-specific receipt. Non-text entries need a typed inspection; an unresolved object, partial read, duplicate or omitted path fails acceptance. |
+| REQ-S06-018.2: Six lanes can resume without guessing. | Compare the 32 unique assignments to the pins and guides; verify launch records name six GPT-6.2 Astra High workers. From a journal snapshot recover owner, SHA, counts, pending assertion, next path/range and independent reviewer. An old acceptance or a plan cannot stand in for an actual run. |
 
 **Not in this pass:** packaging skills, installing agents, mirroring upstream code, ranking languages, collecting style trivia, adding CI to this Markdown library, or optimizing for succinctness. The measure of success is whether a reader makes a better implementation decision on code we did not use to write the guide—not how many repositories, citations, lines or pattern names we accumulated.

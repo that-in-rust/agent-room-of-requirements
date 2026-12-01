@@ -1,4 +1,14 @@
-# Separate response identity from survey completion
+# Formbricks: Survey Delivery and Embedded Interaction
+
+## Find the Decision
+
+| Task | Decision | Choose differently when |
+| --- | --- | --- |
+| Recover a single-use response after an uncertain write | [I-001: Separate response identity from survey completion](#i-001-separate-response-identity-from-survey-completion) | The caller needs the result of a particular edit, not the identity of the response. |
+| Open a floating survey while someone is typing on the host page | [I-002: Announce without taking focus](#i-002-announce-without-taking-focus) | The survey actually blocks the underlying page. |
+| Keep focus in a blocking embed alongside another focus manager | [I-003: Bound competing focus redirects](#i-003-bound-competing-focus-redirects) | Both surfaces share a manager that can explicitly pause one scope. |
+
+## I-001: Separate Response Identity From Survey Completion
 
 **Default (I-001):** For a single-use invitation, enforce at most one response row per survey and invitation in storage. After a lost acknowledgement, use an authorized read of that row to decide whether to resume or show completion. A conflict means the identity was claimed, not that the last answer was saved. This buys correct counts at the cost of a read on the uncertain path.
 
@@ -21,3 +31,27 @@
 
 **Checkpoints (2026-12-01 IST).** 19:51: verified ignore rule and started exact-SHA fetch. 19:53: verified detached HEAD and shallow status. 19:55: nonpersistent graph of only the sparse checkout traced the summary helper; opened route, schema, renderer and tests directly. Isolated-cache wrapper conflicted with the running daemon; bounded indexing succeeded through its existing session. Coverage limited to survey rendering, relevant API paths, schema/migration and summary. **Ready for review**; remaining work is the disposable end-to-end check, not a database-engine checkout.
 Graph evidence: `getSurveySummaryMeta` (164-209); inbound edge from the `surveySummary` module. Prisma constraints and transport are not call-graph edges.
+
+## I-002: Announce Without Taking Focus
+
+**Choice.** When a floating card leaves the host page usable, let the person finish typing. Announce that the card opened; do not focus it just because its layout is called “modal.” When the surface actually blocks the host, use dialog focus management instead. The [container gates the trap on the overlay](https://github.com/formbricks/formbricks/blob/c501eaad411d3fe0d81b0cf0a7ba0c40e3084b0c/packages/surveys/src/components/wrappers/survey-container.tsx#L301-L309), selects the [opposite condition for the announcement](https://github.com/formbricks/formbricks/blob/c501eaad411d3fe0d81b0cf0a7ba0c40e3084b0c/packages/surveys/src/components/wrappers/survey-container.tsx#L333-L340), and [sets aria-modal only on the blocking branch](https://github.com/formbricks/formbricks/blob/c501eaad411d3fe0d81b0cf0a7ba0c40e3084b0c/packages/surveys/src/components/wrappers/survey-container.tsx#L433-L442).
+
+**Observed.** The [SDK's setup helper](https://github.com/formbricks/formbricks/blob/c501eaad411d3fe0d81b0cf0a7ba0c40e3084b0c/packages/js-core/src/lib/survey/widget.ts#L458-L480) can create an empty, visually hidden status node. The [renderer helper](https://github.com/formbricks/formbricks/blob/c501eaad411d3fe0d81b0cf0a7ba0c40e3084b0c/packages/surveys/src/lib/live-region.ts#L13-L29) reuses the agreed ID or creates the node for an older host. On open, the [effect](https://github.com/formbricks/formbricks/blob/c501eaad411d3fe0d81b0cf0a7ba0c40e3084b0c/packages/surveys/src/components/wrappers/survey-container.tsx#L79-L92) clears the node and writes localized text after 100 ms. Its cleanup cancels that write and clears the text, so reopening with the same message produces a new change. The delay gives an assistive client a chance to notice a newly created region; it is not a speech-delivery guarantee. This design assumes one active writer to that region. A host showing concurrent notifications would need to coordinate their writes.
+
+**Check.** The [DOM tests](https://github.com/formbricks/formbricks/blob/c501eaad411d3fe0d81b0cf0a7ba0c40e3084b0c/packages/surveys/src/lib/live-region.test.ts#L12-L32) check attributes and identity, not whether anyone heard the announcement. Proposed: focus a host input, open a nonblocking card, close before the delay, then reopen. Expect the caret to stay put, the canceled open to leave no stale message, and the later open to publish fresh text. Repeat with an overlay: focus should enter the dialog. Check actual speech separately with a screen reader. Not run.
+
+## I-003: Bound Competing Focus Redirects
+
+**Choice.** Once a dialog legitimately owns focus, distinguish an ordinary excursion from another embed deliberately moving focus back out. Redirect the first; do not keep fighting the second. This decision still matters when I-002's overlay gate is correct.
+
+**Observed.** The [blocking caller](https://github.com/formbricks/formbricks/blob/c501eaad411d3fe0d81b0cf0a7ba0c40e3084b0c/packages/surveys/src/components/wrappers/survey-container.tsx#L301-L309) enables a hook that [guards its own focus move, checks where focus landed, and bounds redirects over time](https://github.com/formbricks/formbricks/blob/c501eaad411d3fe0d81b0cf0a7ba0c40e3084b0c/packages/surveys/src/lib/use-focus-trap.ts#L184-L233). The synchronous guard prevents recursion within one call; it alone cannot stop the host from undoing every correction on the next event-loop turn. At this pin, three consecutive failed moves or exceeding ten redirects in a 250 ms window make **further automatic redirects** yield. That trades strict containment for a responsive host. It does not disable all keyboard handling: [listeners and the observer are removed on cleanup](https://github.com/formbricks/formbricks/blob/c501eaad411d3fe0d81b0cf0a7ba0c40e3084b0c/packages/surveys/src/lib/use-focus-trap.ts#L271-L329). Where both surfaces cooperate in one runtime, prefer [pausing the previous focus scope](https://github.com/formbricks/formbricks/blob/c501eaad411d3fe0d81b0cf0a7ba0c40e3084b0c/packages/surveys/src/lib/use-focus-trap.ts#L21-L42) to inferring ownership from repeated events.
+
+**Check.** Compare [ordinary Tab wrapping and outside focus recovery](https://github.com/formbricks/formbricks/blob/c501eaad411d3fe0d81b0cf0a7ba0c40e3084b0c/packages/surveys/src/lib/use-focus-trap.test.tsx#L148-L189) with [the two competing-manager fixtures' assertions](https://github.com/formbricks/formbricks/blob/c501eaad411d3fe0d81b0cf0a7ba0c40e3084b0c/packages/surveys/src/lib/use-focus-trap.test.tsx#L313-L369). The synchronous case expects a warning, bounded calls and focus outside; the asynchronous case checks that the count stops growing after backoff. A test that only checks for a stack overflow cannot detect the latter. Tests read, not executed. Thresholds are application policy, not accessibility standards.
+
+## Coverage and Handoff
+
+Deeper pass: **partial, not submitted for acceptance**. The earlier “ready for review” checkpoint applies only to the first pass. Lane A authors; lane B independently reviews. [Manifest](coverage/formbricks--formbricks/manifest.json) and [receipt shards](coverage/formbricks--formbricks/) cover the full pin, not just the sparse checkout. Of **9,531 paths**, 8 text read, 0 nontext-inspected, 0 partial, 9,523 pending, 0 blocked. Historical I-001 citations do not earn new file receipts.
+
+**2026-12-01 IST | RED to provisional GREEN.** The first pass could answer a response-identity question but not when an embed may take the host's focus or when it should give up trying. I-002 and I-003 cover those independent cases. CBM 0.12.1's private-cache wrapper failed because the active daemon uses a different cache directory. A separately named, nonpersistent project on the existing daemon indexed only the sparse Formbricks checkout. The inbound trace for `ensureLiveRegion` returned its test only; coverage marked the production wrapper and SDK widget missing. Both were read directly from pinned Git blobs. No upstream test, browser or screen-reader check was run; lane B has not reviewed these entries.
+
+**Next:** `packages/js-core/src/lib/survey/tests/widget-show-conditions.test.ts`, line 1 (byte 0). Compare eligibility at trigger time versus presentation time against [the widget's second check and cleanup](https://github.com/formbricks/formbricks/blob/c501eaad411d3fe0d81b0cf0a7ba0c40e3084b0c/packages/js-core/src/lib/survey/widget.ts#L236-L257) before promoting that lead.

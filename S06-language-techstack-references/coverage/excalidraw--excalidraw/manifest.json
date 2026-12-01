@@ -1,0 +1,17 @@
+{
+  "repo": "excalidraw/excalidraw",
+  "origin": "https://github.com/excalidraw/excalidraw.git",
+  "sha": "ea74995af2260a06eae269a4fc814d7b574dbd71",
+  "denominator": 1374,
+  "owner": "E",
+  "review_lane": "F",
+  "status": "partial",
+  "tree": "ignore-repos/.s06-trees/excalidraw--excalidraw/ea74995af2260a06eae269a4fc814d7b574dbd71/tree.nul",
+  "tree_relative_to": "workspace root",
+  "inventory_method": "Verified origin and HEAD, compared git ls-tree -r -z --full-tree at sha with tree.nul using cmp, counted NUL records.",
+  "spans_unit": "zero-based half-open blob bytes",
+  "missing_receipts": "pending",
+  "shards": ["0001.jsonl"],
+  "counts": {"read": 12, "nontext-inspected": 0, "partial": 0, "pending": 1362, "blocked": 0},
+  "next": {"path": "packages/excalidraw/data/reconcile.ts", "spans": [[0,3811]]}
+}
