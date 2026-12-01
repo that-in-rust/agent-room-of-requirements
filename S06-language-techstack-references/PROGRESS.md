@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 16:37:00Z
+- Updated: 2026-12-01 16:39:53Z
 - Current Phase: Green
 - Status: Reopened under the revised PRD. Earlier 32-file acceptance describes the first pass only; no reference is accepted against the deeper standard yet.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1049,3 +1049,27 @@ Publish 125 written decisions across 32 guides; all 33 decisions from the initia
 
 #### Performance/Metrics:
 - 125 written, 45 new relative to the 80-entry baseline, at least 3 existing entries strengthened across the two recent checkpoints; zero merges claimed. 36 distinct fresh entry PASS verdicts recorded (33 initial + Linux I-003, Node I-003, Fineract I-009). 372 full text, 10 inspected nontext, 96 partial, 1,045,448 total paths. 0 guides fully accepted.
+
+### Session: 2026-12-01 16:39:53Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- bytes_writer_default_host: passed - Pinned git archive 67edc2b999d669eb4f471aff576e213dbcb58871, rustc 1.93.1, cargo test --offline --test test_writer: 6/6, including write_all_limit and write_all_write_zero. Non-author I-003 PASS: a firmware record writer assuming failed writes leave its output unchanged will duplicate the staged prefix on replay. Preflight capacity under exclusive access or publish an isolated record; explicit partial packet streams can resume by count instead.
+- bytes_default_suite: passed - Same pristine pin on this host: cargo test --offline returned 0, including 248 passing doctests. No claim for all features, platforms, benchmarks or concurrency-model builds. Also explicitly reran owned_dropped_exactly_once (1 pass); independently verified inherited I-001 in caller, slice, clone and last drop. An archive index keeping a short member name can copy it to release the archive block unless another owner retains that block. Not a new pattern.
+- library_receipts_and_guides: passed - 32 exact staged manifest counts reconcile with the frozen trees and per-file receipts; 367 map/journey ranges and 301 numbered-entry ranges resolve; no new index defects, library and whitespace checks pass. bytes 45/47 full paths at this snapshot, not whole-guide accepted.
+
+#### Implementation Progress:
+- Ten additional decisions: three in Excalidraw (distribution units, CI failure denominators, shortcut dispatch), Hyper retry only when the request is returned, Collector partial retries, three in SQLite (index membership, stored representation, trigger field ownership), Temporal bounded deduplication and bytes field-width validation. Source lines verified for existence; entry-level transfer reviews continue.
+
+#### Current Focus:
+135 written decisions across 32 existing guides; measure verified behavior and progress toward exhaustive reading separately.
+
+#### Next Steps:
+- A hyperium--hyper {'path': 'src/proto/h2/upgrade.rs', 'line': 1, 'byte': 0}; B tokio-rs--bytes {'path': 'src/bytes_mut.rs', 'line': 1, 'byte': 0}; C temporalio--temporal {'path': 'chasm/request_ids_test.go', 'line': 1, 'byte': 0}; D apache--flink {'path': 'flink-streaming-java/src/test/java/org/apache/flink/streaming/runtime/operators/windowing/MergingWindowSetTest.java', 'line': 507, 'byte': 23236}; E kubernetes--kubernetes {'path': 'pkg/controller/garbagecollector/graph_builder.go', 'spans': [[24660, 31069]]}; F open-telemetry--opentelemetry-collector exporter/exporterhelper/internal/base_exporter_test.go bytes [0,4096); inspect metadata partition and context behavior. Lane C to audit whole bytes guide when census finishes. E independently reviews SQLite and Collector depth; D reviews C. Use each owner manifest for exact question and latest cursor.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 135 written, 55 genuinely new this pass; at least 3 previous entries substantively strengthened, 0 merges claimed. 37 fresh entries independently checked (new: bytes I-003) plus separately the inherited bytes I-001. 437 full-text paths, 11 nontext inspected, 97 partial across 1,045,448 pinned paths. No whole guide accepted.

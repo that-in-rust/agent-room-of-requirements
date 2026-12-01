@@ -20,21 +20,24 @@
     "0006.jsonl",
     "0007.jsonl",
     "0008.jsonl",
-    "0009.jsonl"
+    "0009.jsonl",
+    "0010.jsonl",
+    "0011.jsonl",
+    "0012.jsonl"
   ],
   "counts": {
-    "read": 52,
+    "read": 68,
     "nontext-inspected": 6,
-    "partial": 0,
-    "pending": 1316,
+    "partial": 1,
+    "pending": 1299,
     "blocked": 0
   },
   "next": {
-    "path": "packages/element/src/distribute.ts",
+    "path": "packages/excalidraw/components/App.tsx",
     "spans": [
       [
-        0,
-        3413
+        113189,
+        121381
       ]
     ]
   },
@@ -70,6 +73,21 @@
       "batch": "Follow viewport",
       "graph": "startCollaboration -> relayVisibleSceneBounds inbound; Portal emission not resolved by trace.",
       "limits": "Read mock collaboration fixture and contrary branches; no live peers."
+    },
+    {
+      "batch": "Layout units",
+      "graph": "distributeElements absent in sparse graph; checked action, groups, distribution, contrast and action tests in pinned blobs.",
+      "tests": "Assertions read, not run."
+    },
+    {
+      "batch": "Compare editor builds",
+      "graph": "compareTargets missing from sparse graph; CI caller and reporting scripts read directly.",
+      "limits": "No benchmark or publication executed."
+    },
+    {
+      "batch": "Keyboard command dispatch",
+      "graph": "No ActionManager.handleKeyDown trace in sparse index; two callers verified in App.tsx.",
+      "limits": "Read clear-canvas happy path and competing-match/locked-transition source branches; no UI run."
     }
   ]
 }

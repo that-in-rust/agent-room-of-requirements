@@ -14,17 +14,20 @@
   "shards": [
     "0001.jsonl",
     "0002.jsonl",
-    "0003.jsonl"
+    "0003.jsonl",
+    "0004.jsonl",
+    "0005.jsonl",
+    "0006.jsonl"
   ],
   "counts": {
-    "read": 23,
+    "read": 45,
     "nontext-inspected": 0,
-    "partial": 2,
-    "pending": 22,
+    "partial": 0,
+    "pending": 2,
     "blocked": 0
   },
   "cursor": {
-    "path": "Cargo.toml",
+    "path": "src/bytes_mut.rs",
     "line": 1,
     "byte": 0
   },

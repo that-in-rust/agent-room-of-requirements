@@ -15,15 +15,17 @@
     "0003.jsonl",
     "0004.jsonl",
     "0005.jsonl",
-    "0006.jsonl"
+    "0006.jsonl",
+    "0007.jsonl",
+    "0008.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 23,
+    "read": 24,
     "nontext-inspected": 2,
-    "partial": 2,
-    "pending": 2301,
+    "partial": 6,
+    "pending": 2296,
     "blocked": 0
   },
-  "next": "test/indexwhere1.test bytes [0,4096); verify index membership maintained when only a predicate input changes."
+  "next": "test/index6.test bytes [2889,8000) of 20456."
 }
