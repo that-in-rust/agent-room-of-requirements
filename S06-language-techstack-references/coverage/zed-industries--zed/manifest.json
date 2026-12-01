@@ -13,13 +13,13 @@
   "missing_receipt": "pending",
   "cursor": {
     "path": "crates/project/src/git_store.rs",
-    "line": 3296,
-    "byte": 127750
+    "line": 3356,
+    "byte": 130140
   },
   "totals": {
-    "read": 4,
-    "partial": 3,
-    "pending": 4397,
+    "read": 5,
+    "partial": 8,
+    "pending": 4391,
     "nontext-inspected": 0,
     "blocked": 0
   }

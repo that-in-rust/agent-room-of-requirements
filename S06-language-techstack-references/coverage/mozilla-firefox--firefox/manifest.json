@@ -12,19 +12,20 @@
   "license": "MPL 2.0 in inspected engine header; fixture terms may differ.",
   "missing_receipts": "pending",
   "shards": [
-    "0001.jsonl"
+    "0001.jsonl",
+    "0002.jsonl"
   ],
   "counts": {
-    "read": 0,
+    "read": 2,
     "nontext-inspected": 0,
-    "partial": 1,
-    "pending": 493719,
+    "partial": 10,
+    "pending": 493708,
     "blocked": 0
   },
   "cursor": {
-    "path": "layout/base/PresShell.cpp",
-    "line": 3921,
-    "byte": 139336
+    "path": "gfx/ipc/GPUProcessManager.cpp",
+    "line": 1551,
+    "byte": 55565
   },
   "spans_unit": "zero-based half-open byte offsets within the pinned blob"
 }

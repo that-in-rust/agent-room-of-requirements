@@ -11,15 +11,15 @@
   "status": "partial",
   "receipt_format": "One current JSONL row per path; spans are zero-based half-open pinned blob bytes. Absent paths pending.",
   "counts": {
-    "read": 1,
+    "read": 4,
     "nontext-inspected": 0,
     "partial": 3,
-    "pending": 3307,
+    "pending": 3304,
     "blocked": 0
   },
   "next": {
-    "path": "crates/sail-spark-connect/src/executor.rs",
-    "line": 461,
-    "byte": 15135
+    "path": "crates/sail-spark-connect/src/service/plan_executor.rs",
+    "line": 458,
+    "byte": 17545
   }
 }

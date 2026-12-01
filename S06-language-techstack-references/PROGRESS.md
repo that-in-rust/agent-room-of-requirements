@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 16:30:54Z
+- Updated: 2026-12-01 16:33:58Z
 - Current Phase: Green
 - Status: Reopened under the revised PRD. Earlier 32-file acceptance describes the first pass only; no reference is accepted against the deeper standard yet.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -999,3 +999,28 @@ Architecture breadth milestone: 32/32 existing guides now have an evidence-backe
 
 #### Performance/Metrics:
 - 113 written; 33 new; 16 explicit fresh non-author entry passes logged so far (E:4, D:5, C:7), 0 whole-guide acceptances. 273 complete text, 10 nontext-inspected, 82 partial; 1,045,448 pinned entries total.
+
+### Session: 2026-12-01 16:33:58Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- A_reviews_D: 5 entry PASS - Vendure I-010 distinguishes an outstanding claim from an empty job list; Zed I-004 batches dirty identities; Sentry I-002 makes only the transition winner notify; Node I-002 distinguishes observer cancellation from destroying a shared stream; Flink I-002 uses surviving state namespace during a merge. Transfer checks used a render farm, generated thumbnails, a stock notice, a health probe and overlapping equipment outage sessions.
+- F_reviews_E: 5 entry PASS - Excalidraw I-006, Grafana I-004, Discourse I-002, Spring I-002 and Kubernetes I-002 independently checked against source and transfer or reversal cases; reviewed entries only.
+- E_reviews_Collector: entry PASS - I-002: a mutating image branch can change what a deferred archive sees. Verified at send loop and readonly/error fixtures: exclusive mutable ownership removes a copy, but successful siblings are not rolled back. Fixtures read, not run.
+- frozen_sources_and_inventory: passed - 32 mapped guides; 271 pinned map/journey ranges, 267 numbered-entry source ranges, zero fresh index defects. Library, receipt integrity, and staged whitespace checks pass.
+
+#### Implementation Progress:
+- Five additional written choices since breadth checkpoint: Linux required versus fallback init, Firefox, Zed installed-but-not-yet-running update baseline, Kubernetes foreground blocking relationships, and Sail. Vendure I-010 and Sentry I-002 also strengthened with caller-order and release-policy distinctions; these are improvements, not new IDs.
+
+#### Current Focus:
+Deepen the 32 existing guides and independently check specific decisions before accepting any guide.
+
+#### Next Steps:
+- A Hyper tests/server.rs byte 35361; B bytes src/buf/chain.rs byte 4797 (47-file tree); C Sail streaming constraints and ledger; D Flink MergingWindowSet.java from byte 0; E Kubernetes graph_builder.go bytes [24660,31069), review Linux I-003, then Excalidraw; F Collector traces_test.go [0,2903), SQLite src/update.c full read. Reopen current owned manifest for newer exact offsets. Independently review depth entries as authored.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 118 written, 38 genuinely new vs 80 inherited; at least 2 existing entries strengthened in this checkpoint, zero merges claimed. 27 distinct fresh entry passes recorded, not whole guides. 288 text paths full, 10 nontext inspected, 104 partial out of 1,045,448; 0 fully accepted guides.

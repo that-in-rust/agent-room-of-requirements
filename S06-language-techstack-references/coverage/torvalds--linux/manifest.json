@@ -12,15 +12,16 @@
   "status": "partial",
   "shards": [
     "0001.jsonl",
-    "0002.jsonl"
+    "0002.jsonl",
+    "0003.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 4,
+    "read": 7,
     "nontext-inspected": 0,
-    "partial": 2,
-    "pending": 97384,
+    "partial": 7,
+    "pending": 97376,
     "blocked": 0
   },
-  "next": "drivers/rtc/interface.c bytes [3961,8057) of 28903."
+  "next": "init/main.c bytes [43821,44505) of 45414; RTC cursor remains drivers/rtc/interface.c [3961,8057)."
 }
