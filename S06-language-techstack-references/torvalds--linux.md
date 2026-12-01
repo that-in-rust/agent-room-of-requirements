@@ -1,4 +1,23 @@
-# Bind cleanup to the lifetime that owns it
+# Linux: RTC Binding and Timekeeping
+
+| Task | Decision | When the alternative wins |
+| --- | --- | --- |
+| Unwind a partially initialized driver | [I-001](#i-001-bind-cleanup-to-the-lifetime-that-owns-it): tie release to the binding | A hardware side effect or independently owned resource needs explicit cleanup. |
+| Set a live clock across multiple bus writes | [I-002](#journey-set-the-hardware-clock): track the last acknowledged step | A chip with shadow registers and atomic apply can offer a single commit point. |
+
+## Architecture and Guarantees
+
+A device binding owns resources, but it is not the unit in which the hardware commits a new time. The driver core handles attachment and unwind (I-001); the RTC character device accepts userspace requests; the RTC class translates calendar and range policy; a chip driver owns the register protocol. The scoped architecture graph separates RTC from driver base (nine C files). Against the frozen 97,390-entry kernel tree this is a subsystem view: it does not cover the architecture ports, scheduler, filesystems or even all RTC drivers. Its inbound trace found no caller of `rtc_set_time`; the switch and operations table below supply the missing edges.
+
+### Journey: Set the hardware clock
+
+**I-002: Separate a valid time from a completed register sequence.** [RTC_SET_TIME](https://github.com/torvalds/linux/blob/19cc08c1a6a650f8e54c0461ff198be6448f425d/drivers/rtc/dev.c#L340-L346) releases the ioctl lock, copies the calendar from userspace and delegates. A bad copy never reaches the chip. [The class checks the calendar and configured range, then translates the offset](https://github.com/torvalds/linux/blob/19cc08c1a6a650f8e54c0461ff198be6448f425d/drivers/rtc/interface.c#L126-L138); [the range calculation](https://github.com/torvalds/linux/blob/19cc08c1a6a650f8e54c0461ff198be6448f425d/drivers/rtc/interface.c#L67-L81) can use an expanded logical start, so a driver's native year interval is not necessarily the interval userspace sees. Only then does the class [call the driver's operation under the ops mutex](https://github.com/torvalds/linux/blob/19cc08c1a6a650f8e54c0461ff198be6448f425d/drivers/rtc/interface.c#L145-L165). Serialization protects this callback from concurrent class operations; it cannot turn several bus transfers into one transaction.
+
+The PCF85063 [installs its operations and native 2000–2099 interval](https://github.com/torvalds/linux/blob/19cc08c1a6a650f8e54c0461ff198be6448f425d/drivers/rtc/rtc-pcf85063.c#L684-L686); its [set-time slot](https://github.com/torvalds/linux/blob/19cc08c1a6a650f8e54c0461ff198be6448f425d/drivers/rtc/rtc-pcf85063.c#L409-L413) leads to three physical steps: [stop the divider](https://github.com/torvalds/linux/blob/19cc08c1a6a650f8e54c0461ff198be6448f425d/drivers/rtc/rtc-pcf85063.c#L130-L139), [write seven calendar registers, then clear STOP separately](https://github.com/torvalds/linux/blob/19cc08c1a6a650f8e54c0461ff198be6448f425d/drivers/rtc/rtc-pcf85063.c#L156-L171). The separate restart accommodates variants with different register-space sizes. If the bulk write reports an error after STOP succeeded, the function returns without issuing the restart. Neither “the old time was preserved” nor “the clock is ticking” follows from that return. Conversely, a restart failure comes *after* the date write; assuming that nothing changed is just as unsafe.
+
+For a new driver, validate before the first side effect and design recovery around the **last acknowledged hardware step**. A device with a shadow calendar and atomic apply bit may support a stronger promise; a device that must be stopped needs an explicit choice about resuming a possibly partial date versus leaving time invalid for recovery. Test those two failure points separately with a simulated register map. Do not assume the public result always preserves the chip status either: [when update interrupts were enabled, the class assigns the re-enable result to the same error variable](https://github.com/torvalds/linux/blob/19cc08c1a6a650f8e54c0461ff198be6448f425d/drivers/rtc/interface.c#L167-L174). This is a source comparison, not a hardware observation or a claim that every device uses that branch.
+
+## I-001: Bind cleanup to the lifetime that owns it
 
 **Decision.** In a Linux driver probe, attach resources that should live exactly as long as the binding to the device's managed-resource list. Return the actual error at each required step. Do not build a second unwind ladder for the same allocations. Do explicitly undo resources that are not yet managed, and handle capability changes or hardware writes as separate effects. The invariant is one release per successful acquisition, even when probe stops halfway.
 

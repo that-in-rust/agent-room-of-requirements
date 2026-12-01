@@ -9,6 +9,21 @@
 | Read a contiguous run ahead of the scanner | [I-005: Make prefetch optional under pressure](#i-005-make-prefetch-optional-under-pressure) | When staging or per-block reservations fail, leave the remaining blocks for demand reads. |
 | Transfer an already-accounted memory charge | [I-006: Release the displaced reservation](#i-006-release-the-displaced-reservation) | A speculative charge needs automatic rollback; an explicitly managed long-lived charge must be emptied or transferred. |
 | Retry an eviction after scratch storage fills | [I-007: Restore eligibility after failed eviction](#i-007-restore-eligibility-after-failed-eviction) | A pinned candidate has a future unpin to reintroduce it; an unpinned failed write does not. |
+| Fill a shared extension cache | [I-008](#i-008-coordinate-attempts-not-permanent-ownership) | Failed attempts and evicted entries can require another factory invocation. |
+
+## Architecture and Guarantees
+
+In the sparse root graph, the physical aggregate and radix table sit on the execution side; allocating and reclaiming resident blocks crosses into storage. The object cache has a different client: extension code entering through a database-instance handle. It coordinates construction of reusable objects, not partial SQL results. Those paths share a concern about memory but not a completion protocol. The graph indexed 11 C++ files across execution, function and storage; the frozen tree has 18,914 paths. Symbol search and caller tracing did not resolve the object-cache factory. The C API boundary below comes from the pinned blobs.
+
+### Journey: Fill an extension cache after a failed creation
+
+The [C API caller](https://github.com/duckdb/duckdb/blob/793e4b02a8a9619364bd0bce9209e8abf102bc78/src/main/capi/v2/capi_v2_object_cache.cpp#L167-L185) clears the outgoing handle, combines the type and caller key, and passes a factory to the cache. On a miss, the [cache elects one creator](https://github.com/duckdb/duckdb/blob/793e4b02a8a9619364bd0bce9209e8abf102bc78/src/storage/object_cache.cpp#L14-L44) for that key. The short lock protects the table of in-flight attempts; it is not held while extension code runs. A waiter sleeps on the attempt's finished flag, then starts its lookup again. Waking can mean a value exists, another attempt is needed, or the value was already evicted.
+
+The elected caller [checks again before constructing](https://github.com/duckdb/duckdb/blob/793e4b02a8a9619364bd0bce9209e8abf102bc78/src/storage/object_cache.cpp#L45-L67): an entry might have appeared between the original miss and registration. Even after construction, [publication under the cache lock](https://github.com/duckdb/duckdb/blob/793e4b02a8a9619364bd0bce9209e8abf102bc78/src/include/duckdb/storage/object_cache.hpp#L137-L150) returns the existing entry if another writer won. Scope exit removes the attempt and wakes waiters, including when the factory throws. The [failure fixture](https://github.com/duckdb/duckdb/blob/793e4b02a8a9619364bd0bce9209e8abf102bc78/test/api/capi/v2/test_capi_v2_object_cache.cpp#L420-L477) distinguishes the outcomes: the first caller gets an error and its failed object is destroyed; the four later callers expect one successful creation and the same data pointer. Assertions read, not executed.
+
+## I-008: Coordinate attempts, not permanent ownership
+
+Use per-key construction when unrelated misses must proceed while one costly factory runs. Treat notification as permission to look again, not delivery of a value. Building an extension's reusable dictionary can reasonably be retried after a transient read error. Billing for the dictionary inside that factory cannot rely on the cache for exactly-once charging: construction can fail after an external effect, or its result can lose publication. Put that effect behind its own durable operation key. Conversely, if failure should suppress repeat work for a period, store an explicit expiring error; this protocol deliberately does not. Independent keys cost coordination state per active key and may repeat work across failed attempts.
 
 ## I-001: Budget for live groups
 

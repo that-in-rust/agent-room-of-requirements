@@ -4,8 +4,24 @@
 | --- | --- | --- |
 | Pick a reader for a search workload | [I-001: Choose the search reader before the optimization](#i-001-choose-the-search-reader-before-the-optimization) | Consider mapping when the file is stable and the matcher needs whole-input access. |
 | Send arbitrary matches through a JSON API | [I-002: Tag bytes separately from text](#i-002-tag-bytes-separately-from-text) | A text-only field suffices when valid Unicode is an enforced input contract, not a guess. |
-| Stream a helper's stdout and retain its diagnostics | [I-003: Drain the second pipe concurrently](#i-003-drain-the-second-pipe-concurrently) | Avoid a drain thread when stderr is inherited or redirected and need not be captured in a pipe. |
-| Stop searching a helper's output early | [I-004: Distinguish early close from EOF](#i-004-distinguish-early-close-from-eof) | A complete-output or integrity check must surface a failed producer even if it wrote no diagnostics. |
+| Stream a helper's stdout and retain its diagnostics | [I-003](#i-003-drain-the-second-pipe-concurrently) | Avoid a drain thread when stderr is inherited or redirected and need not be captured in a pipe. |
+| Stop searching a helper's output early | [I-004](#i-004-distinguish-early-close-from-eof) | A complete-output or integrity check must surface a failed producer even if it wrote no diagnostics. |
+
+## Architecture and Guarantees
+
+The CLI's core crate decides which paths to walk, which reader to use, and which printer receives matches. The graph separates that policy from ignore rules, matcher implementations and the searcher. Preprocessing adds a boundary the matcher cannot police: input comes from a child process with its own exit status. The graph represents 171 files against 231 frozen paths. It finds the worker method, but its inbound trace names only the file and its outbound trace is empty. The actual dispatch and close below are explicit calls.
+
+### Journey: Search a preprocessor's output
+
+For a non-stdin input selected by the [preprocessor predicate and dispatch](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/core/search.rs#L257-L268), the [worker](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/core/search.rs#L298-L325) opens the file for the helper's stdin, also passes its path, and searches the child's stdout under the original path. It calls close even when the search has already returned an error, then reports the search error before any close error. Thus “matching bytes arrived” and “the helper finished successfully” are different observations. The [xzcat fixture](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/tests/misc.rs#L929-L942) expects matches in decompressed text; it skips when the helper is absent and says nothing about a failing helper. Read, not run.
+
+## I-003: Drain the second pipe concurrently
+
+When the searcher can block reading stdout and the helper can block writing diagnostics, somebody must keep consuming stderr. Otherwise each side can wait for the other before stdout reaches EOF. The [worker opts in explicitly](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/core/search.rs#L52-L59). Despite the default described in the comments, the [builder derives Default for a boolean and chooses the drain at build time](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/cli/src/process.rs#L82-L117); standalone callers should set it deliberately. The [drainer](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/cli/src/process.rs#L278-L315) uses another thread and retains stderr in memory. This buys progress, not a diagnostic size bound. In a service accepting noisy jobs, keep draining after a diagnostic retention cap or redirect stderr to a managed sink. Inheriting or redirecting it in a different wrapper removes the need for a second reader; this builder overrides both output settings.
+
+## I-004: Distinguish early close from EOF
+
+For a first-match search, stopping the consumer can itself cause the producer to exit unsuccessfully. The [close path](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/cli/src/process.rs#L218-L242) drops the stdout pipe before waiting. With nonzero status it tolerates empty stderr only when EOF has not been observed. This is a heuristic, not proof the child died of a broken pipe: a genuinely failing silent producer can look the same. In contrast, a [zero-byte read sets the EOF flag before close](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/cli/src/process.rs#L254-L267), so a failing exit is reported even with no diagnostic. For a full-file import, consume to EOF with a nonempty read buffer and propagate that error before accepting the import. For a preview, an early match may be sufficient, but do not advertise that the remaining output was validated. Drop alone logs cleanup errors rather than returning them to the consumer.
 
 ## I-001: Choose the search reader before the optimization
 

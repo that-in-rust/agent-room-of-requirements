@@ -10,8 +10,30 @@
   "tree": "ignore-repos/.s06-trees/duckdb--duckdb/793e4b02a8a9619364bd0bce9209e8abf102bc78/tree.nul",
   "tree_relative_to": "workspace root",
   "inventory_method": "git ls-tree -rz --full-tree of verified HEAD; one NUL per path",
-  "shards": ["0001.jsonl","0002.jsonl","0003.jsonl","0004.jsonl","0005.jsonl","0006.jsonl","0007.jsonl","0008.jsonl","0009.jsonl","0010.jsonl"],
+  "shards": [
+    "0001.jsonl",
+    "0002.jsonl",
+    "0003.jsonl",
+    "0004.jsonl",
+    "0005.jsonl",
+    "0006.jsonl",
+    "0007.jsonl",
+    "0008.jsonl",
+    "0009.jsonl",
+    "0010.jsonl"
+  ],
   "missing_receipts": "pending",
-  "counts": {"read":44,"nontext-inspected":0,"partial":1,"pending":18869,"blocked":0},
-  "cursor": {"path":"test/api/capi/v2/test_capi_v2_object_cache.cpp","line":471,"byte":19836}
+  "counts": {
+    "read": 45,
+    "nontext-inspected": 0,
+    "partial": 0,
+    "pending": 18869,
+    "blocked": 0
+  },
+  "cursor": {
+    "path": "src/storage/buffer/block_handle.cpp",
+    "line": 1,
+    "byte": 0
+  },
+  "spans_unit": "zero-based half-open byte offsets within the pinned blob"
 }

@@ -1,12 +1,22 @@
 # Apache Iggy: Publishing and Consuming Partitioned Messages
 
+## Architecture and Guarantees
+
+The SDK decides when to request a checkpoint. The binary protocol and server carry the request; the partition owns the resulting cursor. That distinction matters even without a crash: the order in which poll I/O finishes need not match the order of the offsets it returns. The graph identifies SDK, server, protocol and partition packages (44 file nodes in a 4,596-path tree). It found ConsumerOffsetCapacity but no inbound edge for record_auto_commit. The partition caller below is visible in the pinned source outside the sparse checkout.
+
+### Journey: Rewind a partition cursor while polls are completing
+
+**I-005: Carry the reason for an offset write.** Consider two automatic completions for one consumer at 114 and 109, in that order. Last writer wins would turn a slow completion into an accidental replay. But always taking the maximum makes an operator's explicit reset to 109 impossible. Iggy's [publisher of partition effects](https://github.com/apache/iggy/blob/1fee10c53d10dca530d8cd569f26e07fa8cd698e/core/partitions/src/iggy_partition.rs#L4880-L4904) takes the operation kind along with the value. Its [durable table](https://github.com/apache/iggy/blob/1fee10c53d10dca530d8cd569f26e07fa8cd698e/core/partitions/src/consumer_offset_capacity.rs#L57-L111) replaces both the committed cursor and persisted high-water on an explicit store; automatic updates take each field's maximum. Updating just the visible cursor would leave an old high-water able to suppress legitimate progress after a rewind.
+
+The [partition persistence fixture](https://github.com/apache/iggy/blob/1fee10c53d10dca530d8cd569f26e07fa8cd698e/core/partitions/src/iggy_partition/tests/offset_storage.rs#L53-L104) actually decodes the offset file: after automatic 114 then 109 it expects 114, after explicit 109 it expects 109 and no coverage for 114. Crucially [another automatic 114 can advance it again](https://github.com/apache/iggy/blob/1fee10c53d10dca530d8cd569f26e07fa8cd698e/core/partitions/src/iggy_partition/tests/offset_storage.rs#L106-L120). Read, not run. This is a rewind, not a barrier against an old reader. For a replay job that must start at precisely 109, quiesce and drain old writers or fence them by generation before resetting. For an append-only watermark with no supported reset, omit replacement altogether. Neither policy proves an external sink processed everything before that number.
+
 | Task | Decision | When the alternative wins |
 | --- | --- | --- |
 | Recover a consumer after a sink write | [I-001: Commit only completed partition work](#i-001-commit-only-completed-partition-work) | On-read progress is acceptable when an unprocessed observation may be lost. |
 | Resend a chunk after a missing acknowledgement | [I-002: Preserve identity across uncertain resends](#i-002-preserve-identity-across-uncertain-resends) | The broker refused the chunk before any attempt became ambiguous. |
 | Cancel a send and move on to *different* data | [I-003: Retire the abandoned sequence on drop](#i-003-retire-the-abandoned-sequence-on-drop) | An owner keeps the original request alive and can finish it before accepting the next chunk. |
-
 | Expire a lease after a distributed session census | [I-004: Distinguish incomplete reports from inactivity](#i-004-distinguish-incomplete-reports-from-inactivity) | An authoritative source can establish an individual session's end without inferring it from silence. |
+| Reset a cursor while reads finish | [I-005: Carry the reason for an offset write](#journey-rewind-a-partition-cursor-while-polls-are-completing) | The reset must also fence out older writers. |
 
 ## I-001: Commit Only Completed Partition Work
 

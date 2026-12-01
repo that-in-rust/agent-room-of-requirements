@@ -2,8 +2,8 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 16:20:39Z
-- Current Phase: Red
+- Updated: 2026-12-01 16:26:06Z
+- Current Phase: Green
 - Status: Reopened under the revised PRD. Earlier 32-file acceptance describes the first pass only; no reference is accepted against the deeper standard yet.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
 
@@ -929,3 +929,26 @@ Instruction set green; two inherited ripgrep index rows have no bodies and are h
 
 #### Performance/Metrics:
 - (none recorded)
+
+### Session: 2026-12-01 16:26:06Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- guide_navigation: passed - Resolved the inherited ripgrep missing bodies. Excluded in-progress Ladybird guide from this snapshot pending its author index correction. All 16 new decision IDs in the staged snapshot are reachable; the 80 prior entries are not recounted as new.
+- source_and_receipts: passed - 90 pinned ranges from 15 new architecture/journey sections; 250 ranges from numbered entries additionally checked, ranges may overlap. Staged receipts: 254 full text, 10 typed non-text, 40 partial. Staged whitespace and library checker passed.
+
+#### Implementation Progress:
+- 96 repo-level decisions in the snapshot (80 inherited plus 16 new). Linux distinguishes calendar validation from a completed hardware register sequence. Source spot-check confirmed separate stop/write/restart calls and class-side handling of interrupt re-enable; no hardware or test run. Excalidraw distinguishes an exit warning from durable acknowledgement. No fresh non-author acceptance claimed yet.
+
+#### Current Focus:
+Architecture sweep publication: 15 guides have an evidence-backed map/journey and every newly staged entry is indexed.
+
+#### Next Steps:
+- Finish remaining maps across all six lanes, resolve missing navigation as it appears, then assign independent unfamiliar-case review. Exact paths and byte ranges remain in per-pin manifests; preserve partial status.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 15/32 mapped and journey-checked for this snapshot; 0/32 fully accepted; 96 written, 16 new since restart. Concurrent remote history preserved by fast-forward publication; no force push.

@@ -1,5 +1,14 @@
 # Excalidraw: Decisions for a Collaborative Editor
 
+| When I am doing this | Consider this decision | Use the alternative when |
+| --- | --- | --- |
+| Adding state to a shared drawing | [I-001: Separate undo history from scene export](#i-001-separate-undo-history-from-scene-export) | A private form must rewind its entire draft. |
+| Reconciling two copies of the same shape | [I-002: Choose the winning element revision](#i-002-choose-the-winning-element-revision) | Independent edits within one shape must both survive. |
+| Ordering layers inserted by different clients | [I-003: Break position ties before repairing indices](#i-003-break-position-ties-before-repairing-indices) | A single writer's complete array is authoritative. |
+| Reporting a multi-file upload | [I-004: Separate batch prerequisites from item failures](#i-004-separate-batch-prerequisites-from-item-failures) | Every attachment is required before the result is usable. |
+| Sending deletions to offline peers | [I-005: Retain deletions across incremental updates](#i-005-retain-deletions-across-incremental-updates) | The receiver replaces its entire private snapshot. |
+| Leaving a shared drawing with unsaved edits | [I-006](#journey-leave-a-room-with-unsaved-edits): warn before departure | Sign-off requires a particular revision and its files to be durably acknowledged. |
+
 ## Architecture and Guarantees
 
 The reusable editor owns the live elements; the collaboration app owns the socket, pending file work and the decision to warn on departure. Firestore owns the room document. These are three different answers to "is my drawing saved?" The sparse architecture graph separates element, editor, collab and data packages (11 indexed files against 1,374 tracked paths). It resolves the call from Collab into the Firebase adapter; the unload policy below comes from the caller itself.
@@ -11,14 +20,6 @@ While a user is collaborating, the [before-unload handler](https://github.com/ex
 The [save caller](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/excalidraw-app/collab/Collab.tsx#L334-L373) clones the input before yielding. The [transaction](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/excalidraw-app/data/firebase.ts#L209-L249) may merge a newer stored scene; the adapter decodes its returned document and caches the version of **that result**, not of the drawing currently on screen. The caller reconciles that result only while still collaborating. If the write throws, it reports an error rather than publishing a stored scene. The [explicit stop path](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/excalidraw-app/collab/Collab.tsx#L376-L397) also initiates a last save without awaiting it before proceeding with teardown.
 
 **I-006: Treat an exit warning as a chance to save, not a receipt.** For a shared whiteboard, separate "should we interrupt departure?" from "which revision did storage acknowledge?" and from "are all attachments available?" Clearing one flag cannot answer all three. For a sign-off flow where leaving means a particular revision is durable, make submission an explicit awaited operation, check its revision and required files, and keep a recoverable draft on failure. That costs a round trip on the exit path; moving the same asynchronous call into an unload handler does not buy the guarantee. Source and contrasting branches read; no browser or Firebase run.
-
-| When I am doing this | Consider this decision | Use the alternative when |
-| --- | --- | --- |
-| Adding state to a shared drawing | [I-001: Separate undo history from scene export](#i-001-separate-undo-history-from-scene-export) | A private form must rewind its entire draft. |
-| Reconciling two copies of the same shape | [I-002: Choose the winning element revision](#i-002-choose-the-winning-element-revision) | Independent edits within one shape must both survive. |
-| Ordering layers inserted by different clients | [I-003: Break position ties before repairing indices](#i-003-break-position-ties-before-repairing-indices) | A single writer's complete array is authoritative. |
-| Reporting a multi-file upload | [I-004: Separate batch prerequisites from item failures](#i-004-separate-batch-prerequisites-from-item-failures) | Every attachment is required before the result is usable. |
-| Sending deletions to offline peers | [I-005: Retain deletions across incremental updates](#i-005-retain-deletions-across-incremental-updates) | The receiver replaces its entire private snapshot. |
 
 ## I-001: Separate undo history from scene export
 

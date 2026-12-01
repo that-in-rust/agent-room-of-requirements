@@ -1,5 +1,26 @@
 # Group recurring errors without erasing occurrences
 
+## Find the Decision
+
+| Task | Decision | When the alternative wins |
+| --- | --- | --- |
+| Group observations for triage | [I-001](#i-001-group-symptoms-without-deduplicating-deliveries) | Deduplicate delivery by event identity when counting distinct observations. |
+| Reopen an issue after a resolution | [I-002](#journey-reopen-a-resolved-issue) | Emit an occurrence signal per report when every observation matters, independently of whether the issue changed status. |
+
+## Architecture and Guarantees
+
+Grouping assigns an event to an issue; the event manager then has two separate jobs: update the aggregate and decide whether a status transition happened. The checkout graph resolves the event manager, its grouping helpers and test callers, but even counts Python built-ins such as `len` as package boundaries. It is a guide to these calls, not a deployment diagram for the 23,455-path tree. Here the database owns the transition decision; an activity row and a queued sync are consequences, not its authority.
+
+### Journey: Reopen a resolved issue
+
+**I-002: Notify on the row transition, not on the incoming report.** The [existing-aggregate caller](https://github.com/getsentry/sentry/blob/c7802f3a2e6a18a2903cecd14ae1872b6c2ce8a4/src/sentry/event_manager.py#L1961-L1973) asks about regression under a system actor. An event may group correctly without qualifying: the [handler](https://github.com/getsentry/sentry/blob/c7802f3a2e6a18a2903cecd14ae1872b6c2ce8a4/src/sentry/event_manager.py#L1752-L1789) checks resolution and pending-commit policy, then updates only a still-resolved row whose activity is outside a five-second guard. The date used is the later of the event timestamp and the group's last seen time. That guard can suppress a transition even without a competing writer. It is not a general event deduplication window.
+
+The easily missed detail is that the [in-memory group is marked unresolved even if zero rows changed](https://github.com/getsentry/sentry/blob/c7802f3a2e6a18a2903cecd14ae1872b6c2ce8a4/src/sentry/event_manager.py#L1791-L1803). Only the affected-row result gates the signal, [regression activity, history and status sync](https://github.com/getsentry/sentry/blob/c7802f3a2e6a18a2903cecd14ae1872b6c2ce8a4/src/sentry/event_manager.py#L1857-L1889). The caller can still [increment the occurrence count](https://github.com/getsentry/sentry/blob/c7802f3a2e6a18a2903cecd14ae1872b6c2ce8a4/src/sentry/event_manager.py#L1994-L2002). Two workers that both saw a resolved group should not both announce its reopening merely because their Python objects now say "unresolved."
+
+The [sequential release test](https://github.com/getsentry/sentry/blob/c7802f3a2e6a18a2903cecd14ae1872b6c2ce8a4/tests/sentry/event_manager/test_event_manager.py#L815-L858) saves another event from the resolved release, then one from a different release. Both land on the same group; only the latter reopens it, removes the resolution and causes the expected notification call. Read, not run; this is not a race or crash test. For a transition feed, use the result of the guarded write. For a per-occurrence feed, publish occurrences under their own identities. If a notification *must* survive a crash between the state write and dispatch, the affected-row check is insufficient: require recoverable delivery as a separate contract.
+
+## I-001: Group symptoms without deduplicating deliveries
+
 Use an issue fingerprint to answer **which problem should someone investigate?** Use a project-scoped event identity to answer **which observation is this?** Do not use the former as a delivery-deduplication key. Two independent failures can demand one fix while still representing two affected requests.
 
 **Observed in Sentry's error-event path.** For a fully custom fingerprint, the [grouping code](https://github.com/getsentry/sentry/blob/c7802f3a2e6a18a2903cecd14ae1872b6c2ce8a4/src/sentry/grouping/api.py#L423-L452) makes a fingerprint variant take precedence over ordinary grouping variants. The [event-manager caller](https://github.com/getsentry/sentry/blob/c7802f3a2e6a18a2903cecd14ae1872b6c2ce8a4/src/sentry/event_manager.py#L1355-L1367) runs grouping; its [lookup](https://github.com/getsentry/sentry/blob/c7802f3a2e6a18a2903cecd14ae1872b6c2ce8a4/src/sentry/event_manager.py#L1413-L1444) resolves calculated hashes in the event's project and seeks an existing group. Assignment to that group is not an instruction to discard the event. The [group metadata test](https://github.com/getsentry/sentry/blob/c7802f3a2e6a18a2903cecd14ae1872b6c2ce8a4/tests/sentry/event_manager/test_event_manager_grouping.py#L154-L180) saves two different messages sharing a fingerprint, reads the same group ID, and expects its count to rise from one to two and its message to reflect the second event.

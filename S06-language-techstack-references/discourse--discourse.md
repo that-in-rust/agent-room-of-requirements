@@ -1,4 +1,23 @@
-# Publish post alerts after outer commit
+# Discourse: Decisions for Deferred Work
+
+| When I am doing this | Consider this decision | Use the alternative when |
+| --- | --- | --- |
+| Publishing an alert about a new post | [I-001](#i-001-publish-post-alerts-after-outer-commit): defer the enqueue | Losing the event after commit requires a durable outbox. |
+| Running a scheduled topic close | [I-002](#journey-close-a-topic-after-a-timer-expires): recheck the timer | The queued work records an irrevocably accepted event. |
+
+## Architecture and Guarantees
+
+The Rails model stores the timer's owner, target and due time. A periodic job discovers due rows; a separate worker can change the topic. That separation makes the timer row, not the message, the place to express a postponement or cancellation. The sparse graph shows models, services and jobs and resolves callers of Jobs.enqueue, but contains only nine file nodes against 28,669 tracked paths. It does not resolve the timer classes. The following dispatch is from pinned source outside the sparse worktree.
+
+### Journey: Close a topic after a timer expires
+
+The [minute sweep](https://github.com/discourse/discourse/blob/7ef75abb25a7b8129e873024b96161aff9d91ede/app/jobs/scheduled/topic_timer_enqueuer.rb#L10-L24) calls each pending timer independently; one enqueue exception is logged without abandoning the rest. The [base timer](https://github.com/discourse/discourse/blob/7ef75abb25a7b8129e873024b96161aff9d91ede/app/models/base_timer.rb#L17-L36) selects a scheduling method by status name. The [close and silent-close methods](https://github.com/discourse/discourse/blob/7ef75abb25a7b8129e873024b96161aff9d91ede/app/models/topic_timer.rb#L126-L132) enqueue the same worker with a timer ID, not a frozen topic or an unconditional instruction to close.
+
+The [worker](https://github.com/discourse/discourse/blob/7ef75abb25a7b8129e873024b96161aff9d91ede/app/jobs/regular/topic_timer_base.rb#L5-L18) loads the row again. A missing row, a [deleted timer or one moved into the future](https://github.com/discourse/discourse/blob/7ef75abb25a7b8129e873024b96161aff9d91ede/app/models/topic_timer.rb#L84-L88) produces no close. A missing topic consumes the timer. For a live target the worker invokes the action in a transaction; the [close action](https://github.com/discourse/discourse/blob/7ef75abb25a7b8129e873024b96161aff9d91ede/app/jobs/regular/close_topic.rb#L9-L32) checks current topic status and current authority before updating and publishing a reload. A category rule can supply a replacement timer rather than closing the topic under the former user's authority. The [spec](https://github.com/discourse/discourse/blob/7ef75abb25a7b8129e873024b96161aff9d91ede/spec/jobs/close_topic_spec.rb#L73-L103) checks both the still-open topic and, for that category case, a different timer ID owned by the system user. Read, not run.
+
+**I-002: Recheck a revocable timer when the worker acts.** A queue delay is long enough for a moderator to postpone the close, for the topic to close manually, or for the original user's role to change. An ID plus a fresh decision handles those changes; it costs another lookup and allows a successfully enqueued job to do nothing. The runnable check precedes the transaction, so it is not a claim that two competing workers acquired an exclusive claim. Flip the design for an irrevocable instruction such as issuing a receipt for a completed sale: persist the accepted event and its identity, then deduplicate delivery. Re-evaluating whether the original operator could make a *new* sale would answer the wrong question.
+
+## I-001: Publish post alerts after outer commit
 
 **Default:** For an ordinary background notification, schedule the queue push after the outermost post transaction commits. Pass a stable post ID and let the worker reread it. This prevents an alert for a rolled-back post. It does not make the queue and the post database one durable operation.
 

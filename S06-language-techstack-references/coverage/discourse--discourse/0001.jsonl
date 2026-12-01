@@ -1,0 +1,6 @@
+{"path":"app/jobs/scheduled/topic_timer_enqueuer.rb","mode":"100644","type":"blob","oid":"ca4d8180defa84ef77f3ae77eced040d338c9141","status":"read","spans":[[0,842]],"note":"Minute sweep rescues each individual enqueue."}
+{"path":"app/models/base_timer.rb","mode":"100644","type":"blob","oid":"930dd41df0eabc214be6b1b510fcf6877abd5fb4","status":"read","spans":[[0,3461]],"note":"Status-name dispatch and worker name map."}
+{"path":"app/models/topic_timer.rb","mode":"100644","type":"blob","oid":"78870721f4f0f1cdde5b9dbef74584bce2dae258","status":"partial","spans":[[0,4474]],"note":"Due-row selection, runnable predicate and close job arguments."}
+{"path":"app/jobs/regular/topic_timer_base.rb","mode":"100644","type":"blob","oid":"dcfec85d57d0811289beec805c395267a2028605","status":"read","spans":[[0,451]],"note":"Worker reloads timer, checks target and enters action transaction."}
+{"path":"app/jobs/regular/close_topic.rb","mode":"100644","type":"blob","oid":"2dcf7b098e8d0dde8312c72061b8033ad0633f22","status":"read","spans":[[0,871]],"note":"Checks closed status and current actor; reconfigures eligible category timer."}
+{"path":"spec/jobs/close_topic_spec.rb","mode":"100644","type":"blob","oid":"e63e1a6ad792c82581cc8270595f7645f4a9d0be","status":"read","spans":[[0,3350]],"note":"Closed/deleted topic and changed actor cases assert timer disposal or replacement."}

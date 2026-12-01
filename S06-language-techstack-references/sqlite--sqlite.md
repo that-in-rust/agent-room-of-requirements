@@ -8,6 +8,7 @@
 | Check an adaptive structure against simple semantics | [I-004: Test the reference comparison](#i-004-test-the-reference-comparison) | A full independent reference cannot fit at the target scale. |
 | Ship an optional grammar feature in generated C | [I-005: Separate parser capability from enablement](#i-005-separate-parser-capability-from-enablement) | A feature only changes compiled C, not generated tables. |
 | Distribute a CLI with an embedded engine | [I-006: Separate embedding from static linkage](#i-006-separate-embedding-from-static-linkage) | The deployment must run without dynamic dependencies at all. |
+| Update only the selected rows in a bounded batch | [I-007](#journey-update-a-bounded-set-of-composite-keys): carry the complete row identity | Without a limit, retain the original predicate; a view needs its own targeting path. |
 
 ## Architecture and Guarantees
 

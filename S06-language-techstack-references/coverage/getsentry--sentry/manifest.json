@@ -1,0 +1,26 @@
+{
+  "repo": "getsentry/sentry",
+  "origin": "https://github.com/getsentry/sentry.git",
+  "sha": "c7802f3a2e6a18a2903cecd14ae1872b6c2ce8a4",
+  "denominator": 23455,
+  "owner": "D",
+  "review_lane": "A",
+  "tree_pointer_base": "workspace root",
+  "tree_pointer": "ignore-repos/.s06-trees/getsentry--sentry/c7802f3a2e6a18a2903cecd14ae1872b6c2ce8a4/tree.nul",
+  "tree_method": "git ls-tree -r -z --full-tree at sha; one record per path",
+  "status": "partial",
+  "missing_receipt": "pending",
+  "license": "FSL-1.1-Apache-2.0 per inherited guide; license not reread in this journey.",
+  "totals": {
+    "read": 0,
+    "partial": 2,
+    "pending": 23453,
+    "nontext-inspected": 0,
+    "blocked": 0
+  },
+  "cursor": {
+    "path": "src/sentry/models/groupresolution.py",
+    "line": 1,
+    "byte": 0
+  }
+}

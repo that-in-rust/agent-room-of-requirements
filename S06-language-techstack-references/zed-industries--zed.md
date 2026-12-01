@@ -1,9 +1,20 @@
 # Zed: language-server results in an interactive editor
 
+## Architecture and Guarantees
+
+The graph shows 97 editor-to-project calls. That boundary matters: a view can request language information, but the project also coordinates changes shared across views, including Git gutter updates. The 4,404-path tree includes more than the graph's editor and project packages; the project integration-test directory is excluded, and the diff scheduler did not resolve in the graph. The calls below come from the frozen source.
+
+### Journey: Refresh the Git gutter after a burst of edits
+
+**I-004: Coalesce dirty buffers, not edit notifications.** On [edit or reload](https://github.com/zed-industries/zed/blob/c7bb7fe2f8138f8c5fc4cd09a780833530aaea44/crates/project/src/project.rs#L4115-L4127), the project [inserts a weak buffer handle before scheduling](https://github.com/zed-industries/zed/blob/c7bb7fe2f8138f8c5fc4cd09a780833530aaea44/crates/project/src/project.rs#L4185-L4216). Suppose a user types in A, then B, then A again. Replacing the pending timer must not forget B. The scheduled work represents *all live dirty buffers*, not the buffer attached to the last event. The [drain loop](https://github.com/zed-industries/zed/blob/c7bb7fe2f8138f8c5fc4cd09a780833530aaea44/crates/project/src/project.rs#L4219-L4246) upgrades handles that still exist, hands the batch to the Git store, awaits it, then looks for more. The [Git store](https://github.com/zed-industries/zed/blob/c7bb7fe2f8138f8c5fc4cd09a780833530aaea44/crates/project/src/git_store.rs#L3230-L3253) takes a current text snapshot for each registered diff state and joins diff and conflict-marker work. Neither an old edit payload nor an already closed buffer needs to be retained to paint the current gutter.
+
+With a positive setting, the caller imposes a 50 ms minimum, not a completion deadline. The [debouncer](https://github.com/zed-industries/zed/blob/c7bb7fe2f8138f8c5fc4cd09a780833530aaea44/crates/project/src/debounced_delay.rs#L26-L51) signals the previous timer and awaits the previous task. Cancellation wins if both timer and signal are ready; once the callback has started, its task is awaited rather than interrupted. A slow diff can therefore delay the next callback. In contrast, zero delay uses a deferred entity callback, not the timer chain; the condition is set *length* one, not proof that this was the first insertion. Do not promise one callback per burst. Choose coalescing when the output is a view of **current** state. An edit history or an undo log needs intermediate operations in order; a dirty set deliberately loses that information. Source contrast inspected; no timing test run.
+
 ## Find the Decision
 
 | Task | Decision | When the alternative wins |
 | --- | --- | --- |
+| Refresh diffs while edits arrive in several buffers | [I-004](#journey-refresh-the-git-gutter-after-a-burst-of-edits) | An undo or audit log needs each intermediate edit, not just the latest state per buffer. |
 | Publish asynchronous highlighting results | [I-001: Validate highlighting replies before updating the cache](#i-001-validate-highlighting-replies-before-updating-the-cache) | A content version suffices when immutable text is the only input. |
 | Show declaration context in a symbol picker | [I-002: Separate outline labels from preview targets](#i-002-separate-outline-labels-from-preview-targets) | Without trustworthy source context, display the provider name and keep its selection range. |
 | Choose the default row of a filtered tree | [I-003: Rank matches without ranking their ancestors](#i-003-rank-matches-without-ranking-their-ancestors) | With no query, select by caret containment and depth instead of search score. |

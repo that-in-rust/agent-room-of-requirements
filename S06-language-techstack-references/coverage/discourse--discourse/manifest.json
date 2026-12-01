@@ -1,0 +1,37 @@
+{
+  "repo": "discourse/discourse",
+  "origin": "https://github.com/discourse/discourse.git",
+  "sha": "7ef75abb25a7b8129e873024b96161aff9d91ede",
+  "denominator": 28669,
+  "owner": "E",
+  "review_lane": "F",
+  "status": "partial",
+  "tree": "ignore-repos/.s06-trees/discourse--discourse/7ef75abb25a7b8129e873024b96161aff9d91ede/tree.nul",
+  "tree_relative_to": "workspace root",
+  "missing_receipts": "pending",
+  "spans_unit": "zero-based half-open blob bytes",
+  "shards": [
+    "0001.jsonl"
+  ],
+  "counts": {
+    "read": 5,
+    "nontext-inspected": 0,
+    "partial": 1,
+    "pending": 28663,
+    "blocked": 0
+  },
+  "next": {
+    "path": "app/models/topic_timer.rb",
+    "spans": [
+      [
+        4474,
+        5755
+      ]
+    ]
+  },
+  "architecture_sweep": {
+    "graph_project": "Users-amuldotexe-Desktop-methods-agents-hub-agent-room-of-requirements-ignore-repos-discourse-discourse",
+    "indexed_files": 9,
+    "journey": "TopicTimerEnqueuer -> BaseTimer.enqueue_typed_job -> schedule_auto_close_job -> Jobs::CloseTopic; timer graph lookup missed, dynamic calls read directly"
+  }
+}

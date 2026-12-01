@@ -9,6 +9,7 @@
 | Decide whether to release a failed instruction for another try | [I-005: Classify every validation error before retry](#i-005-classify-every-validation-error-before-retry) | A single typed failure with a documented recovery contract can carry that decision itself. |
 | Run today's standing instructions on a shared close-of-business worker | [I-006: Scope business date to the worker step](#i-006-scope-business-date-to-the-worker-step) | A true close-of-business job should retain the inherited closing date. |
 | Decide which failure should stop a partition | [I-007: Skip items but fail unreadable pages](#i-007-skip-items-but-fail-unreadable-pages) | Stop the step when identity, cursor progress, or the storage needed to record the failure is unavailable. |
+| Retire mandates after a payment or waiver closes a loan | [I-008](#journey-retire-standing-instructions-when-a-loan-closes) | If already-claimed transfers must also stop, check eligibility at posting under concurrency control. |
 
 ## Architecture and Guarantees
 

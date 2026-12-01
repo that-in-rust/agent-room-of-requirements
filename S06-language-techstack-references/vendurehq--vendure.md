@@ -16,6 +16,7 @@ The [two gated cases](https://github.com/vendurehq/vendure/blob/0e5c675fa49ce138
 
 | Task | Decision | Choose the alternative when |
 | --- | --- | --- |
+| Drain a worker with a claim in flight | [I-010](#journey-stop-a-worker-while-it-is-claiming-a-job) | When stop and claim are synchronous under one owner, no outstanding claim can escape the drain check. |
 | Recover from an uncertain capture | [I-001: Reuse the intended capture identity](#i-001-reuse-the-intended-capture-identity) | The provider already captured funds; record its receipt without initiating another movement. |
 | Present payment methods for a mutable order | [I-002: Recheck eligibility before creating payment](#i-002-recheck-eligibility-before-creating-payment) | Listing active methods without an order needs no order-specific eligibility claim. |
 | Edit a configured payment method | [I-003: Distinguish omission from explicit removal](#i-003-distinguish-omission-from-explicit-removal) | A replacement API requires the complete configuration and rejects incomplete submissions. |

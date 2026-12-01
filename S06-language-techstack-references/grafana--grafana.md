@@ -1,5 +1,12 @@
 # Grafana: Decisions for Dashboards and Alert Scheduling
 
+| When I am doing this | Consider this decision | Use the alternative when |
+| --- | --- | --- |
+| Publishing the result of a time-range selection | [I-001: Give the latest range publication rights](#i-001-give-the-latest-range-publication-rights) | Two ranges deliberately occupy separate comparison slots. |
+| Assigning recurring tasks to ticks | [I-002: Hash the unit that must coincide](#i-002-hash-the-unit-that-must-coincide) | Each task is independent, or all tasks must share a fixed boundary. |
+| Pacing a mixture of chains and single jobs | [I-003: Space starts by runnable chains](#i-003-space-starts-by-runnable-chains) | Every job starts independently, or the scarce resource needs a concurrency cap. |
+| Retiring a missing time series | [I-004](#journey-retire-a-series-missing-from-a-recording-rule-result): separate expiry hints from sample writes | Disappearance requires an acknowledged release rather than reader-side expiry. |
+
 ## Architecture and Guarantees
 
 The dashboard runner publishes query results to a panel. The backend scheduler has a different consumer: a recording rule evaluates a pipeline and writes time series to a target data source. A tick authorizes an attempt; it does not say what the target stored. In the backend graph (33 file nodes versus 25,321 tracked paths), the recording-rule evaluator and stop path converge on stale-marker handling. The graph excludes the public frontend.
@@ -11,12 +18,6 @@ Suppose one tick produces A and B, then the next produces only A. The [evaluatio
 The [marker writer](https://github.com/grafana/grafana/blob/3545a0603c4e8cbfab4cad9c83f967d90f701c4d/pkg/services/ngalert/schedule/recording_rule.go#L466-L492) tries the missing series by target, counts and logs failures, then untracks the missing set even on error. Some batches may already have reached the destination; the count isn't a receipt per series. The [three adjacent test cases](https://github.com/grafana/grafana/blob/3545a0603c4e8cbfab4cad9c83f967d90f701c4d/pkg/services/ngalert/schedule/recording_rule_stale_test.go#L249-L305) distinguish query failure (keep A), data-write failure after sending a marker (do not send it again), and marker failure (continue writing A, health OK, no later attempt for B). Assertions read, not executed.
 
 **I-004: Retry the primary write separately from expiry hints.** Dropping a failed hint is defensible when readers already stop showing old samples after their lookback interval. It gives up immediate disappearance of B, not the fresh value of A. If B instead represents a billable allocation that stays active until explicitly released, the same bookkeeping loses an obligation: persist the release identity and retry until acknowledged, even when publishing A succeeds. That alternative needs storage and deduplication; an OK evaluation metric cannot substitute for it.
-
-| When I am doing this | Consider this decision | Use the alternative when |
-| --- | --- | --- |
-| Publishing the result of a time-range selection | [I-001: Give the latest range publication rights](#i-001-give-the-latest-range-publication-rights) | Two ranges deliberately occupy separate comparison slots. |
-| Assigning recurring tasks to ticks | [I-002: Hash the unit that must coincide](#i-002-hash-the-unit-that-must-coincide) | Each task is independent, or all tasks must share a fixed boundary. |
-| Pacing a mixture of chains and single jobs | [I-003: Space starts by runnable chains](#i-003-space-starts-by-runnable-chains) | Every job starts independently, or the scarce resource needs a concurrency cap. |
 
 ## I-001: Give the latest range publication rights
 
