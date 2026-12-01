@@ -20,34 +20,35 @@
     "0008.jsonl",
     "0009.jsonl",
     "0010.jsonl",
-    "0011.jsonl"
+    "0011.jsonl",
+    "0012.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 63,
+    "read": 65,
     "nontext-inspected": 0,
-    "partial": 3,
-    "pending": 2920,
+    "partial": 4,
+    "pending": 2917,
     "blocked": 0
   },
   "next": "service/extensions/extensions_test.go bytes [0,3294) of 26714.",
   "latest_batch": {
-    "confmap/resolver.go": [
+    "confmap/go.mod": [
       [
         0,
-        9640
+        962
       ]
     ],
-    "confmap/resolver_test.go": [
+    "confmap/internal/e2e/go.mod": [
       [
         0,
-        18280
+        1609
       ]
     ],
-    "otelcol/configprovider.go": [
+    "otelcol/go.mod": [
       [
         0,
-        3451
+        1731
       ]
     ]
   },

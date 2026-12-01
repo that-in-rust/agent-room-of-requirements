@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 18:02:51Z
+- Updated: 2026-12-01 18:06:12Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1752,3 +1752,27 @@ Run OpenTelemetry tests and compare database readiness and resource ownership.
 
 #### Performance/Metrics:
 - 289 written, 209 genuinely new, 80 inherited; at least six inherited strengthened; zero mergers claimed. Independently passed floor 119 fresh plus five inherited. 1,619 wholly read text, 27 other entries inspected, 218 partial / 1,045,448; 3/32 guides accepted.
+
+### Session: 2026-12-01 18:06:12Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- debezium_wal_search_progress: independent entry PASS, upstream JVM tests - I-007: at ec4585219c source calls tracker on received LSN, separately asks locator for resume at 438-446; 449+ only reports warning; commit handling at 530-552 uses an independently established offset and flush gate. Built exact tracker, Lsn, Clock, FixFor and WalSearchProgressTrackerTest in temp using local JDK 21.0.12, pgJDBC 42.7.5, JUnit Jupiter 5.11.4 and AssertJ 3.26.3. All six upstream tests passed incl repeated/older positions, advancing, recurring warnings, disabled interval. Initial compile was before git archive finished, retried only once completed. Transfer: a reader replaying a backlog may be alive but not advancing; report that and last progress without deleting backlog or asserting data loss. Not a live connector/slot test.
+- grafana_lazy_operator_identity: independent entry PASS, exact loader - I-010: source transformDataFrame.ts:20-37 caches a promise by registry ID and evicts on rejection; 58-87 applies options and frames per invocation. Actual pinned loader isolated in Node VM: two concurrent callers got same promise, both rejected from one factory; later caller retried and succeeded, returned function applied to inputs 1 and 10 yielded 2 and 11. New factory with same ID after success invoked zero times; lookup still yielded old operator. For tenant-specific formatters, isolate registry version/identity instead of caching data or replacing only factory. Not full RxJS/Jest or dashboard.
+- verified_progress_snapshot: passed - 32 maps and 1431 source ranges, another 352 headed-section checks, three accepted hashes, pinned receipt checks, library and whitespace.
+
+#### Implementation Progress:
+- Two new decisions cover Iggy retention changes versus space reclaimed and the lifetime of a completed Zulip upload. Existing database guides incorporate pinned checks; no new decision credited for a rerun.
+
+#### Current Focus:
+Run upstream WAL-progress tests and verify cache identity on failure.
+
+#### Next Steps:
+- A apache--iggy {'path': 'core/partitions/src/iggy_partition.rs', 'line': 2691, 'byte': 115473}; B postgres--postgres {'path': 'src/bin/psql/common.c', 'line': 1307, 'byte': 30674}; C debezium--debezium {'path': 'debezium-connector-postgres/src/test/java/io/debezium/connector/postgresql/PostgresSchemaIT.java', 'line': 1, 'byte': 0}; D apache--flink {'path': 'flink-streaming-java/src/test/java/org/apache/flink/streaming/api/operators/async/AsyncWaitOperatorTest.java', 'line': 1527, 'byte': 64825}; E grafana--grafana {'path': 'public/app/features/query/state/PanelQueryRunner.ts', 'spans': [[0, 6886]]}; F sqlite--sqlite src/prepare.c bytes [0,5190) of 39188. A: when does a trim change actual disk usage? B: deepen PostgreSQL/Kafka and Firefox full reads. C: preserve tested tracker evidence; continue Fineract and Debezium. D: verify Flink deadline semantics without mistaking timeout for cancellation. E: keep building Excalidraw coverage and strengthen Grafana loader evidence. F: continue attached DB, open handles and independent non-SQLite operations.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 291 decisions (211 genuinely new, 80 inherited); at least six inherited strengthened, zero mergers claimed. Independent PASS floor 121 fresh plus five inherited. 1,627 full text, 27 nontext inspected, 217 partial / 1,045,448. Three accepted/29 open.
