@@ -32,17 +32,18 @@
     "0016.jsonl",
     "0017.jsonl",
     "0018.jsonl",
-    "0019.jsonl"
+    "0019.jsonl",
+    "0020.jsonl"
   ],
   "counts": {
-    "read": 92,
+    "read": 102,
     "nontext-inspected": 1,
     "partial": 1,
-    "pending": 137,
+    "pending": 127,
     "blocked": 0
   },
   "cursor": {
-    "path": "crates/cli/Cargo.toml",
+    "path": "tests/regression.rs",
     "line": 1,
     "byte": 0
   },

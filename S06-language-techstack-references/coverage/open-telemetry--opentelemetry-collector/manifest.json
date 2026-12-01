@@ -18,28 +18,67 @@
     "0006.jsonl",
     "0007.jsonl",
     "0008.jsonl",
-    "0009.jsonl"
+    "0009.jsonl",
+    "0010.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 53,
+    "read": 60,
     "nontext-inspected": 0,
-    "partial": 3,
-    "pending": 2930,
+    "partial": 4,
+    "pending": 2922,
     "blocked": 0
   },
-  "next": "service/extensions/extensions.go bytes [0,4096) of 8941.",
+  "next": "service/extensions/extensions_test.go bytes [0,3294) of 26714.",
   "latest_batch": {
-    "service/service_test.go": [
+    "service/extensions/extensions.go": [
       [
         0,
-        21176
-      ],
+        8941
+      ]
+    ],
+    "service/extensions/graph.go": [
       [
-        27546,
-        32361
+        0,
+        1880
+      ]
+    ],
+    "service/extensions/graph_test.go": [
+      [
+        0,
+        652
+      ]
+    ],
+    "service/extensions/config.go": [
+      [
+        0,
+        317
+      ]
+    ],
+    "service/extensions/package_test.go": [
+      [
+        0,
+        203
+      ]
+    ],
+    "service/extensions/extensions_test.go": [
+      [
+        3294,
+        6463
+      ]
+    ],
+    "extension/extensioncapabilities/interfaces.go": [
+      [
+        0,
+        4049
+      ]
+    ],
+    "extension/extensioncapabilities/interfaces_test.go": [
+      [
+        0,
+        2019
       ]
     ]
   },
-  "open_question": "If one extension fails to start, how does the host choose which extensions to shut down and in what order?"
+  "open_question": "Which extension tests observe Shutdown after partial startup, and which only cover the full-start case?"
 }

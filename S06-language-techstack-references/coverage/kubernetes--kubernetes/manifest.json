@@ -13,21 +13,22 @@
   "shards": [
     "0001.jsonl",
     "0002.jsonl",
-    "0003.jsonl"
+    "0003.jsonl",
+    "0004.jsonl"
   ],
   "counts": {
-    "read": 8,
+    "read": 11,
     "nontext-inspected": 0,
-    "partial": 4,
-    "pending": 32089,
+    "partial": 3,
+    "pending": 32087,
     "blocked": 0
   },
   "next": {
-    "path": "pkg/controller/replicaset/replica_set.go",
+    "path": "pkg/controller/replicaset/replica_set_test.go",
     "spans": [
       [
         0,
-        8192
+        9469
       ]
     ]
   },
@@ -54,6 +55,10 @@
       "batch": "I-005: contain correlated create failures without losing track of successful partial work.",
       "graph": "No slowStartBatch symbol in sparse graph; verified direct production call and helper table.",
       "limits": "No live quota or latency measurements; nil callback for namespace termination differs from an accepted create."
+    },
+    {
+      "batch": "Closed replica_set.go against existing pin-matched tail; read package metadata. No new guide entry.",
+      "limits": "No new Kubernetes tests read or run; expectation handling not an acceptance verdict."
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 17:27:29Z
+- Updated: 2026-12-01 17:29:57Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1445,3 +1445,29 @@ Separate atomic guarantees and deadlines from transport, hardware and UI notific
 
 #### Performance/Metrics:
 - 228 written; 148 genuinely new; at least six inherited decisions strengthened; no merges claimed. 85 distinct fresh entries independently checked plus three inherited. 1,108 fully read text, 12 nontext inspected, 181 partial of 1,045,448 tracked paths. 2/32 whole guides accepted.
+
+### Session: 2026-12-01 17:29:57Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- discourse_draft_discard: independent entry PASS, source only - I-005: composer.js:1805-1818,1825-1846 awaits pending save and successful DELETE before clearing editor. draft.rb:134-146 rejects a stale sequence before removal. Single controller deliberately swallows mismatch; bulk controller checks known mismatches then returns actual delete count in transaction (drafts_controller.rb:142-207). Request fixture:648-670 leaves both rows intact if one sequence wrong. Transfer: a design review tab can close an abandoned stale note; a bulk archive UI cannot count successful closes as deleted notes. Precheck not a universal atomic guard; no Rails/browser tests run.
+- sqlite_input_values: independent entry PASS, runtime - I-017: insert.c:1182-1193,1210-1223,1344-1359 stages selected records if row trigger or target read. Actual pinned SQL: AFTER inserting archive key 1 changed inbox key 2 payload from original to edited. Single INSERT SELECT archived original; bridging two INSERTs with saved keys in a transaction archived edited; copying keys and values first archived original. Source retained key 2 and ended edited in all three. Transfer: freeze the payload of a settlement export, not only its account list, when writing can feed back into later source values.
+- debezium_resume_position: independent entry PASS, source only - I-006: PostgresOffsetContext.java:189-209,253-270 resets and restores per-LSN counts; WalPositionLocator.java:63-75,256-291 treats a saved logical message distinctly from a data change. Two pinned tests at WALPositionLocatorTest.java:607-666 distinguish skipping the first of three same-position rows from skipping only a message after ten earlier changes. For a paged photo import a page token is not its within-page cursor; do not carry a row count across a non-row marker. Requires repeatable ordering, and source offset is not a sink receipt. JUnit read only.
+- duckdb_count_semantics: independent inherited entry PASS, source + SQL transfer - I-002: propagate_aggregate.cpp:21-38 substitutes unknown for unavailable child facts; count.cpp:278-301 strips the operand only when non-distinct and non-nullable at this point. DuckDB fixture read, not run. Ran the SQL transfer on pinned SQLite: LEFT JOIN two runs with a base non-null value and two duplicate samples on run 1. COUNT(*), COUNT(value), COUNT(DISTINCT value) gave 2/2/1 for run 1 and 1/0/0 for the unmatched run. Do not substitute row counts for measured samples or for distinct values based on a base-table declaration. This is a result-semantics check, not DuckDB plan execution.
+- staged_integrity: passed - 32 maps, 1,031 pinned ranges in mapped journeys and 341 additional headed-section ranges; library, links, frozen path/receipt reconciliation and whitespace passed; accepted revisions unchanged.
+
+#### Implementation Progress:
+- Four new decisions: Ladybird resets a derived form output, Sentry separates a pinned occurrence from a filtered navigation link, Collector orders extension lifetimes, and SQLite stages values before side effects can change the input. Existing Discourse and DuckDB decisions independently checked without adding discovery credit.
+
+#### Current Focus:
+Verify versioned deletes, row-level resume and stable copy inputs.
+
+#### Next Steps:
+- A LadybirdBrowser--ladybird {'path': 'Libraries/LibWeb/Rust/src/html/button.rs', 'line': 1, 'byte': 0}; B BurntSushi--ripgrep {'path': 'tests/regression.rs', 'line': 1, 'byte': 0}; C apache--fineract {'path': 'fineract-account-transfer/src/main/java/org/apache/fineract/portfolio/account/service/StandingInstructionHistoryReadServiceImpl.java', 'line': 1, 'byte': 0}; D getsentry--sentry {'path': 'static/app/views/issueDetails/eventNavigation/issueDetailsJumpTo.tsx', 'line': 1, 'byte': 0}; E discourse--discourse {'path': 'frontend/discourse/app/services/composer.js', 'spans': [[3748, 11940]]}; F sqlite--sqlite src/insert.c bytes [48934,53030) of 135051. A: does a form reset restore an authored default or computed value? B: close contiguous ripgrep source and fixture groups toward whole-corpus review. C: what ledger entry is posted vs merely displayed? D: is this link a snapshot or a filtered workspace? E: when is a stored draft actually removed? F: does the copied batch freeze membership only or the values too?
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 232 written; 152 genuinely new; at least six inherited decisions strengthened; no merges claimed. 88 distinct fresh entries independently checked plus four inherited. 1,148 fully read text, 12 nontext inspected, 185 partial of 1,045,448 paths. 2/32 whole guides accepted.

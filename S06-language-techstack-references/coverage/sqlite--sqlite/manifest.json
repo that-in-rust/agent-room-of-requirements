@@ -24,68 +24,53 @@
     "0012.jsonl",
     "0013.jsonl",
     "0014.jsonl",
-    "0015.jsonl"
+    "0015.jsonl",
+    "0016.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 37,
+    "read": 40,
     "nontext-inspected": 2,
     "partial": 14,
-    "pending": 2275,
+    "pending": 2272,
     "blocked": 0
   },
-  "next": "src/insert.c bytes [44838,48934) of 135051.",
+  "next": "src/insert.c bytes [48934,53030) of 135051.",
   "latest_batch": {
-    "test/fkey08.sql": [
-      [
-        0,
-        11229
-      ]
-    ],
-    "test/fkey09.sql": [
-      [
-        0,
-        19779
-      ]
-    ],
-    "test/fkey4.test": [
-      [
-        0,
-        1679
-      ]
-    ],
-    "test/fkey7.test": [
-      [
-        0,
-        2911
-      ]
-    ],
-    "src/fkey.c": [
-      [
-        22715,
-        27977
-      ],
-      [
-        59517,
-        62348
-      ],
-      [
-        65153,
-        66316
-      ]
-    ],
     "src/insert.c": [
       [
-        40742,
-        44838
+        7292,
+        9218
+      ],
+      [
+        44838,
+        48934
       ]
     ],
-    "src/delete.c": [
+    "src/parse.y": [
       [
-        31211,
-        32885
+        38083,
+        38429
+      ]
+    ],
+    "test/insert3.test": [
+      [
+        0,
+        5300
+      ]
+    ],
+    "test/insert5.test": [
+      [
+        0,
+        3101
+      ]
+    ],
+    "test/insertfault.test": [
+      [
+        0,
+        879
       ]
     ]
   },
-  "open_question": "When INSERT SELECT materializes input for a row trigger, how does the writer map generated and omitted columns into the destination registers?"
+  "open_question": "When INSERT supplies fewer named columns, which values are recomputed for NEW in a BEFORE trigger and which are reused for the final row?"
 }

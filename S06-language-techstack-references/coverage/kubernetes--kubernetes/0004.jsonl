@@ -1,0 +1,2 @@
+{"path":"pkg/controller/replicaset/doc.go","mode":"100644","type":"blob","oid":"d93c793804a13f987f4963494604c05ec38a97e9","status":"read","spans":[[0,674]],"note":"Full package documentation describes watch and reconciliation responsibility."}
+{"path":"pkg/controller/replicaset/OWNERS","mode":"100644","type":"blob","oid":"c6d302e5ea268ff946dd6714fd115541c153ae2c","status":"read","spans":[[0,140]],"note":"Full package ownership metadata: SIG Apps reviewers, approvers and issue label."}
