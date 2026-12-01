@@ -12,15 +12,15 @@
   "missing_receipt": "pending",
   "license": "Apache-2.0 per inherited guide; license not reread in this journey.",
   "totals": {
-    "read": 6,
+    "read": 12,
     "partial": 3,
-    "pending": 27693,
+    "pending": 27687,
     "nontext-inspected": 0,
     "blocked": 0
   },
   "cursor": {
-    "path": "flink-runtime/src/main/java/org/apache/flink/runtime/scheduler/DefaultScheduler.java",
-    "line": 444,
-    "byte": 19108
+    "path": "flink-runtime/src/main/java/org/apache/flink/streaming/runtime/io/StreamOneInputProcessor.java",
+    "line": 1,
+    "byte": 0
   }
 }

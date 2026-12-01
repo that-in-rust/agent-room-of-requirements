@@ -1,0 +1,1 @@
+{"path":"otelcol/collector_test.go","mode":"100644","type":"blob","oid":"28f3242b156c444c99f3d77af98566a94a4e3d54","status":"partial","spans":[[31278,40457]],"note":"Contrasts transient partial factory failure with recovery by third creation versus persistent invalid config causing Run exit; read only."}

@@ -11,14 +11,14 @@
   "status": "partial",
   "receipt_format": "One current JSONL row per path; spans are zero-based half-open pinned blob bytes. Absent paths pending.",
   "counts": {
-    "read": 29,
+    "read": 43,
     "nontext-inspected": 0,
-    "partial": 5,
-    "pending": 5060,
+    "partial": 4,
+    "pending": 5047,
     "blocked": 0
   },
   "next": {
-    "path": "core/dbt/config/catalogs.py",
+    "path": "core/dbt/graph/selector_methods.py",
     "line": 1,
     "byte": 0
   }

@@ -22,66 +22,35 @@
     "0010.jsonl",
     "0011.jsonl",
     "0012.jsonl",
-    "0013.jsonl"
+    "0013.jsonl",
+    "0014.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 32,
+    "read": 33,
     "nontext-inspected": 2,
     "partial": 13,
-    "pending": 2281,
+    "pending": 2280,
     "blocked": 0
   },
-  "next": "src/trigger.c bytes [20111,24207) of 56935.",
+  "next": "src/insert.c bytes [40742,44838) of 135051.",
   "latest_batch": {
-    "src/wal.c": [
+    "src/attach.c": [
       [
-        170925,
-        174802
+        1653,
+        2146
+      ],
+      [
+        10376,
+        10980
       ]
     ],
-    "src/btree.c": [
+    "src/insert.c": [
       [
-        401777,
-        402375
-      ]
-    ],
-    "src/vdbe.c": [
-      [
-        286316,
-        287792
-      ]
-    ],
-    "src/pragma.c": [
-      [
-        88282,
-        89107
-      ]
-    ],
-    "src/main.c": [
-      [
-        89356,
-        90209
-      ]
-    ],
-    "test/walckptnoop.test": [
-      [
-        0,
-        2376
-      ]
-    ],
-    "test/walblock.test": [
-      [
-        0,
-        2959
-      ]
-    ],
-    "src/pager.c": [
-      [
-        296434,
-        297471
+        36646,
+        40742
       ]
     ]
   },
-  "open_question": "What snapshot consistency can a NOOP sample promise if another connection resets the WAL during monitoring?"
+  "open_question": "Does a subsequent full schema reparse rebind the TEMP trigger to a newly attached matching schema?"
 }

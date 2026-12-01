@@ -13,21 +13,22 @@
   "shards": [
     "0001.jsonl",
     "0002.jsonl",
-    "0003.jsonl"
+    "0003.jsonl",
+    "0004.jsonl"
   ],
   "counts": {
-    "read": 14,
+    "read": 23,
     "nontext-inspected": 0,
-    "partial": 0,
-    "pending": 28655,
+    "partial": 2,
+    "pending": 28644,
     "blocked": 0
   },
   "next": {
-    "path": "spec/lib/topic_publisher_spec.rb",
+    "path": "app/serializers/draft_serializer.rb",
     "spans": [
       [
         0,
-        2338
+        1581
       ]
     ]
   },
@@ -45,6 +46,11 @@
       "batch": "I-003: retire a publication timer with its database effect, contrast destination tag rejection and same-category success.",
       "graph": "Exact TopicPublisher graph search empty; checked dynamic timer worker and publisher directly at pin.",
       "limits": "Read Ruby assertions, no DB or queue run; no atomicity claim for bus delivery."
+    },
+    {
+      "batch": "I-004: autosave a private draft when the underlying published post changed. Closed prior publisher-spec cursor and read draft endpoint, models, transport and specs end-to-end.",
+      "graph": "Nine indexed files vs 28669 pinned paths; no graph matches for Draft, DraftSequence or DraftsController. Followed explicit frontend and Ruby calls.",
+      "limits": "Sequential request/model assertions read, not run. No guarantee about racing DB writes or final post submission."
     }
   ]
 }

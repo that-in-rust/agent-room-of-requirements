@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 17:14:19Z
+- Updated: 2026-12-01 17:16:53Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1317,3 +1317,28 @@ Distinguish observational checks from durable outcomes; default only omitted wri
 
 #### Performance/Metrics:
 - 207 written; 127 genuinely new; at least six existing decisions strengthened; no merges claimed. 68 distinct fresh entries independently checked plus two inherited. 879 fully read text files, 12 nontext inspected, 168 partial of 1,045,448 paths. 2/32 whole guides accepted.
+
+### Session: 2026-12-01 17:16:53Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- iggy_receipt_policy: independent entry PASS, source only - I-006: frozen Durability variants in durability.rs:43-58; requires_persistence and prepare_ack_ready in iggy_partition.rs:2808-2816,2910-2923, plus quorum/prefix checks at 10375-10393,10509-10524 before commit and reply. Client records confirmation.base_offset; wal.rs:1034-1066 asserts replies preceded completion of a body write. Transfer: deletion of a unique field measurement from an offline instrument needs the stronger stable-storage guarantee; telemetry that can be regenerated may choose the weaker quorum boundary. Neither receipts downstream processing. Crash fixture includes explicit stored offsets; tests read only.
+- ripgrep_capped_editor_buffer: independent entry PASS, runtime - I-011: hiargs.rs:741-749, searcher/mod.rs:703-721,785-798,823-849. Four upstream max_bytes integration tests passed on frozen build with Cargo.lock offline. A separate Rust program linked against its grep_searcher/grep_regex libraries: under max_bytes(Some(4)), input abc newline needle newline yielded 0 with search_reader, 1 with direct search_slice, 0 with manually clipped slice. A saved document and an unsaved editor buffer require explicit consistent clipping; a prefix miss is not a whole-file miss.
+- metabase_wire_identity: independent entry PASS, source and JS transfer - I-004: query_processor/api.clj:104-117 defaults on for this endpoint; middleware/large_int.clj:14-91 gates by column and runtime numeric types. Pinned Clojure boundary/null fixtures read only. Separate Node JSON.parse case using adjacent external shipment IDs 9007199254740992 and 9007199254740993: after parsing numbers and converting to strings the Set had one entry; parsing quoted originals preserved two. This is evidence about the consumer, not a run of Metabase.
+- staged_integrity: passed - 32 maps, 888 mapped ranges, 339 additional headed-section ranges; per-path pins/sizes/intervals and both previously accepted guide revisions verified. Library and staged whitespace pass.
+
+#### Implementation Progress:
+- Six decisions added: Flink watermarks when an idle input returns; dbt catalog routing and feed-specific freshness; Discourse draft revisions versus edited source posts; PostgreSQL script recovery boundaries; SQLite trigger compilation under inherited conflict policy. Directly ran four upstream ripgrep byte-cap fixtures and independently tested its embedded plain-slice API.
+
+#### Current Focus:
+Verify what survives representation, submission and acknowledgement boundaries.
+
+#### Next Steps:
+- A zulip--zulip {'path': 'zerver/tests/test_reminders.py', 'line': 371, 'byte': 16245}; B postgres--postgres {'path': 'src/bin/psql/common.c', 'line': 1307, 'byte': 30674}; C dbt-labs--dbt {'path': 'core/dbt/graph/selector_methods.py', 'line': 1, 'byte': 0}; D apache--flink {'path': 'flink-runtime/src/main/java/org/apache/flink/streaming/runtime/io/StreamOneInputProcessor.java', 'line': 1, 'byte': 0}; E discourse--discourse {'path': 'app/serializers/draft_serializer.rb', 'spans': [[0, 1581]]}; F sqlite--sqlite src/insert.c bytes [40742,44838) of 135051. A: where is a client-visible change committed? B: which failed psql submissions stay in the same savepoint? C: can a fresh sibling feed hide a stale required one? D: when does a reactivated input constrain a watermark again? E: which revision may replace a draft? F: which caller policy does a trigger inherit? Continue adjacent full-file ranges in each manifest.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 213 written; 133 genuinely new; at least six established decisions strengthened; no merges claimed. 71 distinct fresh entries independently checked plus two inherited. 922 fully read text files, 12 nontext inspected, 169 partial of 1,045,448 paths. 2/32 whole guides accepted.

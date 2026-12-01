@@ -7,9 +7,9 @@
   "review_lane": "B",
   "handoff": "0001.jsonl retained from G (former reviewer H); A verified its four path/object identities, classifications and span bounds against the frozen pin.",
   "license": "Apache-2.0; root LICENSE also identifies the bundled Gradle Wrapper and its attribution.",
-  "text_read": 7,
+  "text_read": 8,
   "nontext_inspected": 1,
-  "partial_paths": 7,
+  "partial_paths": 6,
   "pending": 4581,
   "tree_base": "workspace root",
   "tree": "ignore-repos/.s06-trees/apache--iggy/1fee10c53d10dca530d8cd569f26e07fa8cd698e/tree.nul",
@@ -17,9 +17,9 @@
   "status": "partial",
   "receipt_convention": "Unique paths across JSONL shards. Spans are zero-based half-open pinned blob byte offsets. Missing paths are pending.",
   "next_read": {
-    "path": "core/partitions/src/iggy_partition/tests/wal.rs",
-    "line": 1073,
-    "byte": 42292
+    "path": "core/partitions/src/iggy_partition.rs",
+    "line": 2378,
+    "byte": 102105
   },
   "last_shard": "0005.jsonl"
 }

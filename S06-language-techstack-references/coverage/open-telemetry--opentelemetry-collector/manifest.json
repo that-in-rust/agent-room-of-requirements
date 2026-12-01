@@ -16,56 +16,39 @@
     "0004.jsonl",
     "0005.jsonl",
     "0006.jsonl",
-    "0007.jsonl"
+    "0007.jsonl",
+    "0008.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 37,
+    "read": 38,
     "nontext-inspected": 0,
     "partial": 4,
-    "pending": 2945,
+    "pending": 2944,
     "blocked": 0
   },
-  "next": "otelcol/collector.go bytes [0,4096) of 17466.",
+  "next": "service/service.go bytes [0,4096) of 15899.",
   "latest_batch": {
-    "service/internal/graph/graph_update_test.go": [
-      [
-        4096,
-        12913
-      ],
-      [
-        13759,
-        15289
-      ],
-      [
-        17576,
-        27516
-      ],
-      [
-        29374,
-        37261
-      ],
-      [
-        39609,
-        41035
-      ]
-    ],
-    "service/service.go": [
-      [
-        9877,
-        11209
-      ]
-    ],
     "otelcol/collector.go": [
       [
-        9535,
-        10774
+        0,
+        9535
       ],
       [
-        11663,
-        12743
+        10774,
+        11663
+      ],
+      [
+        12743,
+        17466
+      ]
+    ],
+    "otelcol/collector_test.go": [
+      [
+        31278,
+        40457
       ]
     ]
   },
-  "open_question": "How does the outer collector report a full rebuild failure after the retiring service has stopped?"
+  "open_question": "Which setup errors release components already built but not successfully started?"
 }
