@@ -15,104 +15,53 @@
     "0003.jsonl",
     "0004.jsonl",
     "0005.jsonl",
-    "0006.jsonl"
+    "0006.jsonl",
+    "0007.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 17,
+    "read": 19,
     "nontext-inspected": 0,
-    "partial": 14,
-    "pending": 61039,
+    "partial": 16,
+    "pending": 61035,
     "blocked": 0
   },
-  "next": "storage/innobase/row/row0sel.cc bytes [165506,169602) of 219007.",
+  "next": "mysql-test/t/implicit_commit.test bytes [771,4867) of 20003.",
   "latest_batch": {
-    "sql/sql_update.cc": [
+    "sql/transaction.cc": [
       [
-        31675,
-        35111
+        0,
+        27860
       ]
     ],
-    "storage/innobase/row/row0sel.cc": [
+    "sql/sql_parse.cc": [
       [
-        164188,
-        165506
+        172734,
+        173772
+      ]
+    ],
+    "mysql-test/t/implicit_commit.test": [
+      [
+        0,
+        771
       ],
       [
-        177477,
-        181747
-      ],
-      [
-        205913,
-        206586
+        12046,
+        12372
       ]
     ],
-    "storage/innobase/include/trx0trx.h": [
+    "mysql-test/r/implicit_commit.result": [
       [
-        47934,
-        48910
+        12074,
+        12183
       ]
     ],
-    "storage/innobase/row/row0vers.cc": [
-      [
-        52715,
-        56053
-      ]
-    ],
-    "storage/innobase/include/row0vers.h": [
+    "mysql-test/include/implicit_commit_helper.inc": [
       [
         0,
-        6922
-      ]
-    ],
-    "storage/innobase/include/row0vers.ic": [
-      [
-        0,
-        1525
-      ]
-    ],
-    "mysql-test/suite/innodb/t/innodb-semi-consistent.test": [
-      [
-        0,
-        7087
-      ]
-    ],
-    "mysql-test/suite/innodb/r/innodb-semi-consistent.result": [
-      [
-        0,
-        3799
-      ]
-    ],
-    "mysql-test/suite/innodb/t/innodb-semi-consistent-master.opt": [
-      [
-        0,
-        29
-      ]
-    ],
-    "mysql-test/t/partition_innodb_semi_consistent.test": [
-      [
-        0,
-        4265
-      ]
-    ],
-    "mysql-test/r/partition_innodb_semi_consistent.result": [
-      [
-        0,
-        3694
-      ]
-    ],
-    "mysql-test/t/partition_innodb_semi_consistent-master.opt": [
-      [
-        0,
-        29
-      ]
-    ],
-    "storage/innobase/handler/ha_innodb.cc": [
-      [
-        360733,
-        363256
+        123
       ]
     ]
   },
-  "open_question": "How does InnoDB restore the scan cursor when a provisional candidate is moved or deleted before the locking reread? XA restart fixture question from 0005 remains open."
+  "open_question": "Which other statements leave the marker after rollback, and which temporary-table operations do not? Prior row0sel.cc cursor [165506,169602) remains open."
 }

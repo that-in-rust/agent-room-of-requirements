@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 17:54:11Z
+- Updated: 2026-12-01 17:56:55Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1677,3 +1677,28 @@ Test analytics decisions against their actual fixture data and selector logic.
 
 #### Performance/Metrics:
 - 269 decisions (189 new, 80 inherited); at least six inherited strengthened; no merges claimed. Conservative independently passed floor 111 fresh plus five inherited. 1,499 whole text, 22 nontext, 204 partial / 1,045,448 frozen paths. 3/32 accepted, 29 open.
+
+### Session: 2026-12-01 17:56:55Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- excalidraw_crop_export_payload: independent entry PASS, pinned branch in browser - I-017. MCP graph had 7 files and no matching render/export symbol. From the pinned tree: staticSvgScene.ts:584-627 writes original data URL; :637-646 and :679-706 translate and mask. Ran that exact image switch arm in headless Chrome 158 using real Canvas/DOM, 8x4 synthetic red/blue PNG, no-frame adapters and known uncropped geometry. Cropped to right 4x4: all 16 rasterized pixels blue; serialized SVG still included the original full PNG data URL byte-for-byte. Transfer: share editable framing when desired; flatten and inspect a separate derivative when omitted content must be absent. Not whole-app export or a claim about all formats. Updated guide independently reread.
+- sail_shared_scan_lag: independent entry PASS, source + fixtures - I-009. Per-partition execute opens its numbered reader; tee.rs:173-199 permits an unopened reader to pin the backlog, skips finished readers; :317-338 accounts retained data outside finite pool, demotes a prior batch if spill enabled. Late/alternating fixtures: 32 retained incl 31 on disk vs no spill; no-temp fixture retains 4 MiB of payload with 1 MiB pool; :1513-1527 both collecting readers error for inadequate temp space. Transfer: a two-pass quality dashboard cannot budget memory from reserved bytes alone or count an unopened second branch as finished. Fixtures read, not run; no RSS estimate.
+- temporal_archive_targets: independent entry PASS, source + mocks - I-005. archival_queue_task_executor.go:96-109 skips archive when no targets or exits before scheduling deletion on archive error. Archiver runs requested providers independently then combines errors: archiver.go:152-179. Visibility record:232-257 may carry URI and history length, not events. archiver_test.go:94-111 has one provider succeeding in either direction. A support console displaying a closed recording and download link cannot assert playback works until its event/history artifact can be read. Mocks examined; no production service/Go test or backend readback.
+- snapshot_checks: passed - 32 maps, 1318 pinned source ranges, 346 headed-section references, frozen receipts, three accepted body hashes, whitespace and library checks passed.
+
+#### Implementation Progress:
+- Added five decisions: ownership of staged Iceberg manifests, late Kafka records in a join, PostgreSQL borrowed transaction ownership, one Node child-test boundary, and closing an OTel configuration watch. Excalidraw now contains an actual pixel-versus-artifact comparison; Node includes the observed shared-view boundary.
+
+#### Current Focus:
+Check exported bytes, shared scan retention, and independent archive targets.
+
+#### Next Steps:
+- A apache--iggy {'path': 'core/partitions/src/iggy_partition.rs', 'line': 2467, 'byte': 106142}; B postgres--postgres {'path': 'src/bin/psql/common.c', 'line': 1307, 'byte': 30674}; C lakehq--sail {'path': 'crates/sail-physical-plan/src/shared_cte.rs', 'line': 1, 'byte': 0}; D nodejs--node {'path': 'lib/internal/test_runner/runner.js', 'line': 397, 'byte': 12773}; E excalidraw--excalidraw {'path': 'packages/excalidraw/components/App.tsx', 'spans': [[215243, 223435]]}; F open-telemetry--opentelemetry-collector service/extensions/extensions_test.go bytes [0,3294) of 26714. A: continue Iggy/Metabase open areas. B: who owns transactions on a borrowed connection? C: which archive target must actually answer an event query? D: what failure fields survive crossing the test-process boundary? E: widen contiguous Excalidraw receipts after crop check. F: how is a closed watch distinguished from final provider shutdown?
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 274 written (194 genuinely new, 80 inherited); at least six inherited strengthened, no merges claimed. Independently passed floor 114 fresh plus five inherited. 1,529 fully read text files, 22 nontext inspected, 205 partial among 1,045,448 frozen paths. 3/32 guides accepted.

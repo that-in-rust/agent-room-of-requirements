@@ -18,7 +18,7 @@
     "blocked": 0
   },
   "next": {
-    "path": "crates/sail-physical-plan/src/shared_cte/blocking.rs",
+    "path": "crates/sail-physical-plan/src/shared_cte.rs",
     "line": 1,
     "byte": 0
   }

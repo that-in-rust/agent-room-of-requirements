@@ -1,0 +1,4 @@
+{"path":"sql/sql_parse.cc","mode":"100644","type":"blob","oid":"ea63ed114d1e3ebb9e984bf00bd8a2f44e9f06db","status":"partial","spans":[[172734,173772]],"note":"BEGIN dispatch and commit chaining."}
+{"path":"mysql-test/t/implicit_commit.test","mode":"100644","type":"blob","oid":"11195ca37aaf8d2cd6cb0825a7e4f3fab2df9042","status":"partial","spans":[[0,771],[12046,12372]],"note":"InnoDB marker, rollback probe and BEGIN input."}
+{"path":"mysql-test/r/implicit_commit.result","mode":"100644","type":"blob","oid":"a12f826caf7b952852045fd6d496fc5d7d86bc9b","status":"partial","spans":[[12074,12183]],"note":"Expected marker survives rollback after BEGIN."}
+{"path":"mysql-test/include/implicit_commit_helper.inc","mode":"100644","type":"blob","oid":"5e87b2db079db00713a77c0c193b9f9e7c754ab3","status":"read","spans":[[0,123]],"note":"Complete marker insert, candidate command, then probe."}

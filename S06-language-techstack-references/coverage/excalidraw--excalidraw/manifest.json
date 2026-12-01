@@ -33,13 +33,14 @@
     "0019.jsonl",
     "0020.jsonl",
     "0021.jsonl",
-    "0022.jsonl"
+    "0022.jsonl",
+    "0023.jsonl"
   ],
   "counts": {
-    "read": 119,
+    "read": 126,
     "nontext-inspected": 6,
     "partial": 3,
-    "pending": 1246,
+    "pending": 1239,
     "blocked": 0
   },
   "next": {
@@ -155,6 +156,10 @@
       "batch": "I-017: reversible per-placement image crop. Geometry and UI test read complete.",
       "graph": "11 indexed files / 1374 tracked paths; crop symbols and inbound trace absent. Verified actual dispatch and mutation in pinned source.",
       "limits": "No rendered export, asset erasure assertion, or upstream tests run."
+    },
+    {
+      "batch": "Next.js integration examples",
+      "limits": "Seven whole text blobs; no build, page navigation or asset load run."
     }
   ]
 }
