@@ -9,6 +9,8 @@
 
 ## Architecture and Guarantees
 
+This breadth pass is partial. The [coverage manifest and next read](coverage/metabase--metabase/manifest.json) distinguish inspected bytes from pending files.
+
 A result limit can change the query sent to a database, or it can bound what Metabase returns from that database. They are not interchangeable promises. The graph captures the SQL compiler slice of the query processor (six indexed files out of 24,440 paths), not the middleware registry: limit search and inbound trace did not find the result wrapper. The [preprocessing registry](https://github.com/metabase/metabase/blob/b052d762229aade7103963f2adb53fd3b105cb35/src/metabase/query_processor/preprocess.clj#L104-L113) and [postprocessor's actual reducer composition](https://github.com/metabase/metabase/blob/b052d762229aade7103963f2adb53fd3b105cb35/src/metabase/query_processor/postprocess.clj#L35-L66) establish two different places a limit can take effect.
 
 ### Journey: Cap a download without rewriting its question

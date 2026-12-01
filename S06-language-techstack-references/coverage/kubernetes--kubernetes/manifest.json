@@ -14,18 +14,18 @@
     "0001.jsonl"
   ],
   "counts": {
-    "read": 0,
+    "read": 3,
     "nontext-inspected": 0,
-    "partial": 3,
+    "partial": 0,
     "pending": 32098,
     "blocked": 0
   },
   "next": {
-    "path": "pkg/controller/ttlafterfinished/ttlafterfinished_controller.go",
+    "path": "pkg/controller/garbagecollector/operations.go",
     "spans": [
       [
         0,
-        4683
+        4150
       ]
     ]
   },

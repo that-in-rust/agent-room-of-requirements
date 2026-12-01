@@ -9,6 +9,8 @@
 
 ## Architecture and Guarantees
 
+This breadth pass is partial. The [coverage manifest and next read](coverage/LadybirdBrowser--ladybird/manifest.json) distinguish inspected bytes from pending files.
+
 Rendering a document involves both scheduling work and computing geometry. The sparse graph sees the DOM/layout slice (eight file nodes, C++ and Rust among them) of a 54,076-path tree. Its layout boundary is useful for I-001, but neither graph search nor inbound trace located frame dispatch. On the window path, [registration asks the page client for a frame and returns a handle](https://github.com/LadybirdBrowser/ladybird/blob/0c63934064ea5e321960e82692107c95ca7afc78/Libraries/LibWeb/HTML/Window.cpp#L2118-L2140); the rendering loop, not an individual layout box, decides when to run the callbacks.
 
 ### Journey: Cancel a later callback during an animation frame

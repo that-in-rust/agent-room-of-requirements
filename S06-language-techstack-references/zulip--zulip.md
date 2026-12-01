@@ -9,6 +9,8 @@
 
 ## Architecture and Guarantees
 
+This breadth pass is partial. The [coverage manifest and next read](coverage/zulip--zulip/manifest.json) distinguish inspected bytes from pending files.
+
 Zulip's read path joins channel policy and per-user state. Its scheduled-write path has another owner: a database row represents a future send, not a posted message. A [supervised management command](https://github.com/zulip/zulip/blob/4b6fbb1a8f14df85854bc734449951ff03289c18/zerver/management/commands/deliver_scheduled_messages.py#L22-L33) keeps attempting due work and sleeps to the next minute after an empty pass. Its decision to loop means *an attempt was made*, not *a message reached its readers*. The sparse graph sees views, models, library functions and tests (nine Python files against 9,046 paths); it did not resolve the scheduled delivery action. The command import and direct call establish the handoff.
 
 ### Journey: Edit a scheduled message at delivery time

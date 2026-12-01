@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 16:28:49Z
+- Updated: 2026-12-01 16:30:54Z
 - Current Phase: Green
 - Status: Reopened under the revised PRD. Earlier 32-file acceptance describes the first pass only; no reference is accepted against the deeper standard yet.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -975,3 +975,27 @@ Architecture sweep publication: 15 guides have an evidence-backed map/journey an
 
 #### Performance/Metrics:
 - 112 written; 32 new; four confirmed fresh independent entry passes at this checkpoint; 31 mapped, 0 fully accepted. Existing receipt denominator remains 1,045,448.
+
+### Session: 2026-12-01 16:30:54Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- all_maps_and_ids: passed - All 32 pinned guides have their own map and journey, 202 pinned ranges verified in those sections, plus 262 ranges in numbered entries. No missing or dangling fresh index rows. Existing library checker and staged whitespace pass.
+- D_reviews_lane_C: 5 entry PASS - Fineract I-008: disable both endpoint directions, not already-claimed operations. Debezium I-003: admission before charging is pressure control, not a hard ceiling. dbt I-002: count retry attempt outcomes separately from recoverable historical successes. Sail I-002: retained replay is not reexecution or durable recovery. Temporal I-002: request ID scopes to a run; another intent needs another ID. Reviewer read pinned callers, enforcing branches and contrary evidence; no upstream suite was run.
+- C_reviews_lane_B: 7 entry PASS - DuckDB I-008: font cache wakeup after a failed factory requires retry. ripgrep I-003/I-004: a full diagnostics pipe can block a producer; preview completion and validated EOF differ. Firefox I-002: ebook paragraph identity survives reflow, stale pixels do not. Kafka I-002: keep a durable cursor after records expire. PostgreSQL I-002: unchanged logical key does not mean unchanged physical row address. bytes I-002: do not skip an earlier segment when building checksum inputs. All verdicts entry-only, source or checked-in fixture read not run.
+
+#### Implementation Progress:
+- 113 written decisions: 80 inherited plus 33 genuinely new this run. The extra decision beyond one per repo is a separately checkable ripgrep pipe/EOF obligation; two old index-only names had no prior developed bodies. No merges credited. Navigation and stale handoff corrections are editorial repairs, not extra decisions.
+
+#### Current Focus:
+Architecture breadth milestone: 32/32 existing guides now have an evidence-backed orientation and at least one substantive journey. Further architectural depth, independent checks and exhaustive reading remain.
+
+#### Next Steps:
+- A hyperium--hyper {path: tests/server.rs, line: 1309, byte: 35361}; B tokio-rs--bytes {path: src/buf/chain.rs, line: 200, byte: 4797}; C temporalio--temporal {path: service/history/workflow/mutable_state_impl.go, line: 2809, byte: 108906}; D apache--flink {path: flink-runtime/src/main/java/org/apache/flink/streaming/runtime/operators/windowing/MergingWindowSet.java, line: 1, byte: 0}; E kubernetes--kubernetes {path: pkg/controller/garbagecollector/operations.go, spans: [[0, 4150]]}; F open-telemetry--opentelemetry-collector internal/fanoutconsumer/traces_test.go bytes [0,2903) of 7141.. Complete remaining cross-reviews, repair any RETURN items, widen sparse subsystem-only orientations, resume uncovered file ranges and second journeys. No repository has a complete census yet.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 113 written; 33 new; 16 explicit fresh non-author entry passes logged so far (E:4, D:5, C:7), 0 whole-guide acceptances. 273 complete text, 10 nontext-inspected, 82 partial; 1,045,448 pinned entries total.

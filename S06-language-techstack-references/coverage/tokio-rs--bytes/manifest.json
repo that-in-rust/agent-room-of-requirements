@@ -1,0 +1,30 @@
+{
+  "repo": "tokio-rs/bytes",
+  "origin": "https://github.com/tokio-rs/bytes.git",
+  "sha": "67edc2b999d669eb4f471aff576e213dbcb58871",
+  "denominator": 47,
+  "tree": "ignore-repos/.s06-trees/tokio-rs--bytes/67edc2b999d669eb4f471aff576e213dbcb58871/tree.nul",
+  "tree_relative_to": "workspace root",
+  "inventory_method": "Byte-identical to recursive NUL Git tree of detached pin",
+  "owner": "B",
+  "review_lane": "C",
+  "status": "partial",
+  "license": "MIT at root; this ledger is partial.",
+  "missing_receipts": "pending",
+  "shards": [
+    "0001.jsonl"
+  ],
+  "counts": {
+    "read": 1,
+    "nontext-inspected": 0,
+    "partial": 4,
+    "pending": 42,
+    "blocked": 0
+  },
+  "cursor": {
+    "path": "src/buf/chain.rs",
+    "line": 200,
+    "byte": 4797
+  },
+  "spans_unit": "zero-based half-open byte offsets within the pinned blob"
+}

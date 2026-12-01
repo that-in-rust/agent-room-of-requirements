@@ -9,6 +9,8 @@
 
 ## Architecture and Guarantees
 
+This breadth pass is partial. The [coverage manifest and next read](coverage/hyperium--hyper/manifest.json) distinguish inspected bytes from pending files.
+
 Hyper serves an HTTP/1 connection through a future driven by its caller. The dispatcher coordinates the service and protocol; the connection state machine decides whether another exchange can start. The accept loop is outside both. The sparse graph maps client, body, server and protocol (eight file nodes against 141 paths). It distinguishes the dispatcher and connection methods both named disable_keep_alive, but reports no callers for the qualified dispatcher method; the [server API](https://github.com/hyperium/hyper/blob/aae34e972239d1c960a1f746bdca5eaf1bb5f0ec/src/server/conn/http1.rs#L129-L141) supplies that call directly.
 
 ### Journey: Retire an HTTP/1 server connection

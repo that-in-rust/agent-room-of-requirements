@@ -1,4 +1,25 @@
-# Copy small long-lived fields
+# bytes: Buffer ownership and segmented reads
+
+| When I need to... | Decision | What changes the choice |
+| --- | --- | --- |
+| Retain a short field beyond parsing | [I-001](#i-001-copy-small-long-lived-fields) | Share when another long-lived reader already retains the large frame. |
+| Extract a prefix from segmented input | [I-002](#i-002-coalesce-only-when-the-consumer-requires-contiguity) | A vectored consumer can take an ordered prefix without coalescing. |
+
+## Architecture and Guarantees
+
+This library separates a cursor contract (Buf) from storage (Bytes and BytesMut) and adapters such as Chain and Take. A caller can request a contiguous result without knowing the layout, but cannot infer the cost from the method name. The refreshed graph represents 22 files of 47 frozen paths, including the buf modules absent from the earlier four-file graph. It finds distinct implementations of copy_to_bytes but no outbound edges from Chain's override. The dispatch below is verified in source; the chain integration fixture was read from the pin outside the working tree.
+
+### Journey: Extract a frame prefix that straddles two input buffers
+
+The [consumer fixture](https://github.com/tokio-rs/bytes/blob/67edc2b999d669eb4f471aff576e213dbcb58871/tests/test_chain.rs#L287-L306) chains two Bytes values containing ab and cd, then requests lengths 1, 2 and 1. For the first byte the [adapter](https://github.com/tokio-rs/bytes/blob/67edc2b999d669eb4f471aff576e213dbcb58871/src/buf/chain.rs#L181-L196) delegates to the left buffer; for the last byte the left is exhausted and it delegates right. [Bytes implements that request by splitting](https://github.com/tokio-rs/bytes/blob/67edc2b999d669eb4f471aff576e213dbcb58871/src/bytes.rs#L711-L713). The test expects the first and last results to point into their respective inputs. For the middle request neither input alone contains bc. The adapter checks enough right-hand bytes remain *before consuming the left*, allocates a destination for the requested length, consumes the left and only the required right prefix, then freezes the result. The test checks bc's contents; the allocation claim comes from the implementation, not a timing result.
+
+## I-002: Coalesce only when the consumer requires contiguity
+
+A logical frame can span allocations. When a downstream decoder requires one contiguous Bytes, assemble that prefix, not the whole connection buffer. Check remaining length before calling if an incomplete frame means "wait for input": the [trait contract panics on over-read](https://github.com/tokio-rs/bytes/blob/67edc2b999d669eb4f471aff576e213dbcb58871/src/buf/buf_impl.rs#L2361-L2376). Delegating within a segment is not a universal no-copy guarantee either; the default implementation allocates, and a [Take adapter](https://github.com/tokio-rs/bytes/blob/67edc2b999d669eb4f471aff576e213dbcb58871/src/buf/take.rs#L151-L157) delegates only within its remaining budget.
+
+If a writer can consume slices, keep the segments. There is still an ordering obligation: [Chain offers right-hand slices only after the offered left slices cover all remaining left bytes](https://github.com/tokio-rs/bytes/blob/67edc2b999d669eb4f471aff576e213dbcb58871/src/buf/chain.rs#L165-L178). Spare descriptor slots alone do not establish that. The [nested partial-buffer case](https://github.com/tokio-rs/bytes/blob/67edc2b999d669eb4f471aff576e213dbcb58871/tests/test_chain.rs#L243-L263) expects only abc from logical abcdef when the middle buffer has exposed c but not d. Offering ef next would silently reorder the frame. Advance by bytes actually consumed and ask again. This avoids a compulsory contiguous allocation at the cost of handling partial progress; no socket, allocation benchmark or new suite ran here.
+
+## I-001: Copy small long-lived fields
 
 Borrow a field while parsing a frame. If it must outlive the parser, share a slice when the frame already has other long-lived readers; **copy the field at cache admission when it would otherwise be the last handle keeping a much larger frame alive**. The deciding variable is the lifetime of the backing allocation after all *other* handles disappear, not the slice length by itself. Scope: [bytes 1.12.2, Rust 2021, MIT](https://github.com/tokio-rs/bytes/blob/67edc2b999d669eb4f471aff576e213dbcb58871/Cargo.toml#L3-L11), nonempty slices of owned storage.
 
