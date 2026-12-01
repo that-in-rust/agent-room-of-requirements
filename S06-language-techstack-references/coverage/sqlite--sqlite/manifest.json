@@ -21,11 +21,11 @@
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 24,
+    "read": 25,
     "nontext-inspected": 2,
-    "partial": 6,
+    "partial": 5,
     "pending": 2296,
     "blocked": 0
   },
-  "next": "test/index6.test bytes [2889,8000) of 20456."
+  "next": "test/trigger1.test bytes [0,6000) of 24442; [19513,20542) already read."
 }

@@ -17,19 +17,16 @@
     "0003.jsonl",
     "0004.jsonl",
     "0005.jsonl",
-    "0006.jsonl"
+    "0006.jsonl",
+    "0007.jsonl"
   ],
   "counts": {
-    "read": 45,
+    "read": 47,
     "nontext-inspected": 0,
     "partial": 0,
-    "pending": 2,
+    "pending": 0,
     "blocked": 0
   },
-  "cursor": {
-    "path": "src/bytes_mut.rs",
-    "line": 1,
-    "byte": 0
-  },
+  "cursor": null,
   "spans_unit": "zero-based half-open byte offsets within the pinned blob"
 }

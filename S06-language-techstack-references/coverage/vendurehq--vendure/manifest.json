@@ -12,14 +12,14 @@
   "missing_receipt": "pending",
   "license": "Root LICENSE.md lines 1-8: GPLv3 Community Edition by default, commercial terms under a valid VCL agreement.",
   "cursor": {
-    "path": "packages/core/src/job-queue/job-queue.ts",
-    "line": 61,
-    "byte": 1837
+    "path": "packages/core/src/job-queue/in-memory-job-queue-strategy.ts",
+    "line": 1,
+    "byte": 0
   },
   "totals": {
-    "read": 25,
-    "partial": 4,
-    "pending": 5924,
+    "read": 41,
+    "partial": 3,
+    "pending": 5909,
     "nontext-inspected": 0,
     "blocked": 0
   }

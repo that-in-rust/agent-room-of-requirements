@@ -14,21 +14,22 @@
   "spans_unit": "zero-based half-open blob bytes",
   "shards": [
     "0001.jsonl",
-    "0002.jsonl"
+    "0002.jsonl",
+    "0003.jsonl"
   ],
   "counts": {
-    "read": 7,
+    "read": 9,
     "nontext-inspected": 0,
-    "partial": 2,
-    "pending": 25312,
+    "partial": 3,
+    "pending": 25309,
     "blocked": 0
   },
   "next": {
-    "path": "pkg/services/ngalert/schedule/recording_rule.go",
+    "path": "pkg/services/provisioning/dashboards/file_reader_test.go",
     "spans": [
       [
-        15804,
-        17401
+        30164,
+        32540
       ]
     ]
   },
@@ -54,5 +55,12 @@
         ]
       ]
     }
-  }
+  },
+  "depth_checkpoints": [
+    {
+      "batch": "Classic dashboard provisioning",
+      "graph": "Provisioner and saveDashboard not resolved in scheduler-scoped graph. Read pinned file reader, caller and tests.",
+      "limits": "Dispatch evidence only; no database operations tested."
+    }
+  ]
 }

@@ -23,21 +23,22 @@
     "0009.jsonl",
     "0010.jsonl",
     "0011.jsonl",
-    "0012.jsonl"
+    "0012.jsonl",
+    "0013.jsonl"
   ],
   "counts": {
-    "read": 68,
+    "read": 70,
     "nontext-inspected": 6,
     "partial": 1,
-    "pending": 1299,
+    "pending": 1297,
     "blocked": 0
   },
   "next": {
     "path": "packages/excalidraw/components/App.tsx",
     "spans": [
       [
-        113189,
-        121381
+        121723,
+        129915
       ]
     ]
   },
@@ -88,6 +89,10 @@
       "batch": "Keyboard command dispatch",
       "graph": "No ActionManager.handleKeyDown trace in sparse index; two callers verified in App.tsx.",
       "limits": "Read clear-canvas happy path and competing-match/locked-transition source branches; no UI run."
+    },
+    {
+      "batch": "Finish live input on mode change",
+      "graph": "Sparse graph lacks terminateActiveInteraction; caller and tests read directly."
     }
   ]
 }

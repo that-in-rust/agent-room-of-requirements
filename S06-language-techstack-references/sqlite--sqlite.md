@@ -89,6 +89,8 @@ The [generated-column fixture](https://github.com/sqlite/sqlite/blob/acfc08509d1
 
 The asymmetry determines the optimization: an extra index rewrite costs work; omitting a required one can silently change a later query's answer. For a small set of materialized views or opaque predicate functions, refresh conservatively. Skip work only when the dependency model covers both the projected value and whether the row belongs at all.
 
+**Why not validate the optimization by counting entries?** The [equal-cardinality control](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/test/index6.test#L659-L670) gives an index one missing entry and one surplus entry. The counts cancel, yet the check still reports the missing row. Compare the identities on both sides of a membership change, not just the net index size.
+
 ## I-009: Check the Representation Before Reusing an Index Value
 
 A matching expression tree is not enough to make a stored value interchangeable with its source expression. Suppose an index includes a virtual TEXT column generated from `a+0`. For input integers 9 and 10, lexical maximum is "9"; numeric maximum is 10. A planner that merely recognizes `a+0` can choose an index that changes the answer to an aggregate, even though both rows and both index entries are present.

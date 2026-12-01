@@ -11,15 +11,16 @@
   "status": "partial",
   "shards": [
     "0001.jsonl",
-    "0002.jsonl"
+    "0002.jsonl",
+    "0003.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 11,
+    "read": 18,
     "nontext-inspected": 0,
     "partial": 1,
-    "pending": 2974,
+    "pending": 2967,
     "blocked": 0
   },
-  "next": "exporter/exporterhelper/internal/base_exporter_test.go bytes [0,4096); inspect metadata partition and context behavior."
+  "next": "service/internal/graph/graph.go bytes [0,6000) of 29866; [11647,13894) already read."
 }
