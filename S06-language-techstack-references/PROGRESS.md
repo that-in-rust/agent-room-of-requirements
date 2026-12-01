@@ -2,8 +2,8 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 15:07:12Z
-- Current Phase: Goal/SOP GREEN; reference expansion RED baseline
+- Updated: 2026-12-01 15:16:54Z
+- Current Phase: Red
 - Status: Reopened under the revised PRD. Earlier 32-file acceptance describes the first pass only; no reference is accepted against the deeper standard yet.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
 
@@ -680,3 +680,26 @@ All rows below are **queued, unassigned**, with no worker active. Pins and start
 - **Capability boundary:** The child-session tool exposes GPT-6.2 Astra (Preview) for separate-VM sessions, subject to availability, but no High-reasoning selector. The shared-VM workflow interface has no explicit Astra option. Do not label a proposed or actual run “Astra High” without verified support; no substitute mode has been authorized.
 - **Execution:** No orchestration script written, workflow started or agent launched. All 32 references remain queued and unassigned under the deeper standard.
 - **Resume:** Confirm an available same-VM agent mode and approve the dispatch-only script before executing the pilot proposal. This publication request is not approval of that proposal.
+
+### Session: 2026-12-01 15:16:54Z
+
+#### Current Phase: Red
+
+#### Tests Written:
+- four_lanes_without_gate: failed - GOAL requires two agents and Zed/DuckDB acceptance before the other 30.
+- every_pinned_file_accounted: failed - Selected subsystem coverage has no pinned-tree denominator or per-file read receipt.
+
+#### Implementation Progress:
+- Read the active documents and both required skills; no researchers dispatched.
+
+#### Current Focus:
+Align the PRD, goal/SOP, scope and guide template with the requested launch contract.
+
+#### Next Steps:
+- Replace the two-agent gate, specify full-file reading and verify a paste-ready goal against the canonical queue.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- Deeper pass: queued 32, researching 0, partial 0, blocked 0, reviewed 0.
