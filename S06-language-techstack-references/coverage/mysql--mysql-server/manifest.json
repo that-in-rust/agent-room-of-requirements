@@ -16,42 +16,50 @@
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 2,
+    "read": 3,
     "nontext-inspected": 0,
-    "partial": 11,
+    "partial": 10,
     "pending": 61057,
     "blocked": 0
   },
-  "next": "storage/innobase/trx/trx0roll.cc bytes [15610,19706) of 37997.",
+  "next": "storage/innobase/trx/trx0roll.cc bytes [19706,23802) of 37997.",
   "latest_batch": {
+    "storage/innobase/trx/trx0roll.cc": [
+      [
+        15610,
+        19706
+      ]
+    ],
     "sql/item_gtid_func.cc": [
       [
-        1763,
-        4746
+        0,
+        1763
+      ],
+      [
+        4746,
+        7112
       ]
     ],
     "sql/rpl_gtid_state.cc": [
       [
-        10248,
-        15023
+        7083,
+        8868
+      ],
+      [
+        31370,
+        33301
+      ],
+      [
+        33749,
+        34210
       ]
     ],
     "mysql-test/suite/rpl_gtid/t/rpl_wait_for_executed_gtid_set.test": [
       [
-        0,
-        7440
-      ],
-      [
-        23361,
-        24887
-      ]
-    ],
-    "mysql-test/suite/rpl_gtid/r/rpl_wait_for_executed_gtid_set.result": [
-      [
-        24320,
-        25740
+        13295,
+        14788
       ]
     ]
   },
-  "open_question": "Which commit-side publication wakes a source waiter, and when is that publication visible relative to a reader's existing read view?"
+  "open_question": "When the replica session already has an InnoDB read view, what does a successful executed-set wait change about that view?"
 }

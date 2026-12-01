@@ -12,19 +12,20 @@
   "license": "PostgreSQL license at root; no separate third-party audit.",
   "missing_receipts": "pending",
   "shards": [
-    "0001.jsonl"
+    "0001.jsonl",
+    "0002.jsonl"
   ],
   "counts": {
-    "read": 0,
+    "read": 2,
     "nontext-inspected": 0,
-    "partial": 3,
-    "pending": 7762,
+    "partial": 7,
+    "pending": 7756,
     "blocked": 0
   },
   "cursor": {
-    "path": "src/backend/executor/execIndexing.c",
-    "line": 1111,
-    "byte": 36965
+    "path": "src/interfaces/libpq/fe-exec.c",
+    "line": 2833,
+    "byte": 74654
   },
   "spans_unit": "zero-based half-open byte offsets within the pinned blob"
 }

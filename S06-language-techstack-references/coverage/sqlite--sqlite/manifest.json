@@ -20,36 +20,43 @@
     "0008.jsonl",
     "0009.jsonl",
     "0010.jsonl",
-    "0011.jsonl"
+    "0011.jsonl",
+    "0012.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 28,
+    "read": 30,
     "nontext-inspected": 2,
     "partial": 8,
-    "pending": 2290,
+    "pending": 2288,
     "blocked": 0
   },
-  "next": "src/trigger.c bytes [16015,20111) of 56935 (previous census cursor retained).",
+  "next": "src/trigger.c bytes [20111,24207) of 56935.",
   "latest_batch": {
-    "src/complete.c": [
+    "ext/misc/uint.c": [
       [
         0,
-        12269
+        2550
       ]
     ],
-    "test/complete_sql.sql": [
+    "manifest.uuid": [
       [
         0,
-        3642
+        65
       ]
     ],
     "src/shell.c.in": [
       [
-        44283,
-        45403
+        183946,
+        184780
+      ]
+    ],
+    "src/trigger.c": [
+      [
+        16015,
+        20111
       ]
     ]
   },
-  "open_question": "When a lookup fails after reattaching a database, which schema reparse binds or rejects a surviving TEMP trigger?"
+  "open_question": "Which schema reload binds a surviving TEMP trigger after replacing its attachment?"
 }

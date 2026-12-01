@@ -10,14 +10,14 @@
   "license": "Apache-2.0 (LICENSE_SOURCE); check individual notices",
   "status": "partial",
   "counts": {
-    "read": 42,
+    "read": 44,
     "nontext-inspected": 0,
     "partial": 3,
-    "pending": 9260,
+    "pending": 9258,
     "blocked": 0
   },
   "next": {
-    "path": "integration-tests/src/test/java/org/apache/fineract/integrationtests/savings/StandingInstructionMonthEndRecurrenceTest.java",
+    "path": "fineract-account-transfer/src/main/java/org/apache/fineract/portfolio/account/service/StandingInstructionHistoryReadServiceImpl.java",
     "line": 1,
     "byte": 0
   },

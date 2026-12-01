@@ -1,0 +1,1 @@
+{"path":"core/src/test/java/org/apache/iceberg/TestTableUpdatePartitionSpec.java","mode":"100644","type":"blob","oid":"e23bcce0f3e9ee79e1331cf5650c924ba296952f","status":"read","spans":[[0,10216]],"note":"Complete table-level evolutions: empty current spec versus allocation high water, rename/re-add, non-default spec publication and no-op metadata version. Test read only."}

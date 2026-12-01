@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 17:04:29Z
+- Updated: 2026-12-01 17:07:03Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1244,3 +1244,27 @@ When partially successful jobs fail, determine which effect has committed and wh
 
 #### Performance/Metrics:
 - 186 written; 106 new vs 80 inherited; at least six established entries strengthened; no merged IDs claimed. 62 distinct fresh decisions independently checked plus two inherited. 757 complete text, 12 nontext, 137 partial among 1,045,448 pinned paths. Two accepted guides, 30 open.
+
+### Session: 2026-12-01 17:07:03Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- sqlite_sort_identity: independent entry PASS - I-013: rack07 and rack7 may name distinct physical assets that should appear next to each other on a picker. Pinned UINT extension skips leading zeroes for digit runs, compares significant lengths then bytes. On the pinned CLI a binary-key table sorted rack07/rack7/rack12 with an explicit binary tiebreak; COUNT(DISTINCT x)=3, COUNT(DISTINCT x COLLATE uint)=2. Verified ext/misc/uint.c:49-78,84-92. Use numeric grouping for identity only if padding is genuinely insignificant. This is a direct local SQL test.
+- postgres_copy_result: independent entry PASS, source only - I-003: a ledger importer archiving a file at the last successful client send can mark rejected rows as loaded. Verified libpq fe-exec.c:2734-2756 buffers COPY data; copy.c:684-698 propagates read failure, 725-742 requires final command status; copy.c:369-396 checks a local producer exit only after SendQuery. Database regression expectations copy2.out:162-175 distinguish bad input from a clean read. Publishing outside an explicit transaction must wait for commit. A failing producer after emitting valid rows does not prove server rollback. No live PostgreSQL result at this checkpoint; pinned build in progress outside workspace.
+- staged_integrity: passed - 111 fresh IDs reachable, 32 guides mapped, 728 pinned journey ranges and 337 headed-entry ranges. Library, receipt pins, object sizes, path identities and full spans checked; both accepted guide hashes unchanged.
+
+#### Implementation Progress:
+- Five independent decisions were added: Kafka handoff checkpoints, PostgreSQL COPY result handling, Spring cleanup responsibility after interceptor setup, SQLite presentation order vs key identity and Zed recovery of dirty text vs its storage baseline. Strengthening older sections and source receipts did not earn additional IDs.
+
+#### Current Focus:
+Separate client-side progress from durable server acknowledgement; distinguish human sorting from record equality.
+
+#### Next Steps:
+- A metabase--metabase {'path': 'src/metabase/notification/send.clj', 'line': 136, 'byte': 6731}; B postgres--postgres {'path': 'src/interfaces/libpq/fe-exec.c', 'line': 2833, 'byte': 74654}; C lakehq--sail {'path': 'crates/sail-plan/src/resolver/query/cte.rs', 'line': 1, 'byte': 0}; D vendurehq--vendure {'path': 'packages/core/src/config/catalog/default-stock-location-strategy.spec.ts', 'line': 193, 'byte': 8585}; E discourse--discourse {'path': 'spec/lib/topic_publisher_spec.rb', 'spans': [[0, 2338]]}; F mysql--mysql-server storage/innobase/trx/trx0roll.cc bytes [19706,23802) of 37997. Validate PostgreSQL COPY against a throwaway local-only instance when its build is ready. Resume repo-specific manifests for current lane cursor.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 191 written; 111 genuinely new; at least six established decisions strengthened; no merges claimed. 64 distinct fresh entries independently checked plus two inherited. 781 fully read text files, 12 nontext inspected, 149 partial of 1,045,448 paths. 2/32 whole guides accepted.

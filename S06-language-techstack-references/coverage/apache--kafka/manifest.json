@@ -12,19 +12,20 @@
   "license": "Apache-2.0 at root; individual notices not audited.",
   "missing_receipts": "pending",
   "shards": [
-    "0001.jsonl"
+    "0001.jsonl",
+    "0002.jsonl"
   ],
   "counts": {
-    "read": 0,
+    "read": 3,
     "nontext-inspected": 0,
-    "partial": 2,
-    "pending": 7684,
+    "partial": 7,
+    "pending": 7676,
     "blocked": 0
   },
   "cursor": {
-    "path": "storage/src/main/java/org/apache/kafka/storage/internals/log/Cleaner.java",
-    "line": 467,
-    "byte": 23450
+    "path": "clients/src/main/java/org/apache/kafka/clients/consumer/internals/ConsumerCoordinator.java",
+    "line": 869,
+    "byte": 44627
   },
   "spans_unit": "zero-based half-open byte offsets within the pinned blob"
 }

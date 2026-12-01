@@ -48,6 +48,8 @@ The [reader](https://github.com/torvalds/linux/blob/19cc08c1a6a650f8e54c0461ff19
 
 A single worker draining a completion ring can use the ordinary mode to avoid one syscall per completion. A pool handing out individual permits needs semaphore mode, but even that doesn't identify which job finished or promise fair assignment. Keep records in a queue when order, identity or replay matters; a counter can wake its consumer, not replace its contents.
 
+A concrete producer is [io_uring's completion-ring flush](https://github.com/torvalds/linux/blob/19cc08c1a6a650f8e54c0461ff198be6448f425d/io_uring/io_uring.c#L531-L539). When an eventfd is registered, the flush asks for a CQE notification. [The notifier compares the cached tail to the last notified tail](https://github.com/torvalds/linux/blob/19cc08c1a6a650f8e54c0461ff198be6448f425d/io_uring/eventfd.c#L100-L118) and skips an unchanged tail. Advancing it by several completions can still produce only one signal. Here a reader must drain the completion queue itself; interpreting an eventfd value of one as exactly one completion can strand work until another wakeup.
+
 ## I-001: Bind cleanup to the lifetime that owns it
 
 **Decision.** In a Linux driver probe, attach resources that should live exactly as long as the binding to the device's managed-resource list. Return the actual error at each required step. Do not build a second unwind ladder for the same allocations. Do explicitly undo resources that are not yet managed, and handle capability changes or hardware writes as separate effects. The invariant is one release per successful acquisition, even when probe stops halfway.

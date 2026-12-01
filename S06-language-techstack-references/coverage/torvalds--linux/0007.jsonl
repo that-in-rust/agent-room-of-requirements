@@ -1,0 +1,2 @@
+{"path":"io_uring/eventfd.c","mode":"100644","type":"blob","oid":"63fe6e5d79bad05946fc221e68f720a289436134","status":"read","spans":[[0,4264]],"note":"Complete io_uring eventfd registration, tail snapshot, change gating, deferred signalling and reference management."}
+{"path":"io_uring/io_uring.c","mode":"100644","type":"blob","oid":"d8491f86e48082ea342c343465c56f15f3ca0333","status":"partial","spans":[[15096,15675]],"note":"Completion-ring flush requests eventfd signalling when registered."}

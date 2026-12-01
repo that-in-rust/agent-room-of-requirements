@@ -13,21 +13,22 @@
   "shards": [
     "0001.jsonl",
     "0002.jsonl",
-    "0003.jsonl"
+    "0003.jsonl",
+    "0004.jsonl"
   ],
   "counts": {
-    "read": 6,
+    "read": 9,
     "nontext-inspected": 0,
-    "partial": 0,
-    "pending": 11460,
+    "partial": 1,
+    "pending": 11456,
     "blocked": 0
   },
   "next": {
-    "path": "spring-tx/src/main/java/org/springframework/transaction/event/TransactionalEventListenerFactory.java",
+    "path": "spring-webmvc/src/main/java/org/springframework/web/servlet/DispatcherServlet.java",
     "spans": [
       [
-        0,
-        1278
+        45057,
+        53249
       ]
     ]
   },
@@ -45,6 +46,11 @@
       "batch": "Read programmatic adapter against annotation fallback for I-002; no new decision.",
       "graph": "Continued pinned adapter comparison where sparse graph omits dispatch.",
       "limits": "Registration failure does not itself imply immediate invocation; no runtime or reactive tests executed."
+    },
+    {
+      "batch": "I-003: MVC request interceptor ownership across veto, throw and async handoff.",
+      "graph": "Frozen tree 11466 paths; sparse graph 12 File nodes, no doDispatch, HandlerExecutionChain or applyPreHandle hits. Read pinned source instead.",
+      "limits": "Mock tests read, not executed; no claim of database rollback, real servlet timing or guaranteed redispatch."
     }
   ]
 }

@@ -14,6 +14,7 @@
 | Update a row after a mutating callback | [I-010](#i-010-reload-only-fields-the-statement-does-not-own): preserve assigned results and refresh untouched fields | A side-effect-free hook that cannot change the row needs no reload. |
 | Instrument writes from one connection without changing every writer | [I-011](#i-011-scope-the-trigger-to-its-owner): use a connection-local trigger | A rule that every writer must follow cannot depend on a TEMP trigger installed by one connection. |
 | Extract one SQL statement from an editor buffer | [I-012](#journey-find-the-first-complete-sql-statement): recognize a boundary before parsing | Prepare the statement when you need a syntax or schema verdict, not just its extent. |
+| Sort labels with long embedded numbers | [I-013](#journey-sort-numbered-labels-without-changing-their-identity): apply numeric-run collation to display order | Keep binary identity when zero padding distinguishes two keys. |
 
 ## Architecture and Guarantees
 
@@ -132,6 +133,14 @@ The [recognizer](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72
 The [CLI fixture](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/test/complete_sql.sql#L134-L152) preserves the semicolons in a default and comment, and extracts a whole two-step trigger without the following command. These are expected strings, not a claim that the resulting schema or statements were executed. The scoped graph missed the recognizer; the caller and state transitions above come from pinned source.
 
 **Independent CLI check (coordinator, exact pin).** Given `SELECT FROM; SELECT 7;`, the CLI extracted `SELECT FROM;` as the first complete statement. Preparing that prefix for execution failed with a syntax error at `FROM`. Its extent was correct; its SQL was not. The unmodified `test/complete_sql.sql` reported 23 tests and 0 errors, but its preliminary `.mode -reset test` emitted `unknown mode` on this CLI. That is not a clean fixture run. Run separately after `.mode line --limits off`, verbatim cases 420, 430 and 440 exited 0: `3 tests run with 0 errors`.
+
+### Journey: Sort numbered labels without changing their identity
+
+**I-013: Choose numeric display order independently of key equality.** A parts catalog wants `part12` after `part9` but may still sell both `part12` and `part00012`. The [shell registers the extension](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/shell.c.in#L5584-L5595); the [extension registers its UTF-8 comparator](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/ext/misc/uint.c#L84-L92) with SQLite. Where both inputs have digit runs, [the comparison](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/ext/misc/uint.c#L49-L78) skips leading zeros, compares the remaining run lengths, then compares equal-length runs bytewise. It does not parse a machine integer, so a long identifier does not overflow. Signs and punctuation are ordinary characters, not parts of a signed or fractional number.
+
+**Checked on the pinned CLI**, matching `sqlite_source_id()` to the pin's [manifest](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/manifest.uuid#L1-L1). Equality of `part00012` and `part12` was 1 under UINT and 0 under BINARY. A 21-digit string of nines sorted below a 22-digit power of ten under UINT; `'-10' < '-2'` was false. In a fresh in-memory table with `k TEXT COLLATE uint UNIQUE`, inserting the padded label and then inserting the unpadded label with `OR IGNORE` yielded `changes() = 0` and a count of 1. This was a direct SQL check, not an upstream suite run. The sparse graph missed the comparator; registration and comparison are from source.
+
+For presentation, apply the collation in `ORDER BY` and use a binary tie-breaker when equal magnitudes need stable ordering. Put it on a unique key only if different padding really denotes the same entity. If amounts can be negative or fractional, use an amount representation instead of this embedded unsigned-run comparator.
 
 ## Coverage and Handoff
 
