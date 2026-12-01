@@ -13,6 +13,7 @@
 | Show matching files first and counts later | [I-009](#i-009-treat-matching-paths-as-candidates-for-counts) | When membership and counts must agree, derive both from one count pass under one binary policy. |
 | Stream workspace results or export them in order | [I-010](#i-010-choose-result-order-before-promising-streaming-output) | For live feedback, allow unordered arrivals; for ordered exports, accept the chosen sort's costs. |
 | Limit an editor preview by hits or by source extent | [I-011](#i-011-choose-between-a-match-limit-and-an-input-prefix) | For complete absence, search the whole input; for a bounded preview, label the prefix and count display rows separately. |
+| Feed paths to a picker without splitting a filename | [I-012](#i-012-frame-a-path-list-separately-from-search-output) | For paths only, parse NUL-delimited bytes; for match records use structured fields. |
 
 ## Architecture and Guarantees
 
@@ -95,6 +96,16 @@ An unsaved editor buffer takes a different path. On this pin, [search_slice](htt
 For an embedded results panel, a full row budget is a successful early stop, not a read error. The [sink contract](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/searcher/src/sink.rs#L109-L127) distinguishes returning false from returning an error. The [reader loop](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/searcher/src/searcher/glue.rs#L38-L50) breaks and calls finish on the former, but propagates errors before finish. Track the reason you stopped: receiving a finish callback does not prove that you searched to EOF.
 
 **Independent runtime check.** At `3e85c6c`, the coordinator ran `cargo +1.96.0 test --locked --offline -p ripgrep --test integration -- max_bytes::`; all four upstream cases passed. A separate Rust executable linked the pinned `grep_searcher` and `grep_regex` crates and searched for `needle` in `b"abc\nneedle\n"` with `max_bytes(Some(4))`. The reader found **0** hits; the direct slice over the original buffer found **1**; the direct slice over just the first four bytes found **0**. An editor that promises the same prefix preview for saved and unsaved text therefore needs to clip its direct slice. The inverted-search context fixture above was inspected, not run in this check.
+
+## I-012: Frame a path list separately from search output
+
+### Journey: Populate a file picker without splitting a filename
+
+A Unix filename can contain a newline. If a picker splits ordinary redirected `rg --files` output into lines, a single path can turn into two plausible but nonexistent entries. For a machine-readable inventory, pipe `rg --no-config --color never --files --null` directly to the picker, split on NUL, and retain each path as bytes. Render a separate label for display. This chooses a framing and output policy; it does not disable ignore rules or assert that a listed file has any matching content.
+
+The [listing caller](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/core/main.rs#L243-L269) walks candidate paths and gives each to a path printer without running the matcher. Even the [parallel listing path](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/core/main.rs#L292-L306) uses one printing thread. That prevents writers from interleaving, but does nothing to distinguish an embedded newline from a separator. The [CLI builder](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/core/flags/hiargs.rs#L558-L574) chooses newline by default, accepts a path terminator, and enables display escaping for terminal stdout. The [printer](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/printer/src/path.rs#L153-L173) applies separator and display transforms, writes the label, then writes the terminator. A terminal transcript is therefore a poor substitute for the original byte stream: the [escape test](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/printer/src/util.rs#L661-L679) keeps the raw bytes but changes how control characters appear on screen.
+
+The [paired CLI fixtures](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/tests/feature.rs#L232-L246) illustrate the flip: listing emits `path<NUL>`, whereas count emits `path<NUL>2<LF>`. NUL terminates the *path*, not every kind of result. Use the path-only stream when the picker needs identities; for locations, matched text or several fields per result, use the tagged JSON records in I-002. Fixture expectations inspected, not run here; raw path round-tripping is not a cross-platform guarantee.
 
 ## I-001: Choose the search reader before the optimization
 

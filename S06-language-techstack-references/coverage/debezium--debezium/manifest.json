@@ -11,14 +11,14 @@
   "license": "Apache-2.0; consult LICENSE-3rd-PARTIES.txt for bundled components",
   "status": "partial",
   "counts": {
-    "read": 25,
+    "read": 39,
     "nontext-inspected": 0,
-    "partial": 4,
-    "pending": 4951,
+    "partial": 5,
+    "pending": 4936,
     "blocked": 0
   },
   "next": {
-    "path": "debezium-storage/debezium-storage-chronicle-queue/pom.xml",
+    "path": "debezium-connector-postgres/src/main/java/io/debezium/connector/postgresql/PostgresOffsetContext.java",
     "line": 1,
     "byte": 0
   },

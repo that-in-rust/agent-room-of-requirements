@@ -7,7 +7,6 @@
 | Show earlier channel messages to a new member | [I-001: Separate channel history from notification delivery](#i-001-separate-channel-history-from-notification-delivery) | Joining should grant future participation but not the archive. |
 | Edit a scheduled send while delivery is due | [I-002: Lock before deciding whether the draft still exists](#journey-edit-a-scheduled-message-at-delivery-time) | Delivery is an external operation that cannot share the database transaction. |
 | Drain a backlog of scheduled posts and personal reminders | [I-003: Choose expiry by the promise to the recipient](#journey-recover-late-scheduled-work) | An overdue reminder to oneself is still useful; posting stale words to others may not be. |
-
 | Paste a link to a discussion or to one message | [I-004: Keep the link's intended target](#journey-paste-a-conversation-link) | Preserve the original permalink when the reference must follow a move or travel outside the organization. |
 
 ## Architecture and Guarantees

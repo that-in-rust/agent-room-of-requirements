@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 17:19:30Z
+- Updated: 2026-12-01 17:22:25Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1367,3 +1367,29 @@ Distinguish failed statements from undone writes; distinguish stale sources from
 
 #### Performance/Metrics:
 - 215 written; 135 genuinely new; at least six existing decisions strengthened; no merges claimed. 74 distinct fresh entries independently checked plus two inherited. 956 fully read text files, 12 nontext inspected, 175 partial of 1,045,448 paths. 2/32 whole guides accepted.
+
+### Session: 2026-12-01 17:22:25Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- ripgrep_path_framing: independent entry PASS, runtime - I-012: pinned main.rs:243-263 enumerates without matching; hiargs.rs:558-573 configures a path terminator; printer/path.rs:157-171 writes it after the displayed path. Actual Unix filename containing newline split into two apparent paths on line splitting, but --files --null returned one byte-framed path. --null --count instead returned path NUL 2 LF. Five upstream feature::f89 integration tests passed. Transfer: send path bytes to a rename picker, display separately, never treat a counted result as a path.
+- ripgrep_decoded_offsets: independent inherited entry PASS, runtime - I-002: jsont.rs:86-107,136-157,174-200 separates field encodings, json.rs:718-754 rebases groups and submatches within searched bytes. All 14 upstream json:: tests passed at pin. In a UTF-16LE BOM file with a second line beginning with Greek and a supplementary Unicode character, JSON reported absolute byte 2 plus span 6..12, so needle occupied 8..14 in UTF-8 but began at byte 12 in the raw file. A replace-in-file tool must translate from the searched representation and check file version; neither UTF-8 offsets nor character counts are raw seeks. This was existing I-002, not a discovery.
+- excalidraw_tool_ownership: independent entry PASS, source only - I-016: App.tsx:5783-5791,10238-10256,10305-10336 and tool.test.tsx:42-66,145-185,216-239 separate start preference, user lock and host control. A tagging wizard can force a tool without setting the user padlock; releasing host control permits a manual change and does not restore the previous tool. Ordinary rectangle behavior is not universal across tools. Fixtures read, not run.
+- formbricks_enabled_aliases: independent entry PASS, local module execution - I-014: language-switch.tsx:53-64,216-237 renders selected enabled records. Node executed the actual pinned language-options.ts and canonical.ts modules with types stripped, using an empty module only for the type-only dependency. Enabled canonical Hindi won in both row orders; disabling it returned the original legacy record; pt and pt-PT remained distinct; every returned row was an original input object. Transfer: canonical comparison may group shipping-zone aliases, but never invent a disabled destination ID. No React render or upstream runner.
+- staged_integrity: passed - 32 architecture maps with 952 pinned ranges; 341 additional headed-section ranges; indexes, receipts, frozen inventories, whitespace and library checker passed. Previously accepted guide blobs unchanged.
+
+#### Implementation Progress:
+- Seven new decisions: join parallel Debezium snapshot workers to one view; preserve real language choices in Formbricks; separate host ownership from a one-shot drawing tool; distinguish synthetic Sentry titles and grouping migration; separate framing from a path label in ripgrep; keep SQLite cascade lookup subordinate to parent-key equality.
+
+#### Current Focus:
+Test real path and language identities independently of display labels.
+
+#### Next Steps:
+- A formbricks--formbricks {'path': 'packages/i18n-utils/src/survey-language-match.ts', 'line': 1, 'byte': 0}; B BurntSushi--ripgrep {'path': 'crates/printer/src/standard.rs', 'line': 1, 'byte': 0}; C debezium--debezium {'path': 'debezium-connector-postgres/src/main/java/io/debezium/connector/postgresql/PostgresOffsetContext.java', 'line': 1, 'byte': 0}; D getsentry--sentry {'path': 'tests/sentry/event_manager/grouping/test_assign_to_group.py', 'line': 1, 'byte': 0}; E excalidraw--excalidraw {'path': 'packages/excalidraw/components/App.tsx', 'spans': [[197631, 205823]]}; F sqlite--sqlite src/insert.c bytes [44838,48934) of 135051. A: what enabled row may be selected? B: where are path bytes rendered? C: which snapshot does every worker see? D: who owns a group identity during migration? E: who owns a tool after a host releases control? F: which equality admits children to the cascade? Resume bounded reads at the lane manifests.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 222 written; 142 genuinely new; at least six inherited decisions strengthened; no merges claimed. 77 distinct fresh entries independently checked plus three inherited. 1,019 fully read text, 12 nontext inspected, 174 partial of 1,045,448 paths. 2/32 whole guides accepted.

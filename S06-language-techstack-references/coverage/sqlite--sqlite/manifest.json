@@ -23,34 +23,69 @@
     "0011.jsonl",
     "0012.jsonl",
     "0013.jsonl",
-    "0014.jsonl"
+    "0014.jsonl",
+    "0015.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 33,
+    "read": 37,
     "nontext-inspected": 2,
-    "partial": 13,
-    "pending": 2280,
+    "partial": 14,
+    "pending": 2275,
     "blocked": 0
   },
-  "next": "src/insert.c bytes [40742,44838) of 135051.",
+  "next": "src/insert.c bytes [44838,48934) of 135051.",
   "latest_batch": {
-    "src/attach.c": [
+    "test/fkey08.sql": [
       [
-        1653,
-        2146
+        0,
+        11229
+      ]
+    ],
+    "test/fkey09.sql": [
+      [
+        0,
+        19779
+      ]
+    ],
+    "test/fkey4.test": [
+      [
+        0,
+        1679
+      ]
+    ],
+    "test/fkey7.test": [
+      [
+        0,
+        2911
+      ]
+    ],
+    "src/fkey.c": [
+      [
+        22715,
+        27977
       ],
       [
-        10376,
-        10980
+        59517,
+        62348
+      ],
+      [
+        65153,
+        66316
       ]
     ],
     "src/insert.c": [
       [
-        36646,
-        40742
+        40742,
+        44838
+      ]
+    ],
+    "src/delete.c": [
+      [
+        31211,
+        32885
       ]
     ]
   },
-  "open_question": "Does a subsequent full schema reparse rebind the TEMP trigger to a newly attached matching schema?"
+  "open_question": "When INSERT SELECT materializes input for a row trigger, how does the writer map generated and omitted columns into the destination registers?"
 }

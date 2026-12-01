@@ -31,21 +31,22 @@
     "0017.jsonl",
     "0018.jsonl",
     "0019.jsonl",
-    "0020.jsonl"
+    "0020.jsonl",
+    "0021.jsonl"
   ],
   "counts": {
-    "read": 113,
+    "read": 116,
     "nontext-inspected": 6,
     "partial": 2,
-    "pending": 1253,
+    "pending": 1250,
     "blocked": 0
   },
   "next": {
     "path": "packages/excalidraw/components/App.tsx",
     "spans": [
       [
-        184516,
-        192708
+        197631,
+        205823
       ]
     ]
   },
@@ -139,6 +140,11 @@
       "batch": "Completed remaining thirteen packages/math paths including all six outstanding test files; no standalone decision from geometry primitives.",
       "graph": "Compared prior full-read rows with pinned recursive packages/math file list; this is subtree coverage only.",
       "limits": "No tests run or new guarantee of numerical precision."
+    },
+    {
+      "batch": "I-016: drawing successive rectangles; complete tool spec and two toolbar buttons, continue App census.",
+      "graph": "Sparse index did not resolve setActiveTool; checked registration, predicate and release branches against pinned App source.",
+      "limits": "Ordinary rectangle completion. Cleanup, freedraw and bucket fill do not necessarily follow the same revert rule. No tests run."
     }
   ]
 }
