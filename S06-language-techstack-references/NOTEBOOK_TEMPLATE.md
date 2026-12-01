@@ -1,29 +1,51 @@
-# Research notebook: <owner/repo>
+# <Repository>: Decisions for <engineering context>
 
-Write the standalone reference directly under S06 as `<owner>--<repo>.md`. Lead with the most useful engineering choice, the condition that reverses it, and a discriminating check. Keep the research provenance and handoff below the guidance. Capture a promising observation early; expand it into a recommendation only where evidence supports it.
+Write directly under S06 as `<owner>--<repo>.md`. Follow [GOAL.md](GOAL.md) and [PRD.md](PRD.md). Preserve useful existing entries and IDs; expand across the declared scope instead of replacing one finding with another. This is a multi-decision reference, not one notebook per finding. Remove template instructions and placeholders before review.
 
-| Provenance | Value |
-| --- | --- |
-| Upstream and revision | Repository URL, full SHA, license/per-file limits, relevant package or engine version |
-| Assignment | Researcher, actual model/effort, batch, lane, opening question |
-| Research lens | Which user promise can be followed across the stack? Which guarantee can be traced to its enforcing mechanism? Identify the stronger lead and any boundary outside the checkout. |
-| Coverage | Paths present/indexed, gaps or sparse exclusions, first source permalink |
-| Status | Researching / ready for review / blocked / reviewed |
+## Find the Decision
 
-## Idea log
+| When I am doing this | Consider this decision | Use the alternative when |
+| --- | --- | --- |
+| A recognizable implementation task | [I-001: descriptive retrieval handle](#i-001-descriptive-retrieval-handle) | The concrete condition that flips the choice |
 
-### I-001: <specific decision or surprising observation>
+Group entries into useful families as needed. Each index link must reach a developed entry, not a raw lead. Remove the example row once real entries exist.
 
-- **Observed:** What actually happens? Link to the pinned implementation, caller or test. Give a case that distinguishes the behavior.
-- **Inferred:** What constraint might explain the choice? A one-line intuition and next source to inspect are enough for a lead.
-- **Candidate guidance, if earned:** Under X, use A. Under Y, use B instead. Name the invariant, objective, accepted cost and the variable that flips the answer.
-- **Check:** Proposed / run / failed / blocked. Record exact command and result only if run. Record contradicting evidence or a reason to reject the idea.
-- **For a framework default:** Link the contract for the installed version, the application call site and a failure test or counterexample. Which obligation does the shortcut remove or hide? Which effect survives a retry or partial failure? Leave incomplete claims as leads.
+## I-001: Descriptive Retrieval Handle
 
-Add further ideas in discovery order. Keep IDs stable; mark an older idea revised or rejected instead of erasing it. Cite as `owner/repo@SHA:I-001`. There is no quota.
+**Use when / context.** Name the task, invariant and workload. **Do this.** Describe the concrete API/ownership/control-flow/query change and the enforcing owner. Show an implementation shape or source-linked example; label excerpts, partial snippets and pseudocode.
 
-## Checkpoints and handoff
+**Why / cost.** Explain the mechanism, not just the call chain. Distinguish observed behavior from the inferred principle and recommended transfer.
 
-Append a line at each meaningful step: **time (with zone) | path or idea ID | change/evidence | test state | next read**. Notify the coordinator for the shared journal.
+**Avoid / alternative.** Identify a plausible wrong implementation and visible consequence. Separately give a legitimate alternative and the changed condition that makes it preferable.
 
-At handoff name the strongest lead (or none), the most important uncertainty, what was not inspected, and the next precise action. Say why to stop or why a conditional repository is needed. Do not merge with another notebook here.
+**Evidence / check.** Link pinned implementation, caller and test or counterexample. Separate source read, tests read, checks run and proposed checks. Give the scenario and expected distinction; exact command/result only if run. State version and transfer limits.
+
+For a framework-wide default, require the installed-version contract, an application call site and a failure test/counterexample. For performance claims, require a same-workload measurement or explicitly mark it unmeasured.
+
+Repeat only for independent decisions: could an engineer get one right and the other wrong? Preserve IDs when moving or merging entries, with redirects or a short merged-into note. Cite as `owner/repo@SHA:I-001`. There is no quota.
+
+## Source and Declared Coverage
+
+**Provenance.** Upstream URL, full SHA, license/per-file limits, relevant version, local pin/ignore verification and graph indexing scope. Record author, actual agent mode/effort, reviewer, status and opening question.
+
+**Scope selection.** Map the major responsibilities before deep reading. Explain the selected independent workflows and significant deferred ones. A narrow library can have fewer than an application; a focused comparison stays in its domain. A graph index is not proof of semantic coverage.
+
+For each selected subsystem, repeat this compact record:
+
+### <Subsystem or workflow>
+
+- **Selected because:** Importance and distinctness from the other workflows.
+- **Inspected:** Pinned entry, implementation, caller, failure/cleanup and test paths actually read.
+- **Yield:** Developed decision IDs, rejected/merged leads, or an evidenced negative finding.
+- **Limits:** Sparse/index gaps, unexamined paths and remaining uncertainty.
+- **State:** Investigated / partial / blocked, with exact next read.
+
+## Provisional and Rejected Leads
+
+Keep raw observations, inference, source pointer and next question here. Mark revised/rejected ideas rather than silently erasing useful evidence. Do not index or count a lead as a developed decision.
+
+## TDD Checkpoints and Handoff
+
+Append meaningful phase changes: **time with zone | STUB/RED/GREEN/REFACTOR/VERIFY | assertion and evidence | decision/rationale | next action | blockers**. Notify the coordinator, who alone updates the shared journal.
+
+At handoff identify selected scope, accepted/candidate decision IDs, failing or pending assertions, tests read/run/proposed, unresolved source gaps and precise next action. An author can mark ready for review, not self-accept. Stopping after the opening question does not close the repo; review must reconcile all selected subsystems and challenge the selection.

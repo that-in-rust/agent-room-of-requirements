@@ -2,9 +2,10 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 14:40:08Z
-- Current Phase: Green
-- Status: Complete: 32 reviewed, 0 partial, 0 blocked. Latest checkpoint records the final audit.
+- Updated: 2026-12-01 15:07:12Z
+- Current Phase: Goal/SOP GREEN; reference expansion RED baseline
+- Status: Reopened under the revised PRD. Earlier 32-file acceptance describes the first pass only; no reference is accepted against the deeper standard yet.
+- Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
 
 ## Sessions
 
@@ -598,3 +599,84 @@ Complete: 32 standalone idiomatic references reviewed and reconciled
 
 #### Performance/Metrics:
 - Reviewed: 32. Partial: 0. Blocked: 0. Remaining: 0. Nothing staged, committed or pushed.
+
+## Deeper pass: goal correction
+
+### Checkpoint: 2026-12-01 — STUB
+
+- **Phase:** STUB. Created the goal/SOP outline before filling it.
+- **Requirements:** A repo yields many distinct decisions; review covers selected subsystems, not one opening question. Maintain one file per repo and the exact 32 pins.
+- **Checks:** Goal/SOP content assertions pending; deeper content review pending. No new tests or product code.
+- **Decision:** Adapt STUB → RED → GREEN → REFACTOR to research documents. Cargo/build gates do not apply to this Markdown-only task. Source tests read or run retain separate labels.
+- **Next:** Record the old goal's failed clauses and inspect the 32 current references; then replace the outline and align the notebook template.
+- **Execution:** Proposed two concurrent same-VM researchers with pilot review before the full queue. Workflow launch and orchestration-only script await approval; no agents launched.
+
+### Checkpoint: 2026-12-01 15:02:14Z — RED
+
+- **Phase:** RED. Baseline inspected before replacing the goal outline or rewriting references.
+- **Failing goal assertions:** The attached old goal accepts “at least one investigated decision,” hardcodes another machine's `/Users/...` paths, and requires four named-model workers from the outset. Those conflict with the new coverage standard and the proposed bounded execution.
+- **Failing template assertion:** The current template has one idea log and provenance coverage, but no reader decision index or per-subsystem selection/closure ledger. It does not implement the revised PRD.
+- **Reference baseline:** Inspected heading/coverage/index structure in all 32 existing `<owner>--<repo>.md` files. They remain first-pass case studies; none has been reviewed under the deeper-pass criteria. This structural scan is not a new source audit or a claim that all existing guidance is wrong. DuckDB already has a coverage/handoff section; retain it rather than discarding it.
+- **TDD outline assertion:** GOAL.md still has four STUB placeholders, so it cannot pass the execution contract.
+- **Counts:** 32 queued for deeper review; 0 researching, 0 returned partial, 0 blocked, 0 reviewed. Existing findings are retained; no pattern count inferred from file or heading count.
+- **Next:** Fill the goal/SOP, align the template, reconcile pilot ownership and the remaining queue; rerun document/link checks. No new code, clones or agents in this checkpoint.
+
+### Checkpoint: 2026-12-01 15:04:26Z — GREEN / REFACTOR / VERIFY for goal documents
+
+- **GREEN:** Replaced all four goal outline placeholders with the multi-pattern goal, portable inputs, documentation-only TDD phases, source/evidence obligations, bounded agent proposal, review/revision rules and coverage-based completion.
+- **REFACTOR:** Aligned PRD execution wording and the notebook template with GOAL.md; preserved the old journal rather than initializing another. Shared guidance stays in the goal/PRD; per-repo ownership and results belong here.
+- **VERIFY — passed:** Manual content review finds the new stopping rule, distinctness test, all TDD phase/checkpoint fields, representative-scope review, seven-comparison inclusion, read/run/proposed separation and no automatic Git publication. No STUB outline placeholders remain. This is coordinator review, not independent agent review.
+- **VERIFY — passed:** `git diff --check` and `python3 S03-how-to-use-skills/check.py`. The latter reports local Markdown paths resolve, 33 skills indexed, Rust blocks in sync. Changed files are Markdown only; no new checker or implementation code.
+- **Not green:** No reference has passed deeper source, coverage or teaching review. Existing 32 filenames are present; that inventory check is not content acceptance.
+- **Next:** Obtain approval for the proposed two-same-VM-agent resumable workflow and orchestration-only script. Then dispatch Zed and DuckDB with the current goal/PRD/template and exact pins, capture their subsystem maps and RED assertions, and review before widening the queue.
+- **Counts:** Queued 32; researching 0; partial 0; blocked 0; reviewed 0. Distinct accepted decisions under the new goal: not yet assessed.
+- **Publication:** Goal/SOP changes remain local and uncommitted. The earlier PRD commit remains intact.
+
+### Deeper-pass queue and ownership
+
+All rows below are **queued, unassigned**, with no worker active. Pins and starting paths remain authoritative in [CLONE_SCOPE.md](CLONE_SCOPE.md). Once dispatched, record the worker/run ID, exact SHA, selected subsystems, phase/check state and next action in the next checkpoint; never infer a live assignment from this queue.
+
+**Pilot gate**
+
+- [Zed](zed-industries--zed.md) — application breadth; map independent workflows before extraction.
+- [DuckDB](duckdb--duckdb.md) — engine/resource depth; map independent mechanisms before extraction.
+
+**Remaining queue after pilot acceptance**
+
+- [Formbricks](formbricks--formbricks.md)
+- [Fineract](apache--fineract.md)
+- [Vendure](vendurehq--vendure.md)
+- [Excalidraw](excalidraw--excalidraw.md)
+- [ripgrep](BurntSushi--ripgrep.md)
+- [SQLite](sqlite--sqlite.md)
+- [Ladybird](LadybirdBrowser--ladybird.md)
+- [Firefox](mozilla-firefox--firefox.md)
+- [Iggy](apache--iggy.md)
+- [Debezium](debezium--debezium.md)
+- [Grafana](grafana--grafana.md)
+- [Iceberg](apache--iceberg.md)
+- [Temporal](temporalio--temporal.md)
+- [Flink](apache--flink.md)
+- [Metabase](metabase--metabase.md)
+- [Kafka](apache--kafka.md)
+- [dbt](dbt-labs--dbt.md)
+- [Sentry](getsentry--sentry.md)
+- [Discourse](discourse--discourse.md)
+- [Linux](torvalds--linux.md)
+- [Kubernetes](kubernetes--kubernetes.md)
+- [OpenTelemetry Collector](open-telemetry--opentelemetry-collector.md)
+- [Zulip](zulip--zulip.md)
+- [Spring Framework](spring-projects--spring-framework.md)
+- [PostgreSQL](postgres--postgres.md)
+- [MySQL](mysql--mysql-server.md)
+- [Node.js](nodejs--node.md)
+- [Sail](lakehq--sail.md)
+- [bytes](tokio-rs--bytes.md)
+- [Hyper](hyperium--hyper.md)
+
+### Checkpoint: 2026-12-01 15:07:12Z — publication requested; research paused
+
+- **Instruction:** User requested “ok just commit and push to origin.” Publish the goal/SOP, aligned PRD/template and this journal only; do not launch research agents.
+- **Capability boundary:** The child-session tool exposes GPT-6.2 Astra (Preview) for separate-VM sessions, subject to availability, but no High-reasoning selector. The shared-VM workflow interface has no explicit Astra option. Do not label a proposed or actual run “Astra High” without verified support; no substitute mode has been authorized.
+- **Execution:** No orchestration script written, workflow started or agent launched. All 32 references remain queued and unassigned under the deeper standard.
+- **Resume:** Confirm an available same-VM agent mode and approve the dispatch-only script before executing the pilot proposal. This publication request is not approval of that proposal.

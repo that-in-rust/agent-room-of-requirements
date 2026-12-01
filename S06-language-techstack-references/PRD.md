@@ -4,6 +4,8 @@
 
 **Depth correction:** The existing 32 studies are starting findings, not evidence that the intended pattern library is complete. Preserve their useful observations and immutable citations; reopen their coverage under the standard below. A file count or a successful citation audit does not establish breadth or teaching value. This PRD revision defines the deeper pass; it does not claim that cloning, expanded research or runtime checks have happened on this machine.
 
+**Execution:** [GOAL.md](GOAL.md) is the copyable goal and documentation-only TDD SOP. [PROGRESS.md](PROGRESS.md) holds current assignments, failed/pending assertions, reviews and next actions. Keep changed requirements in these documents rather than chat alone.
+
 ## Who this is for
 
 A developer asks an LLM to change an unfamiliar service. The generated code looks plausible. The hard question is whether it preserves the behavior that matters: if a request is retried, will it write twice? If the third allocation fails, who releases the first two? The reader should be able to find that **decision** without already knowing the name of the idiom or the project we learned it from.
@@ -182,7 +184,7 @@ For each selected repository, record why it is unusually informative **and** one
 
 ## Deeper-pass research SOP
 
-**Execution boundary:** Revise and review this PRD first; do not start the deeper cloning/research pass until the user agrees to proceed. Keep work on the current VM and do not start agents merely because the earlier pass used them. If parallel research is subsequently approved, use one owner per repo/file and the agreed concurrency/model; report unavailable capabilities rather than silently substituting.
+**Execution boundary:** The user has requested execution under the revised goal, using the TDD philosophy without new implementation code. Keep work on the current VM. Resolve the proposed resumable workflow, concurrency and orchestration-only script approval in [GOAL.md](GOAL.md) before dispatch; do not start agents merely because the earlier pass used them. Use one owner per repo/file and the agreed available mode; report unavailable capabilities rather than silently substituting.
 
 The earlier pass used four GPT-6.2 Astra High research queues. The table preserves its assignment history and repository scope, **not an instruction to launch four researchers now**:
 
