@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 16:39:53Z
+- Updated: 2026-12-01 16:43:54Z
 - Current Phase: Green
 - Status: Reopened under the revised PRD. Earlier 32-file acceptance describes the first pass only; no reference is accepted against the deeper standard yet.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1073,3 +1073,26 @@ Publish 125 written decisions across 32 guides; all 33 decisions from the initia
 
 #### Performance/Metrics:
 - 135 written, 55 genuinely new this pass; at least 3 previous entries substantively strengthened, 0 merges claimed. 37 fresh entries independently checked (new: bytes I-003) plus separately the inherited bytes I-001. 437 full-text paths, 11 nontext inspected, 97 partial across 1,045,448 pinned paths. No whole guide accepted.
+
+### Session: 2026-12-01 16:43:54Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- sqlite_pinned_sql_bodies: passed - Built the acfc08509d16b1c8cc6923e72add62ca889cdc24 CLI with --disable-tcl --update-limit CFLAGS=-O0; version 3.55.0, ENABLE_UPDATE_DELETE_LIMIT=1. Ran literal SQL from wherelimit2 2.1.0/2.1.2, gencol1 25.0/25.1/25.2, trigger1-18.0/18.1. The skipped sibling (1,2,g) survived; both access paths returned integer min 9/max 10; trigger cases returned (1,1000,2) and (1,3,2). No Tcl harness or portable trigger guarantee. Results are now annotated in I-007/I-009/I-010. These do not add decision IDs or substitute for independent transfer review.
+- inventory_and_library: passed - Unique frozen paths and blob IDs, contiguous end-to-end byte spans for read status, all 32 manifests and source citations validated; 419 architecture/journey and 322 numbered-entry ranges, index and library checks passed. For bytes 47 paths all fully read, no partial/pending/blocked. C notified; new bytes research is not counted as final acceptance.
+
+#### Implementation Progress:
+- Compared with the 80 developed entries at the architecture restart, 144 now have bodies. Nine additional decisions since d815d86 include Hyper bounded body collection, bytes no-allocation reclamation versus a data move, Grafana dashboard ownership, Excalidraw gesture admission, two Collector batching choices and three Vendure queue choices. Additional improvements to inherited bytes I-001 and dbt I-002 do not count as new. Cumulative review count is a recorded lower bound while further non-author reports are in flight.
+
+#### Current Focus:
+First verified complete pinned file census: bytes 47/47. C is conducting the non-author guide-level review; do not infer acceptance from an exhaustive manifest.
+
+#### Next Steps:
+- A hyperium--hyper {'path': 'src/proto/h1/io.rs', 'line': 1, 'byte': 0}; B tokio-rs--bytes None; C temporalio--temporal {'path': 'chasm/request_ids_test.go', 'line': 1, 'byte': 0}; D apache--flink {'path': 'flink-streaming-java/src/test/java/org/apache/flink/streaming/runtime/operators/windowing/MergingWindowSetTest.java', 'line': 507, 'byte': 23236}; E kubernetes--kubernetes {'path': 'pkg/controller/garbagecollector/graph_builder.go', 'spans': [[24660, 31069]]}; F open-telemetry--opentelemetry-collector service/internal/graph/graph.go bytes [0,6000) of 29866; [11647,13894) already read. B now owns ripgrep crates/core/search.rs bytes from 0; C to report bytes verdict before the coordinator changes acceptance. D/E continue their assigned cross-reviews and source reading. See each repo manifest for the latest cursor.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 144 written, 64 new, at least five established entries strengthened, no mergers claimed. 37 distinct fresh entry verdicts recorded plus inherited bytes I-001. 512 full text, 11 nontext and 93 partial across 1,045,448 paths. One complete census; zero whole-guide acceptances verified.

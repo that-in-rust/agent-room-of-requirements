@@ -9,7 +9,9 @@
   "owner": "B",
   "review_lane": "C",
   "status": "partial",
-  "license": "MIT at root; this ledger is partial.",
+  "coverage_status": "complete",
+  "coverage_bytes": 422646,
+  "license": "MIT at root.",
   "missing_receipts": "pending",
   "shards": [
     "0001.jsonl",
