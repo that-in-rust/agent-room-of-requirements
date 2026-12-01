@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 17:51:45Z
+- Updated: 2026-12-01 17:54:11Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1651,3 +1651,29 @@ Verify archive identity, timer generations and viewer-specific acknowledgments.
 
 #### Performance/Metrics:
 - 263 decisions, 183 fresh + 80 inherited; at least six inherited materially strengthened and zero mergers claimed. Conservative independent PASS floor 107 fresh plus five inherited. 1,467 wholly read text, 22 nontext, 205 partial / 1,045,448 frozen paths. Three guides accepted; 29 open.
+
+### Session: 2026-12-01 17:54:11Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- dbt_partial_ci_graph: independent entry PASS, exact methods with synthetic graph - I-010: ran pinned selector.py expand_selection and incorporate_indirect_nodes via Python AST with injected graph and manifest. For one selected lines model, test dependencies self, manifest catalog source, and sibling stock: eager admitted 3; cautious 1 plus 2 held; buildable 2, holding stock. Combining selection with stock admitted sibling test in cautious mode. No warehouse was contacted. Confirmed upstream six/two/six fixture and its prior model build; not an end-to-end dbt run.
+- metabase_export_row_grain: independent entry PASS, checked fixture calculation - I-006: CSV writer :97-110,112-145 streams ordinary rows or stores dirty pivot data for final matrix; upstream fixture downloads_exports_test.clj:343-375,377-401. Independent Decimal calculation: sum of 16 flat aggregates 11149.28; last pivot column including grand total 22298.56; every number in unformatted pivot 44597.12. Header text for year also changes from 2016 to ISO string while shape stays wide. For an invoice reconciliation loader, verify grain, not just currency parsing. No Metabase runtime.
+- iggy_inspect_without_group_membership: independent entry PASS, source - I-008: args/message.rs:239-259 conflicts group with explicit offset/partition; group poll builder requires group to exist, joins even with manual commits. Port to an archive verifier: inspect assigned sample partition/offset as an individual without committing, use group only when taking normal work. Integration fixture shows two independent partition offsets zero; error case checks zero remaining members, not that incumbents never rebalanced. No broker run.
+- linux_range_writeback_boundary: independent entry PASS, source - I-008: pinned fs/sync.c:262-295 rounds zero length to end of file and chooses wait/start actions; :330-346 explicitly excludes cache flush and metadata even when all flags selected. VFS fsync :178-200 dispatches to filesystem instead. A scientific acquisition log can pace old pages before appending to the next range, but do not advance its external durable cursor based on a successful wait, or infer that a new directory entry survived. No power-failure experiment.
+- verified_staged_state: passed - 32 architecture maps and 1288 pinned references, another 346 headed-section ranges; accepted hashes, per-file receipt checks, library and whitespace passed.
+
+#### Implementation Progress:
+- Six new decisions: Flink lookup completion across watermarks, Kafka joins against published values, image crop versus underlying asset, memory budget for uneven partition readers, Temporal history retention, and prorating discounts on partially cancelled orders.
+
+#### Current Focus:
+Test analytics decisions against their actual fixture data and selector logic.
+
+#### Next Steps:
+- A metabase--metabase {'path': 'src/metabase/query_processor/streaming/json.clj', 'byte': 0, 'line': 1}; B apache--kafka {'path': 'streams/src/main/java/org/apache/kafka/streams/kstream/internals/KTableKTableInnerJoin.java', 'line': 1, 'byte': 0}; C lakehq--sail {'path': 'crates/sail-physical-plan/src/shared_cte/blocking.rs', 'line': 1, 'byte': 0}; D apache--flink {'path': 'flink-streaming-java/src/main/java/org/apache/flink/streaming/api/operators/async/AsyncWaitOperator.java', 'line': 323, 'byte': 13920}; E excalidraw--excalidraw {'path': 'packages/excalidraw/components/App.tsx', 'spans': [[215243, 223435]]}; F torvalds--linux kernel/time/posix-timers.c bytes [10510,14606) of 45196. A: validate flat export vs display formatting using numeric fixtures. B: widen Kafka/Postgres source then remaining lane. C: what is retained for a slower partition consumer? D: what may overtake before versus after a watermark? E: audit Excalidraw crop versus saved bytes and widen the 1374-path inventory. F: follow the next independent filesystem or lock lifecycle, preserving byte receipts.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 269 decisions (189 new, 80 inherited); at least six inherited strengthened; no merges claimed. Conservative independently passed floor 111 fresh plus five inherited. 1,499 whole text, 22 nontext, 204 partial / 1,045,448 frozen paths. 3/32 accepted, 29 open.

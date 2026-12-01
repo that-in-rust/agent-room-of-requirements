@@ -9,12 +9,12 @@
   "tree": "ignore-repos/.s06-trees/LadybirdBrowser--ladybird/0c63934064ea5e321960e82692107c95ca7afc78/tree.nul",
   "status": "partial",
   "receipt_convention": "Unique paths across JSONL shards, half-open byte spans in pinned blobs; absent rows are pending.",
-  "text_read": 28,
+  "text_read": 34,
   "partial_paths": 6,
-  "pending": 54042,
-  "last_shard": "0005.jsonl",
+  "pending": 54036,
+  "last_shard": "0006.jsonl",
   "next_read": {
-    "path": "Libraries/LibWeb/Rust/src/html/form_submission.rs",
+    "path": "Libraries/LibWeb/Bindings/Rust/src/html/form_submission.rs",
     "line": 1,
     "byte": 0
   }

@@ -15,19 +15,20 @@
     "0001.jsonl",
     "0002.jsonl",
     "0003.jsonl",
-    "0004.jsonl"
+    "0004.jsonl",
+    "0005.jsonl"
   ],
   "counts": {
-    "read": 14,
+    "read": 18,
     "nontext-inspected": 0,
-    "partial": 9,
-    "pending": 7663,
+    "partial": 8,
+    "pending": 7660,
     "blocked": 0
   },
   "cursor": {
-    "path": "streams/src/test/java/org/apache/kafka/streams/kstream/internals/SuppressScenarioTest.java",
-    "line": 418,
-    "byte": 20044
+    "path": "streams/src/main/java/org/apache/kafka/streams/kstream/internals/KTableKTableInnerJoin.java",
+    "line": 1,
+    "byte": 0
   },
   "spans_unit": "zero-based half-open byte offsets within the pinned blob"
 }

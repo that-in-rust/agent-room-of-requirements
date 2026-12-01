@@ -32,21 +32,22 @@
     "0018.jsonl",
     "0019.jsonl",
     "0020.jsonl",
-    "0021.jsonl"
+    "0021.jsonl",
+    "0022.jsonl"
   ],
   "counts": {
-    "read": 116,
+    "read": 119,
     "nontext-inspected": 6,
-    "partial": 2,
-    "pending": 1250,
+    "partial": 3,
+    "pending": 1246,
     "blocked": 0
   },
   "next": {
     "path": "packages/excalidraw/components/App.tsx",
     "spans": [
       [
-        206276,
-        214468
+        215243,
+        223435
       ]
     ]
   },
@@ -149,6 +150,11 @@
     {
       "batch": "Continued App cursor through hit testing and double-click predicate.",
       "limits": "Partial file; no change to I-016."
+    },
+    {
+      "batch": "I-017: reversible per-placement image crop. Geometry and UI test read complete.",
+      "graph": "11 indexed files / 1374 tracked paths; crop symbols and inbound trace absent. Verified actual dispatch and mutation in pinned source.",
+      "limits": "No rendered export, asset erasure assertion, or upstream tests run."
     }
   ]
 }

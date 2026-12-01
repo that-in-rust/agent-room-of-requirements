@@ -20,14 +20,15 @@
     "0007.jsonl",
     "0008.jsonl",
     "0009.jsonl",
-    "0010.jsonl"
+    "0010.jsonl",
+    "0011.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 17,
+    "read": 18,
     "nontext-inspected": 0,
-    "partial": 14,
-    "pending": 97359,
+    "partial": 15,
+    "pending": 97357,
     "blocked": 0
   },
   "next": "kernel/time/posix-timers.c bytes [10510,14606) of 45196.",
@@ -36,6 +37,30 @@
       [
         0,
         10435
+      ]
+    ],
+    "io_uring/sync.c": [
+      [
+        0,
+        2916
+      ]
+    ],
+    "io_uring/opdef.c": [
+      [
+        1777,
+        1987
+      ],
+      [
+        2731,
+        2939
+      ],
+      [
+        13321,
+        13486
+      ],
+      [
+        13727,
+        13909
       ]
     ]
   },

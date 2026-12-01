@@ -1,0 +1,2 @@
+{"path":"io_uring/sync.c","mode":"100644","type":"blob","oid":"ab7fa1cd7dd639074190ff991aa2ae7121170ba5","status":"read","spans":[[0,2916]],"note":"Complete: range-writeback and fsync post their own operation result; fallocate not a durability path."}
+{"path":"io_uring/opdef.c","mode":"100644","type":"blob","oid":"cf3aa2242cd76b2c69d43862e7a87cc910bdb477","status":"partial","spans":[[1777,1987],[2731,2939],[13321,13486],[13727,13909]],"note":"Two distinct opcodes, issue and prep handlers, names."}
