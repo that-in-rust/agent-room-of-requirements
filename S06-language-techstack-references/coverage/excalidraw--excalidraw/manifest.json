@@ -11,7 +11,7 @@
   "inventory_method": "Verified origin and HEAD, compared git ls-tree -r -z --full-tree at sha with tree.nul using cmp, counted NUL records.",
   "spans_unit": "zero-based half-open blob bytes",
   "missing_receipts": "pending",
-  "shards": ["0001.jsonl", "0002.jsonl", "0003.jsonl", "0004.jsonl"],
-  "counts": {"read": 20, "nontext-inspected": 6, "partial": 0, "pending": 1348, "blocked": 0},
-  "next": {"path": ".github/assets/crowdin.svg", "start": 0}
+  "shards": ["0001.jsonl", "0002.jsonl", "0003.jsonl", "0004.jsonl", "0005.jsonl", "0006.jsonl", "0007.jsonl"],
+  "counts": {"read": 48, "nontext-inspected": 6, "partial": 1, "pending": 1319, "blocked": 0},
+  "next": {"path": "scripts/stats/perf.mjs", "spans": [[13640,21832]]}
 }

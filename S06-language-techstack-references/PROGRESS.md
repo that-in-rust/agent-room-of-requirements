@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 15:47:25Z
+- Updated: 2026-12-01 15:49:53Z
 - Current Phase: Green
 - Status: Reopened under the revised PRD. Earlier 32-file acceptance describes the first pass only; no reference is accepted against the deeper standard yet.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -803,3 +803,27 @@ Field guide output: 56 written repo-level decisions. The six researcher lanes an
 
 #### Performance/Metrics:
 - Written patterns 56; new in deeper pass 24; independently accepted in deeper pass 0. Repos: 6 researching, 2 partial on handoff, 24 queued, 0 blocked, 0 reviewed.
+
+### Session: 2026-12-01 15:49:53Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- published_entry_sources: passed - Validated 199 cited pinned line ranges across 95 distinct blobs in 39 new guide bodies. Range validation is not validation of every judgment. Checked 223 receipt rows: 208 whole-text, 10 nontext, 5 partial. Existing library checker and staged whitespace clean.
+- sqlite_linkage_transfer: source spot-check - Read pinned autoconf/Makefile.in:220-252 and autoconf/auto.def:12-25. A CLI freezing its parser engine while retaining dynamically updated system libraries can embed sqlite3.c without requesting global -static; a fully static shell combined with the shared-engine option is explicitly rejected. No compile or executable inspection performed.
+
+#### Implementation Progress:
+- 15 additional bodies since f25fb85. Cumulative new: Formbricks 10, Vendure 8, DuckDB 6, Fineract 6, SQLite 5, Excalidraw 4.
+- The six owners retain their prior repo on partial handoff. At its saved cursor each performs an entry-level cross-review, then moves to A Iggy, B ripgrep, C Debezium, D Zed, E Grafana, F Linux. Entry spot-check is not repo acceptance. No new worker or duplicate writer.
+
+#### Current Focus:
+71 written repo-level decisions: 32 first-pass plus 39 developed deeper-pass entries. Broaden extraction while retaining all unfinished file-coverage obligations.
+
+#### Next Steps:
+- Record the six non-author entry verdicts, verify second-repo pin manifests and new guide bodies. Continue saved first-repo cursors later; lane swaps neither accept a repo nor exempt unread files.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- Written 71, new 39, final guide acceptances 0. Active assignments 6, partial 6, queued 20, blocked 0, reviewed 0.

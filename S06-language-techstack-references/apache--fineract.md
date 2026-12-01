@@ -7,6 +7,8 @@
 | Add an optional numeric audit filter to a text-facing interface | [I-003: Bind optional status as an integer](#i-003-bind-optional-status-as-an-integer) | A typed request boundary can own conversion if it preserves the intended blank/absent contract. |
 | Announce a successful operation inside a larger transaction | [I-004: Tie success hooks to commit](#i-004-tie-success-hooks-to-commit) | Delivery that must survive a process exit needs a durable record, not just a callback. |
 | Decide whether to release a failed instruction for another try | [I-005: Classify every validation error before retry](#i-005-classify-every-validation-error-before-retry) | A single typed failure with a documented recovery contract can carry that decision itself. |
+| Run today's standing instructions on a shared close-of-business worker | [I-006: Scope business date to the worker step](#i-006-scope-business-date-to-the-worker-step) | A true close-of-business job should retain the inherited closing date. |
+| Decide which failure should stop a partition | [I-007: Skip items but fail unreadable pages](#i-007-skip-items-but-fail-unreadable-pages) | Stop the step when identity, cursor progress, or the storage needed to record the failure is unavailable. |
 
 ## When is a second loan repayment a retry?
 
@@ -70,9 +72,29 @@ An audit search asks two different questions: which resource did the caller name
 
 **Tradeoff and check.** A conservative policy retains a terminal result when an unrecognized code might be temporary. Prefer that to repeatedly processing a command already known to be invalid. Use a typed marker instead when the producer owns a single explicit recovery contract. The [unit tests read, not run](https://github.com/apache/fineract/blob/1252055d17f7505767477f8f6bf729f22c209fdc/fineract-core/src/test/java/org/apache/fineract/commands/service/RecoverableErrorClassifierTest.java#L58-L121) distinguish two allowed reasons from one allowed plus one unlisted reason; neither an empty error list nor the validation wrapper's code is sufficient. No repeated database execution was observed.
 
+## I-006: Scope business date to the worker step
+
+**Use when** a shared worker's default clock differs from the business date used to select the work. For a standing instruction due March 31, March 30 is not an interchangeable processing date: the manager can select the instruction while a worker using yesterday's date considers it not yet due.
+
+**Observed.** The [incoming message interceptor](https://github.com/apache/fineract/blob/1252055d17f7505767477f8f6bf729f22c209fdc/fineract-provider/src/main/java/org/apache/fineract/infrastructure/springbatch/InputChannelInterceptor.java#L45-L65) initializes thread context and selects close-of-business (COB). The [standing-instruction worker configuration](https://github.com/apache/fineract/blob/1252055d17f7505767477f8f6bf729f22c209fdc/fineract-provider/src/main/java/org/apache/fineract/portfolio/account/jobs/executestandinginstructions/ExecuteStandingInstructionsWorkerConfig.java#L68-L95) registers a [step listener](https://github.com/apache/fineract/blob/1252055d17f7505767477f8f6bf729f22c209fdc/fineract-account-transfer/src/main/java/org/apache/fineract/portfolio/account/jobs/executestandinginstructions/StandingInstructionBusinessDateListener.java#L27-L54) that switches to the ordinary business date before work and restores COB afterward. The outer interceptor still owns final cleanup. There is no item task executor in this configuration, so the switch and the work share a thread.
+
+**Transfer and alternative.** Override the date at the smallest boundary that owns the different meaning, not in the shared interceptor: a loan closing job still needs COB. The fixed restoration to COB relies on a known incoming context, not an arbitrary previous value. For work handed off between threads, or restarted after the business date advances, carry the effective date explicitly if schedule semantics require the original date; this listener alone is not such a snapshot.
+
+**Check.** The [listener test read, not run](https://github.com/apache/fineract/blob/1252055d17f7505767477f8f6bf729f22c209fdc/fineract-account-transfer/src/test/java/org/apache/fineract/portfolio/account/jobs/executestandinginstructions/StandingInstructionBusinessDateListenerTest.java#L44-L76) installs two dates, observes March 30 before the step and March 31 inside it, then separately checks restoration. A fixture with equal dates would miss the regression. This test does not execute a transfer or establish its ledger date.
+
+## I-007: Skip items but fail unreadable pages
+
+A failed debit can belong to one mandate; a failed query for the next page does not. Before skipping, ask **which item failed, can the reader move past it, and can the failure be recorded?** A skip-count threshold answers none of those questions.
+
+**Observed.** The [reader](https://github.com/apache/fineract/blob/1252055d17f7505767477f8f6bf729f22c209fdc/fineract-account-transfer/src/main/java/org/apache/fineract/portfolio/account/jobs/executestandinginstructions/StandingInstructionItemReader.java#L69-L95) wraps errors from both fetching and advancing the cursor in a range-specific exception. The [worker's skip policy](https://github.com/apache/fineract/blob/1252055d17f7505767477f8f6bf729f22c209fdc/fineract-account-transfer/src/main/java/org/apache/fineract/portfolio/account/jobs/executestandinginstructions/StandingInstructionSkipPolicy.java#L52-L62) refuses that exception, connection/resource failures and non-Exception throwables. It skips other exceptions without a count limit. The [listener](https://github.com/apache/fineract/blob/1252055d17f7505767477f8f6bf729f22c209fdc/fineract-account-transfer/src/main/java/org/apache/fineract/portfolio/account/jobs/executestandinginstructions/StandingInstructionItemListener.java#L64-L99) records process/write failures by instruction ID and logs secondary history failures; a skipped item is not a guarantee of durable history.
+
+**Tradeoff.** This lets sibling mandates proceed even on a day with many insufficient balances. Applying the same rule to an unreadable page can repeat the same query indefinitely or falsely report a partition complete. The policy checks top-level exception types: adapt and test the actual driver's translations before copying it. Where every item must succeed atomically, fail the group instead.
+
+**Check.** The [reader tests](https://github.com/apache/fineract/blob/1252055d17f7505767477f8f6bf729f22c209fdc/fineract-provider/src/test/java/org/apache/fineract/portfolio/account/jobs/executestandinginstructions/StandingInstructionItemReaderTest.java#L106-L131) distinguish an ordinary bad row in a page fetch and a missing priority during cursor advancement from an item already in hand. The [policy tests](https://github.com/apache/fineract/blob/1252055d17f7505767477f8f6bf729f22c209fdc/fineract-account-transfer/src/test/java/org/apache/fineract/portfolio/account/jobs/executestandinginstructions/StandingInstructionSkipPolicyTest.java#L41-L99) allow a mandate's lock conflict but refuse connection exhaustion. Tests read, not run; no end-to-end job outcome inferred.
+
 ## Full-tree handoff
 
-[Manifest and exact next read](coverage/apache--fineract/manifest.json) | [receipt shards](coverage/apache--fineract/). **20 text read, 0 nontext-inspected, 0 partial, 9,285 pending, 0 blocked = 9,305 paths.** First-pass citations are not receipts. Lane C owns; lane D reviews. No application tests run or decisions accepted in this pass.
+[Manifest and exact next read](coverage/apache--fineract/manifest.json) | [receipt shards](coverage/apache--fineract/). **33 text read, 0 nontext-inspected, 0 partial, 9,272 pending, 0 blocked = 9,305 paths.** First-pass citations are not receipts. Lane C owns; lane D reviews. No application tests run or decisions accepted in this pass.
 
 ## Checkpoints
 

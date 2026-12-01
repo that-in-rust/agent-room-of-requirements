@@ -9,7 +9,7 @@
   "tree_pointer": "ignore-repos/.s06-trees/apache--fineract/1252055d17f7505767477f8f6bf729f22c209fdc/tree.nul",
   "license": "Apache-2.0 (LICENSE_SOURCE); check individual notices",
   "status": "partial",
-  "counts": {"read":20,"nontext-inspected":0,"partial":0,"pending":9285,"blocked":0},
-  "next": {"path":"fineract-account-transfer/src/main/java/org/apache/fineract/portfolio/account/jobs/executestandinginstructions/StandingInstructionBusinessDateListener.java","line":1,"byte":0},
+  "counts": {"read":34,"nontext-inspected":0,"partial":0,"pending":9271,"blocked":0},
+  "next": {"path":"fineract-provider/src/test/java/org/apache/fineract/portfolio/account/service/StandingInstructionReadServiceImplTest.java","line":1,"byte":0},
   "receipt_format": "One current row per pinned path across *.jsonl; spans are zero-based half-open byte intervals. Missing rows are pending."
 }

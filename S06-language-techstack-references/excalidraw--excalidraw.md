@@ -5,6 +5,8 @@
 | Adding state to a shared drawing | [I-001: Separate undo history from scene export](#i-001-separate-undo-history-from-scene-export) | A private form must rewind its entire draft. |
 | Reconciling two copies of the same shape | [I-002: Choose the winning element revision](#i-002-choose-the-winning-element-revision) | Independent edits within one shape must both survive. |
 | Ordering layers inserted by different clients | [I-003: Break position ties before repairing indices](#i-003-break-position-ties-before-repairing-indices) | A single writer's complete array is authoritative. |
+| Reporting a multi-file upload | [I-004: Separate batch prerequisites from item failures](#i-004-separate-batch-prerequisites-from-item-failures) | Every attachment is required before the result is usable. |
+| Sending deletions to offline peers | [I-005: Retain deletions across incremental updates](#i-005-retain-deletions-across-incremental-updates) | The receiver replaces its entire private snapshot. |
 
 ## I-001: Separate undo history from scene export
 
@@ -41,6 +43,26 @@ Graph evidence: `clearAppStateForLocalStorage` (327-329); inbound `saveDataState
 **Cost and alternative.** Sorting and repair have distinct owners; repair may mutate selected element objects and cannot always infer which element moved. This is not a guarantee for arbitrary missing keys. With a single authoritative complete order, use the supplied array instead. For a known local move, the [move-aware path](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/packages/element/src/fractionalIndex.ts#L175-L215) proposes keys for the moved group, validates the candidate list before mutation, and falls back to a general repair. An array encodes an order cheaply, but an isolated remote element does not carry its array position relative to absent neighbors.
 
 **Check.** The [opposite-order input](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/packages/excalidraw/tests/data/reconcile.test.ts#L343-L361) expects A then B although both have key `a0`; another [helper assertion](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/packages/excalidraw/tests/data/reconcile.test.ts#L84-L90) checks output key uniqueness. **Proposed, not run:** make separate fresh inputs for each peer, insert B and A at the same valid key, swap arrival order, then reconcile again. Assert both IDs survive in A,B order with strictly increasing keys. Checking only IDs would miss an unrepaired key; checking only uniqueness would miss divergent draw order.
+
+## I-004: Separate batch prerequisites from item failures
+
+**Use when.** An attachment exporter needs one storage client for the batch, but individual objects can succeed or fail independently. A shared initialization failure means no item could have been attempted. It should not look like a successfully completed batch.
+
+**Observed.** [Acquire the SDK before entering the per-file catch](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/excalidraw-app/data/firebase.ts#L144-L173). Failure there rejects the batch; after acquisition, each upload contributes its ID to either the saved or errored list. The [lazy loader](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/excalidraw-app/data/firebase.ts#L49-L73) shares its in-flight promise and clears the cached promise on rejection. That permits a later call to try again; it does not schedule a retry or guarantee module recovery.
+
+**Why the boundary matters.** The [share-link exporter](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/excalidraw-app/data/index.ts#L276-L305) has already posted the scene when it awaits the files. A rejected prerequisite reaches its error return with no URL; a *resolved* partial result is not inspected and the URL is returned. Moving SDK loading inside each item's catch can therefore present a successful share link when no storage client ever loaded. Conversely, do not copy this caller's success criterion for an archive whose manifest promises every attachment: inspect all results before exposing the URL, and separately decide how to clean up a scene already posted. Neither a rejected promise nor a withheld URL rolls back that first write.
+
+**Check.** The [mocked chunk-load failure](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/excalidraw-app/tests/firebase.test.ts#L7-L21) expects save to reject; it does not assert retries or scene rollback. **Proposed:** with two files, make initialization fail and expect a batch error; then initialize successfully and reject only the second upload. Expect one saved ID and one errored ID. A strict publisher must withhold the URL in *both* cases; this pin's caller only does so for the rejection.
+
+## I-005: Retain deletions across incremental updates
+
+**Use when.** A receiver keeps local-only records while merging, so omitting an item cannot communicate that it was deleted. Send a versioned deleted record long enough to cover the expected reconnection window.
+
+**Observed.** The [sync filter](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/excalidraw-app/data/index.ts#L43-L63) handles deleted elements first: keep them only while their update time is strictly newer than the cutoff. Only live elements pass through the size predicate. The [stored-room merge](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/excalidraw-app/data/firebase.ts#L220-L237) restores, filters, reconciles and filters again. The [local-only pass](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/packages/excalidraw/data/reconcile.ts#L104-L110) explains the failure of simply dropping deletions. Counterexample: the [private local save](https://github.com/excalidraw/excalidraw/blob/ea74995af2260a06eae269a4fc814d7b574dbd71/excalidraw-app/data/LocalData.ts#L80-L98) replaces the scene array with non-deleted elements. There, storing a deleted object is not needed just to keep it out of the next snapshot.
+
+**Cost and limit.** Tombstones consume space and travel in updates. Time-based expiry bounds how long the deletion is represented, not how long every peer was actually offline. For replicas allowed to reconnect arbitrarily late, require an authoritative resync or an acknowledgement-based collection rule; do not promise that the timestamp rule alone prevents resurrection.
+
+**Proposed check, not run:** freeze time, give one peer a live A at revision 1 and the other a freshly deleted A at revision 2. The sync projection should carry the deleted winner; the private snapshot should omit A. Repeat with the deletion exactly at the cutoff: it is excluded, so the merge receiving no A cannot erase its local-only revision. This distinguishes an expiry policy from a delivery guarantee.
 
 ## Source and Declared Coverage
 

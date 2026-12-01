@@ -1,4 +1,4 @@
-# SQLite: Pager and Membership Decisions
+# SQLite: Storage, Testing and Build Decisions
 
 | Task | Decision | When the alternative wins |
 | --- | --- | --- |
@@ -6,6 +6,8 @@
 | Track which original pages have a journal record | [I-002: Adapt the membership representation](#i-002-adapt-the-membership-representation) | The entire domain fits comfortably in a direct bitmap. |
 | Remove an entry during error cleanup | [I-003: Rebuild a short probe chain](#i-003-rebuild-a-short-probe-chain) | Deletes are frequent enough to justify maintaining deletion metadata. |
 | Check an adaptive structure against simple semantics | [I-004: Test the reference comparison](#i-004-test-the-reference-comparison) | A full independent reference cannot fit at the target scale. |
+| Ship an optional grammar feature in generated C | [I-005: Separate parser capability from enablement](#i-005-separate-parser-capability-from-enablement) | A feature only changes compiled C, not generated tables. |
+| Distribute a CLI with an embedded engine | [I-006: Separate embedding from static linkage](#i-006-separate-embedding-from-static-linkage) | The deployment must run without dynamic dependencies at all. |
 
 ## I-001: Quarantine the Suspect Cache
 
@@ -44,6 +46,22 @@ Scope: pinned [public-domain SQLite source](https://github.com/sqlite/sqlite/blo
 **Task.** A successful return from a representation change doesn't prove the old members survived. For a tractable domain, run the same operations on the optimized structure and a flat bit array with independent indexing. [The built-in test](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/bitvec.c#L394-L414) allocates both, [mutates them](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/bitvec.c#L438-L467), then [compares each valid bit and frees both](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/bitvec.c#L474-L494). Test the comparator as well: opcode 5 sets only the reference. [Two Tcl controls](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/test/bitvec.test#L20-L35) require the *position* of the mismatch (1 or 234), not just a nonzero result. A test that accidentally interrogates the optimized structure twice would wrongly pass ordinary traces and fail these controls.
 
 **Limit and alternative.** A flat oracle costs memory proportional to the domain and a full final scan; matching final states says nothing about an intermediate mistake that was later overwritten. For critical intermediate states, break the trace into shorter prefixes. For domains too large for the oracle, pair smaller exact comparisons with large-domain completion or invariant checks. The [nonpositive-size branch](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/bitvec.c#L402-L412) omits the reference, so a zero there is not evidence of exact equality. The Tcl workload and failure/mismatch controls were read, not run.
+
+## I-005: Separate Parser Capability from Enablement
+
+**Task.** Ship a single pre-generated source file to clients that do not run your grammar generator. A downstream compiler flag cannot put a missing production back into generated parse tables. SQLite's [DELETE grammar](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/parse.y#L981-L998) distinguishes two decisions: Lemon can include the extended production when either the enable or capability flag is present; inside its generated action, the C compiler independently decides whether to accept the clause. In a capable but disabled build, [the error helper](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/src/parse.y#L142-L161) reports the clause and releases its expressions. Without the production, the shorter grammar has no such clause to pass along.
+
+**What to ship.** Derive the capability from the artifact, not from the packaging command's intention: [the amalgamator](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/tool/mksqlite3c.tcl#L151-L161) inspects the generated parser for the guarded action and emits the capability marker when found. [The consumer rule](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/autoconf/Makefile.in#L135-L140) compiles the shipped C; it does not rerun Lemon. A capable artifact lets clients select behavior at compile time without running generators, at the cost of carrying the larger grammar. A fixed minimal build can omit the production. A purely C-level switch needs no parser-capability protocol.
+
+**Discriminating check.** [The capability-gated fixture](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/test/wherelimit.test#L38-L95) expects a five-row delete to leave 20 of 25 rows; an ordinary delete is its control. Read, not run. Proposed packaging check: compile the *same capable artifact* with enablement on and off; assert the bounded delete works only in the enabled binary, and plain DELETE works in both. Then try a fresh generation without the extended grammar: a downstream flag alone must not be considered proof of support. A skipped capability-gated test does not validate the disabled case.
+
+## I-006: Separate Embedding from Static Linkage
+
+**Task.** Package a shell that must use the intended engine version. That requirement does not imply that libc, terminal support and every other dependency must also be static. The bundle's [shell dependency and link rules](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/autoconf/Makefile.in#L220-L252) select either the bundled engine source or a local shared library. A second flag independently adds `-static`. Keep both the link inputs and the target prerequisites tied to the same engine choice; otherwise the build can link before its selected library exists.
+
+**Alternative and counterexample.** Link against a shared engine when multiple applications should consume the same independently updated library. Embed the engine when the CLI must not rely on finding that library at runtime. Request a fully static executable only when deployment also requires the other dependencies to be static and those archives exist. [Bundle configure](https://github.com/sqlite/sqlite/blob/acfc08509d16b1c8cc6923e72add62ca889cdc24/autoconf/auto.def#L12-L25) rejects a fully static shell combined with disabling engine embedding; if a shared engine is required but shared-library generation was disabled, it enables that build and reports why.
+
+**Proposed check, not run.** On an ELF target, inspect the executable's dynamic dependencies, not its filename. The embedded configuration should not need a separate SQLite library but can still need system libraries. Compare it with the shared-engine variant and the explicitly fully static variant; also verify the contradictory configuration is rejected before linking. These rules describe the bundled POSIX makefile, not every SQLite distribution.
 
 ## Coverage and Handoff
 
