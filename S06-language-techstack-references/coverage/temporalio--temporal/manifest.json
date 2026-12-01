@@ -1,0 +1,25 @@
+{
+  "repo": "temporalio/temporal",
+  "origin": "https://github.com/temporalio/temporal.git",
+  "sha": "873017418f37729b74e6d939f1d77a385914b82d",
+  "denominator": 4341,
+  "owner": "C",
+  "review_lane": "D",
+  "tree_pointer_base": "workspace root",
+  "tree_pointer": "ignore-repos/.s06-trees/temporalio--temporal/873017418f37729b74e6d939f1d77a385914b82d/tree.nul",
+  "license": "MIT",
+  "status": "partial",
+  "receipt_format": "One current JSONL row per path; spans are zero-based half-open pinned blob bytes. Absent paths pending.",
+  "counts": {
+    "read": 1,
+    "nontext-inspected": 0,
+    "partial": 4,
+    "pending": 4336,
+    "blocked": 0
+  },
+  "next": {
+    "path": "service/history/workflow/mutable_state_impl.go",
+    "line": 2809,
+    "byte": 108906
+  }
+}

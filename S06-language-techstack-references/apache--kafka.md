@@ -1,4 +1,25 @@
-# Rebuild stale key state after delete markers expire
+# Kafka: Compacted state and producer progress
+
+| When I need to... | Decision | What changes the choice |
+| --- | --- | --- |
+| Resume a stale keyed projection | [I-001](#i-001-rebuild-stale-key-state-after-delete-markers-expire) | Replace stale state if a required delete could already have disappeared. |
+| Rewrite batches whose payloads are obsolete | [I-002](#i-002-preserve-producer-progress-independently-of-payload) | Drop the empty header only when neither producer progress nor the offset boundary needs it. |
+
+## Architecture and Guarantees
+
+A compacted partition serves more than its key readers. The broker's log owns producer progress and the high watermark; the cleaner rewrites segments; the record filter decides what survives in each rewritten batch. The graph connects cleanSegments to cleanInto, with cleaner tests and log configuration in the same five-file Java index. That is a broker-storage slice, not the architecture of all 7,686 pinned paths. In particular the journey does not establish a client retry guarantee or external exactly-once effects.
+
+### Journey: Compact away a producer's last data record
+
+The [segment caller](https://github.com/apache/kafka/blob/985c808378e55197c87a5bfb61df50c81b69d7be/storage/src/main/java/org/apache/kafka/storage/internals/log/Cleaner.java#L240-L287) obtains the last records of active producers and supplies that map and the log's high watermark to the rewrite. The [batch decision](https://github.com/apache/kafka/blob/985c808378e55197c87a5bfb61df50c81b69d7be/storage/src/main/java/org/apache/kafka/storage/internals/log/Cleaner.java#L387-L426) compares the batch's last offset to the active producer's last data offset. If no data offset is recorded, it instead checks for a control batch with the recorded epoch. A matching batch with a producer ID may survive even empty. So may the batch ending immediately before the high watermark, for a different reason: removing it could lose offset information. Neither rule says to keep a superseded key's value. A [separate record predicate](https://github.com/apache/kafka/blob/985c808378e55197c87a5bfb61df50c81b69d7be/storage/src/main/java/org/apache/kafka/storage/internals/log/Cleaner.java#L429-L456) can discard every payload when the batch header still matters.
+
+## I-002: Preserve producer progress independently of payload
+
+When rewriting a replayable log, ask which reader needs the header after the last business value is gone. Consider the [aborted-transaction fixture](https://github.com/apache/kafka/blob/985c808378e55197c87a5bfb61df50c81b69d7be/storage/src/test/java/org/apache/kafka/storage/internals/log/LogCleanerTest.java#L1263-L1293): after cleaning it expects no keys, yet the producer's last sequence is 2. A later append advances that sequence to 4; cleaning again no longer needs the old empty batch at offset 2. The [sequence-reuse case](https://github.com/apache/kafka/blob/985c808378e55197c87a5bfb61df50c81b69d7be/storage/src/test/java/org/apache/kafka/storage/internals/log/LogCleanerTest.java#L963-L999) deliberately starts two batches at sequence zero. Comparing sequence numbers alone would mistake the older batch for the current one. Identify the required batch by its position in the log, not just an equal counter.
+
+For a broker rewrite, keeping a small header can be necessary even when keeping any payload would be wrong. For an application exporting only current keyed values, synthesizing rows for empty batches would introduce data that does not exist. Only discard the last progress carrier in a replayable format when another retained carrier supplies the same required state and no independent offset rule needs it. Check payload offsets, batch offsets and per-producer progress separately; equal key sets cannot distinguish these implementations. Fixture expectations read, not run.
+
+## I-001: Rebuild stale key state after delete markers expire
 
 **Decision.** For a keyed projection consuming a compacted Kafka partition, resume into existing local state only when you can account for deletes since its checkpoint. If the consumer may have missed a tombstone that the cleaner has already removed, discard or replace the stale projection before replay. Rewinding an offset without clearing the map does not delete an old key. The objective is correct current state, not recovery of every historical event.
 

@@ -1,5 +1,24 @@
 # Reuse layout only inside proven boundaries
 
+## Find the Decision
+
+| Task | Decision | Choose differently when |
+| --- | --- | --- |
+| Recompute geometry after a style change | [I-001: Reuse layout only inside proven boundaries](#i-001-reuse-layout-only-inside-proven-boundaries) | A descendant still depends on a containing block outside the proposed boundary. |
+| Dispatch frame callbacks that can cancel each other | [I-002: Close admission without closing cancellation](#journey-cancel-a-later-callback-during-an-animation-frame) | Selecting the batch is the point at which work becomes irrevocable. |
+
+## Architecture and Guarantees
+
+Rendering a document involves both scheduling work and computing geometry. The sparse graph sees the DOM/layout slice (eight file nodes, C++ and Rust among them) of a 54,076-path tree. Its layout boundary is useful for I-001, but neither graph search nor inbound trace located frame dispatch. On the window path, [registration asks the page client for a frame and returns a handle](https://github.com/LadybirdBrowser/ladybird/blob/0c63934064ea5e321960e82692107c95ca7afc78/Libraries/LibWeb/HTML/Window.cpp#L2118-L2140); the rendering loop, not an individual layout box, decides when to run the callbacks.
+
+### Journey: Cancel a later callback during an animation frame
+
+**I-002: Close admission without closing cancellation.** The [event loop](https://github.com/LadybirdBrowser/ladybird/blob/0c63934064ea5e321960e82692107c95ca7afc78/Libraries/LibWeb/HTML/EventLoop/EventLoop.cpp#L1097-L1108) computes a document-relative timestamp, runs its ordinary frame callbacks, then runs its after-callbacks. The [window dispatch](https://github.com/LadybirdBrowser/ladybird/blob/0c63934064ea5e321960e82692107c95ca7afc78/Libraries/LibWeb/HTML/Window.cpp#L291-L299) calls the document window's driver. At the start of that turn the [driver moves both pending collections into executing collections](https://github.com/LadybirdBrowser/ladybird/blob/0c63934064ea5e321960e82692107c95ca7afc78/Libraries/LibWeb/HTML/AnimationFrameCallbackDriver.cpp#L45-L71). A callback registered from inside another therefore waits for a later invocation. Yet the current collection remains addressable: removal checks pending **and executing** handles, and the driver takes the next entry only as it is about to call it.
+
+Why not copy the callbacks to a list and forget the handles? The [three-callback fixture](https://github.com/LadybirdBrowser/ladybird/blob/0c63934064ea5e321960e82692107c95ca7afc78/Tests/LibWeb/Text/input/HTML/cancelAnimationFrame-from-earlier-callback.html#L4-L14) registers A, B and C. A removes B; the [expected transcript](https://github.com/LadybirdBrowser/ladybird/blob/0c63934064ea5e321960e82692107c95ca7afc78/Tests/LibWeb/Text/expected/HTML/cancelAnimationFrame-from-earlier-callback.txt#L1-L2) contains A and C. A detached list with no cancellation check would run B; draining a single live queue would let a self-registering A consume the current turn. Maintaining the two collections buys both properties. For an irrevocable batch, where selection is the documented point of commitment, a simple snapshot is enough. Cancellation here does not interrupt a callback already running, and these source reads establish neither frame rate nor worker-thread behavior. Fixture read, not run.
+
+## I-001: Reuse layout only inside proven boundaries
+
 **Default:** Treat a class change as an input change, not a limit on where geometry can change. Reuse the previous layout outside a subtree only when the layout engine knows how to lay that subtree out against still-valid external inputs. Otherwise do the wider pass. The invariant is correct geometry for *dependent* boxes, not just for the element whose class changed.
 
 **Observed.** Ladybird's [class-toggle fixture](https://github.com/LadybirdBrowser/ladybird/blob/0c63934064ea5e321960e82692107c95ca7afc78/Tests/LibWeb/Text/input/css/style-engine/restyle-relayout.html#L4-L24) changes a box from 50 by 50 to 120 by 30. Its [expected geometry](https://github.com/LadybirdBrowser/ladybird/blob/0c63934064ea5e321960e82692107c95ca7afc78/Tests/LibWeb/Text/expected/css/style-engine/restyle-relayout.txt#L1-L4) moves the following sibling's top from 50 to 30 and shrinks the parent from 60 to 40. That fixture establishes the visible dependency, not which optimization ran.

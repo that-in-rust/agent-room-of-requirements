@@ -1,0 +1,1 @@
+{"path":"layout/base/PresShell.cpp","mode":"100644","type":"blob","oid":"306ce496621665ae272147e6a6209bfcf9c185e3","size":487337,"spans":[[113650,115661],[133440,137311],[138194,139336],[166967,168601]],"status":"partial","note":"Fragment dispatch, replacement of pending target, interruptible flush, cancellation versus first-reflow deferral, and post-layout retry."}

@@ -1,5 +1,24 @@
 # Separate body ownership from connection reuse
 
+## Find the Decision
+
+| Task | Decision | Choose differently when |
+| --- | --- | --- |
+| Abandon the rest of a response | [I-001: Separate body ownership from connection reuse](#i-001-separate-body-ownership-from-connection-reuse) | Finishing a bounded remainder is cheaper than reconnecting. |
+| Retire a server connection during a request | [I-002: Keep driving the final exchange](#journey-retire-an-http1-server-connection) | A hard shutdown deadline outweighs finishing the response. |
+
+## Architecture and Guarantees
+
+Hyper serves an HTTP/1 connection through a future driven by its caller. The dispatcher coordinates the service and protocol; the connection state machine decides whether another exchange can start. The accept loop is outside both. The sparse graph maps client, body, server and protocol (eight file nodes against 141 paths). It distinguishes the dispatcher and connection methods both named disable_keep_alive, but reports no callers for the qualified dispatcher method; the [server API](https://github.com/hyperium/hyper/blob/aae34e972239d1c960a1f746bdca5eaf1bb5f0ec/src/server/conn/http1.rs#L129-L141) supplies that call directly.
+
+### Journey: Retire an HTTP/1 server connection
+
+**I-002: Keep driving the final exchange.** Shutdown is a change to what the connection will do next, not a synchronous close or a new background task. The [per-connection example](https://github.com/hyperium/hyper/blob/aae34e972239d1c960a1f746bdca5eaf1bb5f0ec/examples/graceful_shutdown.rs#L64-L92) retains the pinned future when a timer fires, signals it, then polls it again in the next interval. The [dispatcher](https://github.com/hyperium/hyper/blob/aae34e972239d1c960a1f746bdca5eaf1bb5f0ec/src/proto/h1/dispatch.rs#L95-L105) handles a connection on which no read or write has begun. The [protocol](https://github.com/hyperium/hyper/blob/aae34e972239d1c960a1f746bdca5eaf1bb5f0ec/src/proto/h1/conn.rs#L912-L920) closes an idle connection but disables reuse for an active one. When read and write both reach their keep-alive boundary, [disabled reuse closes instead of entering idle](https://github.com/hyperium/hyper/blob/aae34e972239d1c960a1f746bdca5eaf1bb5f0ec/src/proto/h1/conn.rs#L1109-L1132).
+
+The [partial-request fixture](https://github.com/hyperium/hyper/blob/aae34e972239d1c960a1f746bdca5eaf1bb5f0ec/tests/server.rs#L1215-L1256) signals shutdown between two parts of a request, continues driving the server, and expects a 200 response announcing close. In the [post-response control](https://github.com/hyperium/hyper/blob/aae34e972239d1c960a1f746bdca5eaf1bb5f0ec/tests/server.rs#L1275-L1305) the peer instead reads EOF. Neither test sets a maximum time an incomplete request may take; both were read, not run. For a rolling restart, stop accepting separately and retain the active drivers while the grace period lasts. If the deadline expires, abort deliberately and report unfinished work as such. Dropping the driver immediately and calling it graceful would give the application a shorter stop time by taking the last response away from the client.
+
+## I-001: Separate body ownership from connection reuse
+
 For an HTTP/1 response you need in full, keep the connection driver running, consume frames to completion, and release each data chunk when its consumer is done. If the remaining body is unwanted, choose explicitly between draining it within a budget and abandoning it. **Dropping the body is not a promise that the connection can immediately carry another response.** The invariant is that the next HTTP message cannot begin in the middle of this one.
 
 **Observed in [Hyper 1.13.0, MIT](https://github.com/hyperium/hyper/blob/aae34e972239d1c960a1f746bdca5eaf1bb5f0ec/Cargo.toml#L1-L10).** For a nonempty HTTP/1 message the [dispatcher creates a channel](https://github.com/hyperium/hyper/blob/aae34e972239d1c960a1f746bdca5eaf1bb5f0ec/src/proto/h1/dispatch.rs#L329-L340), keeps the sender and hands out the receiver. The [body implementation](https://github.com/hyperium/hyper/blob/aae34e972239d1c960a1f746bdca5eaf1bb5f0ec/src/body/incoming.rs#L143-L176) yields owned `Frame<Bytes>` values and handles trailers separately. A delivered chunk is no longer a borrow of the body that produced it. Dropping your handle releases your ownership, not necessarily the backing allocation if another handle still owns it; this trace measures neither copying nor retained heap.

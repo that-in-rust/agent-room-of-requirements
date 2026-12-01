@@ -1,0 +1,30 @@
+{
+  "repo": "mozilla-firefox/firefox",
+  "origin": "https://github.com/mozilla-firefox/firefox.git",
+  "sha": "364f744e37ecfda379131b337c41c0d15c2f566c",
+  "denominator": 493720,
+  "tree": "ignore-repos/.s06-trees/mozilla-firefox--firefox/364f744e37ecfda379131b337c41c0d15c2f566c/tree.nul",
+  "tree_relative_to": "workspace root",
+  "inventory_method": "Byte-identical to recursive NUL Git tree of detached pin",
+  "owner": "B",
+  "review_lane": "C",
+  "status": "partial",
+  "license": "MPL 2.0 in inspected engine header; fixture terms may differ.",
+  "missing_receipts": "pending",
+  "shards": [
+    "0001.jsonl"
+  ],
+  "counts": {
+    "read": 0,
+    "nontext-inspected": 0,
+    "partial": 1,
+    "pending": 493719,
+    "blocked": 0
+  },
+  "cursor": {
+    "path": "layout/base/PresShell.cpp",
+    "line": 3921,
+    "byte": 139336
+  },
+  "spans_unit": "zero-based half-open byte offsets within the pinned blob"
+}

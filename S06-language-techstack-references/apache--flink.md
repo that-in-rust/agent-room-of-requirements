@@ -1,5 +1,26 @@
 # Decide when a window result becomes final
 
+## Find the Decision
+
+| Task | Decision | When the alternative wins |
+| --- | --- | --- |
+| Publish a late correction to a tumbling window | [I-001](#i-001-choose-when-a-window-result-is-final) | Use zero grace and a side output when consumers cannot replace an earlier total. |
+| Combine two sessions bridged by a new interval | [I-002](#journey-merge-two-in-flight-sessions) | For fixed disjoint windows, the logical interval is already a stable state namespace. |
+
+## Architecture and Guarantees
+
+In Java DataStream, the assigner supplies windows, the keyed operator owns accumulated values, and the trigger decides when the operator may emit. These are different jobs even when a tumbling window makes them appear to share one identity. The sparse graph connects both timer callbacks and `processElement` to the window-set lookup. The 27,702-path tree also contains similarly named merge sets in the newer DataStream extension and Table runtime; this trace is specifically the classic runtime operator. The helper and its test were missing from the graph and read from their pinned blobs.
+
+### Journey: Merge two in-flight sessions
+
+**I-002: Keep a session's public interval separate from its accumulator address.** For the [current key and a merge-capable assigner](https://github.com/apache/flink/blob/baa408c46db59ba0304b5b8a9048b2e5c0aca770/flink-runtime/src/main/java/org/apache/flink/streaming/runtime/operators/windowing/WindowOperator.java#L296-L317), adding one record may change the boundaries of sessions that already have contents. Allocating an empty accumulator at the new bounds would lose both histories. Instead, the [merge set](https://github.com/apache/flink/blob/baa408c46db59ba0304b5b8a9048b2e5c0aca770/flink-runtime/src/main/java/org/apache/flink/streaming/runtime/operators/windowing/MergingWindowSet.java#L176-L215) chooses an existing state namespace, maps the combined interval to it and removes that target from the list of state namespaces to fold in. The incoming interval has no prior contents to contribute. Reusing a surviving namespace avoids treating a mere boundary extension as a reason to copy its existing accumulator.
+
+There are two distinct cleanup jobs. The [operator callback](https://github.com/apache/flink/blob/baa408c46db59ba0304b5b8a9048b2e5c0aca770/flink-runtime/src/main/java/org/apache/flink/streaming/runtime/operators/windowing/WindowOperator.java#L353-L368) asks the trigger to merge, clears the obsolete logical triggers and cleanup timers, and merges the other physical namespaces into the survivor. The [rest of the caller](https://github.com/apache/flink/blob/baa408c46db59ba0304b5b8a9048b2e5c0aca770/flink-runtime/src/main/java/org/apache/flink/streaming/runtime/operators/windowing/WindowOperator.java#L378-L406) adds the incoming value under the mapped namespace, but fires, emits and schedules cleanup under the **combined interval**. It persists the mapping. Using the physical address as the output label would report the wrong session; treating that address as another source to add could count its contents twice.
+
+The [bridge fixture](https://github.com/apache/flink/blob/baa408c46db59ba0304b5b8a9048b2e5c0aca770/flink-streaming-java/src/test/java/org/apache/flink/streaming/runtime/operators/windowing/MergingWindowSetTest.java#L227-L267) starts with intervals [5,8) and [10,13), then inserts [8,10). It requires [5,13) as the result but permits either old namespace as the survivor. Reinserting the contained [5,8) does not request another merge. Read, not run: it checks mapping and callback arguments with mock state, not checkpoint recovery or retraction of previously published rows. For fixed buckets whose boundaries cannot move, use the bucket itself as the namespace and avoid maintaining this mapping. For a sink that already published both old sessions, design how those rows will be superseded; merging operator state alone does not retract them.
+
+## I-001: Choose when a window result is final
+
 Use a nonzero allowed lateness only when the consumer can replace a previously published result for the **same key and window**. Otherwise use zero grace and route too-late records to a side output when they must be reconciled. A watermark can trigger a result before its state is cleaned up. Publishing twice is valid; adding both totals as independent facts is not.
 
 **Observed in Flink's Java DataStream operator.** The [public window API](https://github.com/apache/flink/blob/baa408c46db59ba0304b5b8a9048b2e5c0aca770/flink-runtime/src/main/java/org/apache/flink/streaming/api/datastream/WindowedStream.java#L116-L146) defaults allowed lateness to zero and configures the late output separately. A [tumbling event-time window](https://github.com/apache/flink/blob/baa408c46db59ba0304b5b8a9048b2e5c0aca770/flink-runtime/src/main/java/org/apache/flink/streaming/api/windowing/assigners/TumblingEventTimeWindows.java#L89-L91) uses an [event-time trigger](https://github.com/apache/flink/blob/baa408c46db59ba0304b5b8a9048b2e5c0aca770/flink-runtime/src/main/java/org/apache/flink/streaming/api/windowing/triggers/EventTimeTrigger.java#L36-L57): it fires at the maximum timestamp and fires immediately for an accepted element when the watermark has already reached that timestamp. Neither action waits for a wall-clock grace period.

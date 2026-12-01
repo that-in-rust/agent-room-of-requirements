@@ -1,0 +1,30 @@
+{
+  "repo": "apache/kafka",
+  "origin": "https://github.com/apache/kafka.git",
+  "sha": "985c808378e55197c87a5bfb61df50c81b69d7be",
+  "denominator": 7686,
+  "tree": "ignore-repos/.s06-trees/apache--kafka/985c808378e55197c87a5bfb61df50c81b69d7be/tree.nul",
+  "tree_relative_to": "workspace root",
+  "inventory_method": "Byte-identical to recursive NUL Git tree of detached pin",
+  "owner": "B",
+  "review_lane": "C",
+  "status": "partial",
+  "license": "Apache-2.0 at root; individual notices not audited.",
+  "missing_receipts": "pending",
+  "shards": [
+    "0001.jsonl"
+  ],
+  "counts": {
+    "read": 0,
+    "nontext-inspected": 0,
+    "partial": 2,
+    "pending": 7684,
+    "blocked": 0
+  },
+  "cursor": {
+    "path": "storage/src/main/java/org/apache/kafka/storage/internals/log/Cleaner.java",
+    "line": 467,
+    "byte": 23450
+  },
+  "spans_unit": "zero-based half-open byte offsets within the pinned blob"
+}

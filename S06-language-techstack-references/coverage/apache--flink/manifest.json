@@ -1,0 +1,26 @@
+{
+  "repo": "apache/flink",
+  "origin": "https://github.com/apache/flink.git",
+  "sha": "baa408c46db59ba0304b5b8a9048b2e5c0aca770",
+  "denominator": 27702,
+  "owner": "D",
+  "review_lane": "A",
+  "tree_pointer_base": "workspace root",
+  "tree_pointer": "ignore-repos/.s06-trees/apache--flink/baa408c46db59ba0304b5b8a9048b2e5c0aca770/tree.nul",
+  "tree_method": "git ls-tree -r -z --full-tree at sha; one record per path",
+  "status": "partial",
+  "missing_receipt": "pending",
+  "license": "Apache-2.0 per inherited guide; license not reread in this journey.",
+  "totals": {
+    "read": 0,
+    "partial": 3,
+    "pending": 27699,
+    "nontext-inspected": 0,
+    "blocked": 0
+  },
+  "cursor": {
+    "path": "flink-runtime/src/main/java/org/apache/flink/streaming/runtime/operators/windowing/MergingWindowSet.java",
+    "line": 1,
+    "byte": 0
+  }
+}

@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 16:26:06Z
+- Updated: 2026-12-01 16:28:49Z
 - Current Phase: Green
 - Status: Reopened under the revised PRD. Earlier 32-file acceptance describes the first pass only; no reference is accepted against the deeper standard yet.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -952,3 +952,26 @@ Architecture sweep publication: 15 guides have an evidence-backed map/journey an
 
 #### Performance/Metrics:
 - 15/32 mapped and journey-checked for this snapshot; 0/32 fully accepted; 96 written, 16 new since restart. Concurrent remote history preserved by fast-forward publication; no force push.
+
+### Session: 2026-12-01 16:28:49Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- index_and_source: passed - 32 new decisions reach their bodies; 199 pinned map/journey ranges and 258 numbered-entry ranges checked. Full index, S06-only staging, frozen path/oid/span integrity, whitespace and existing library checks passed. 269 text paths fully read, 10 nontext-inspected and 80 partially read in the snapshot.
+- E_reviews_F_first_four: passed with limits - SQLite I-007: composite tenant+invoice identity versus a global row ID. Linux I-002: a stopped calibration sequence is not automatically rolled back; shadow registers would alter recovery. Iceberg I-002: append-only artifact indexing includes later withdrawals, unlike a current catalog. MySQL I-002: report start is not first read; isolation and read-view timing change included receipts. Pinned fixtures read, not run. Collector was not ready at first inspection; E now reassigned there. Four new entry verdicts, zero whole-repo acceptances.
+
+#### Implementation Progress:
+- New wave includes Iceberg append history versus current table contents, PostgreSQL constraint enforcement and Kubernetes TTL revalidation. Original findings and IDs retained. Ripgrep placeholders now have substantive bodies; do not double-count their prior index labels. No confirmed merges; Grafana cited-range correction predated this restart and is not a new idea.
+
+#### Current Focus:
+112 written repo-level decisions; 32 genuinely new vs the 80-entry launch baseline. 31/32 guides have source-backed maps and journeys in this snapshot.
+
+#### Next Steps:
+- A hyperium--hyper {path: tests/server.rs, line: 1309, byte: 35361}; B postgres--postgres {path: src/backend/executor/execIndexing.c, line: 1111, byte: 36965}; C temporalio--temporal {path: service/history/workflow/mutable_state_impl.go, line: 2809, byte: 108906}; D apache--flink {path: flink-runtime/src/main/java/org/apache/flink/streaming/runtime/operators/windowing/MergingWindowSet.java, line: 1, byte: 0}; E kubernetes--kubernetes {path: pkg/controller/ttlafterfinished/ttlafterfinished_controller.go, spans: [[0, 4683]]}; F open-telemetry--opentelemetry-collector internal/fanoutconsumer/traces_test.go bytes [0,2903) of 7141.. Lane B still owes bytes in this snapshot; each assigned non-author checks the new journeys. Use the latest lane manifests if newly advanced.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 112 written; 32 new; four confirmed fresh independent entry passes at this checkpoint; 31 mapped, 0 fully accepted. Existing receipt denominator remains 1,045,448.

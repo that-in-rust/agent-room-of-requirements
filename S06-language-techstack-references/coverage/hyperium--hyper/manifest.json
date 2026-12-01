@@ -1,0 +1,21 @@
+{
+  "repo": "hyperium/hyper",
+  "origin": "https://github.com/hyperium/hyper.git",
+  "sha": "aae34e972239d1c960a1f746bdca5eaf1bb5f0ec",
+  "denominator": 141,
+  "owner": "A",
+  "review_lane": "B",
+  "tree_base": "workspace root",
+  "tree": "ignore-repos/.s06-trees/hyperium--hyper/aae34e972239d1c960a1f746bdca5eaf1bb5f0ec/tree.nul",
+  "status": "partial",
+  "receipt_convention": "Unique paths across JSONL shards, half-open byte spans in pinned blobs; absent rows are pending.",
+  "text_read": 1,
+  "partial_paths": 4,
+  "pending": 136,
+  "last_shard": "0001.jsonl",
+  "next_read": {
+    "path": "tests/server.rs",
+    "line": 1309,
+    "byte": 35361
+  }
+}

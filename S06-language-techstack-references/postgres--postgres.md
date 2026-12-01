@@ -1,4 +1,25 @@
-# Let the unique index decide concurrent inserts
+# PostgreSQL: Index enforcement and leaf maintenance
+
+| When I need to... | Decision | What changes the choice |
+| --- | --- | --- |
+| Arbitrate competing inserts | [I-001](#i-001-let-the-unique-index-decide-concurrent-inserts) | Use separate identities when both events must survive. |
+| Make room for another indexed row version | [I-002](#i-002-use-update-hints-to-schedule-cleanup-not-suppress-writes) | Skip cleanup when the tuple fits; split if safe cleanup cannot free enough space. |
+
+## Architecture and Guarantees
+
+The executor knows which columns an update targeted. The index access method knows the new tuple's heap location; the B-tree leaf code knows whether it will fit. None of those facts substitutes for the others. The graph covers three C files of 7,765 frozen paths, with separate clusters for executor constraint checks, leaf insertion, splits and vacuum. It traces _bt_doinsert to _bt_findinsertloc; the executor file has a partial parse. The linked calls, not a guessed edge through the access-method interface, establish how the hint reaches the leaf.
+
+### Journey: Insert a new row version into a full index leaf
+
+On an update requiring index insertion, the [executor passes both the heap TID and a per-index hint](https://github.com/postgres/postgres/blob/026b3b282a4a18801d22b85509dbf6868f48168e/src/backend/executor/execIndexing.c#L439-L457). For a plain key, [the hint looks for overlap with updated key columns](https://github.com/postgres/postgres/blob/026b3b282a4a18801d22b85509dbf6868f48168e/src/backend/executor/execIndexing.c#L1054-L1110); it ignores INCLUDE payload in that comparison and isn't a byte comparison of the old and new rows. The [B-tree entry point forms the tuple with its new TID](https://github.com/postgres/postgres/blob/026b3b282a4a18801d22b85509dbf6868f48168e/src/backend/access/nbtree/nbtree.c#L212-L229), then the [insert locates a slot and inserts](https://github.com/postgres/postgres/blob/026b3b282a4a18801d22b85509dbf6868f48168e/src/backend/access/nbtree/nbtinsert.c#L256-L265). It does not skip insertion on the strength of the hint.
+
+## I-002: Use update hints to schedule cleanup, not suppress writes
+
+The [heapkeyspace insertion path](https://github.com/postgres/postgres/blob/026b3b282a4a18801d22b85509dbf6868f48168e/src/backend/access/nbtree/nbtinsert.c#L911-L923) tries local cleanup when there is insufficient room. [Simple deletion](https://github.com/postgres/postgres/blob/026b3b282a4a18801d22b85509dbf6868f48168e/src/backend/access/nbtree/nbtinsert.c#L2754-L2797) can free enough space to return immediately. Otherwise the [next choices](https://github.com/postgres/postgres/blob/026b3b282a4a18801d22b85509dbf6868f48168e/src/backend/access/nbtree/nbtinsert.c#L2799-L2826) include bottom-up deletion when the hint or duplicate evidence warrants it; merging duplicate entries has a separate enable switch and equal-image requirement. Failing to reclaim enough is ordinary: the [insertion code tests actual free space and splits](https://github.com/postgres/postgres/blob/026b3b282a4a18801d22b85509dbf6868f48168e/src/backend/access/nbtree/nbtinsert.c#L1217-L1234). The hint is not permission to declare the old version dead.
+
+For a versioned secondary index, changing a covered display name can leave the search key identical while changing the payload and the row version it points to. Suppressing the new entry could leave a reader with only a reference to the old version. Use probable churn to choose *where to try* reclamation, and an independently safe deletion rule to choose *what to remove*. With space already available, do the insert; with mostly distinct live keys, allow the split rather than expecting cleanup to manufacture room. The two branches are source contrasts, not measured split rates. No database or benchmark ran.
+
+## I-001: Let the unique index decide concurrent inserts
 
 **Decision.** Give each logical operation a stable, non-null key, enforce it with an immediate unique constraint, and attempt the insert inside the transaction that records the effect. A preliminary SELECT can save work or explain a conflict, but it does not reserve a missing key. Choose deliberately between rejecting conflicts and treating them as replays. Two different requests using the same key are not equivalent just because one row survived.
 

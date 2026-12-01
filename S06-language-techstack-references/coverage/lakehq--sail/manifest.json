@@ -1,0 +1,25 @@
+{
+  "repo": "lakehq/sail",
+  "origin": "https://github.com/lakehq/sail.git",
+  "sha": "ec978903c50ea81b49e22194dbc016eb37482646",
+  "denominator": 3311,
+  "owner": "C",
+  "review_lane": "D",
+  "tree_pointer_base": "workspace root",
+  "tree_pointer": "ignore-repos/.s06-trees/lakehq--sail/ec978903c50ea81b49e22194dbc016eb37482646/tree.nul",
+  "license": "Apache-2.0",
+  "status": "partial",
+  "receipt_format": "One current JSONL row per path; spans are zero-based half-open pinned blob bytes. Absent paths pending.",
+  "counts": {
+    "read": 1,
+    "nontext-inspected": 0,
+    "partial": 3,
+    "pending": 3307,
+    "blocked": 0
+  },
+  "next": {
+    "path": "crates/sail-spark-connect/src/executor.rs",
+    "line": 461,
+    "byte": 15135
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "repo": "mysql/mysql-server",
+  "origin": "https://github.com/mysql/mysql-server.git",
+  "sha": "4573da3722ad8cb3395b032b06f990226dd2db4d",
+  "owner": "F",
+  "review_lane": "E",
+  "tree": "ignore-repos/.s06-trees/mysql--mysql-server/4573da3722ad8cb3395b032b06f990226dd2db4d/tree.nul",
+  "tree_relative_to": "workspace root",
+  "denominator": 61070,
+  "inventory_method": "Compared recursive NUL Git inventory at detached HEAD with frozen tree; counted NUL entries.",
+  "status": "partial",
+  "shards": [
+    "0001.jsonl"
+  ],
+  "missing_receipts": "pending",
+  "counts": {
+    "read": 2,
+    "nontext-inspected": 0,
+    "partial": 4,
+    "pending": 61064,
+    "blocked": 0
+  },
+  "next": "storage/innobase/trx/trx0trx.cc bytes [78559,82655) of 121077."
+}

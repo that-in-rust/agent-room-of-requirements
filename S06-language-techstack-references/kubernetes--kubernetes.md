@@ -1,4 +1,23 @@
-# Check expectations before counting Pods
+# Kubernetes: Decisions for Job Controllers
+
+| When I am doing this | Consider this decision | Use the alternative when |
+| --- | --- | --- |
+| Reconciling the desired Pod count against a watch cache | [I-001](#i-001-check-expectations-before-counting-pods): check expectations before counting | Non-repeatable worker effects also require a durable identity at the destination. |
+| Removing a finished Job after its retention period | [I-002](#journey-expire-a-finished-job): recheck expiry and bind deletion to identity | A policy change on the same object must veto a concurrent delete. |
+
+## Architecture and Guarantees
+
+Two controllers see a Job for different reasons. The Job controller manages Pods and publishes status; the TTL controller consumes terminal status and retention policy. Its queue holds a namespace/name key, its informer supplies a cheap candidate, and its API client asks the server to delete an identified object. A controller deciding that work is eligible is not the same as the API accepting it or dependents disappearing. The sparse graph resolves syncJob to manageJob, but has only four file nodes against 32,101 tracked paths, with partial Go parses. It had no processTTL symbol or caller edge; the following path is from the frozen source.
+
+### Journey: Expire a finished Job
+
+The [queue worker](https://github.com/kubernetes/kubernetes/blob/c92a66da9306ce9fed1724bfe84b55968ae1eba1/pkg/controller/ttlafterfinished/ttlafterfinished_controller.go#L178-L204) passes a key to processJob, forgetting successful work and rate-limiting errors. The [cache lookup and first expiry check](https://github.com/kubernetes/kubernetes/blob/c92a66da9306ce9fed1724bfe84b55968ae1eba1/pkg/controller/ttlafterfinished/ttlafterfinished_controller.go#L211-L234) avoid an API read for an ineligible Job. A [terminal Job with a TTL](https://github.com/kubernetes/kubernetes/blob/c92a66da9306ce9fed1724bfe84b55968ae1eba1/pkg/controller/ttlafterfinished/ttlafterfinished_controller.go#L268-L307) is eligible once the terminal transition time plus TTL has passed; if time remains, the controller schedules a later look. In the [unit cases](https://github.com/kubernetes/kubernetes/blob/c92a66da9306ce9fed1724bfe84b55968ae1eba1/pkg/controller/ttlafterfinished/ttlafterfinished_controller_test.go#L89-L126), no TTL is distinct from zero TTL: the former is not a cleanup policy; the latter has no waiting period after completion.
+
+A queued name can outlive both the original policy and the original object. On apparent expiry the worker [gets the current Job, recomputes expiry and requests foreground deletion with its fresh UID](https://github.com/kubernetes/kubernetes/blob/c92a66da9306ce9fed1724bfe84b55968ae1eba1/pkg/controller/ttlafterfinished/ttlafterfinished_controller.go#L236-L263). Extending the TTL before that read can defer cleanup. Replacing the Job *after* that read cannot make the UID precondition match the replacement. The [e2e fixture](https://github.com/kubernetes/kubernetes/blob/c92a66da9306ce9fed1724bfe84b55968ae1eba1/test/e2e/apps/ttl_after_finished.go#L77-L110) installs a finalizer and compares the **deletion timestamp** with expiry; [cleanup removes the finalizer and waits separately for Job and Pods to disappear](https://github.com/kubernetes/kubernetes/blob/c92a66da9306ce9fed1724bfe84b55968ae1eba1/test/e2e/apps/ttl_after_finished.go#L54-L67). Neither test was run here.
+
+**I-002: Use the cache to find candidates, then condition deletion on the identity you checked.** A fresh GET costs an API round trip, but only on the destructive path. Checking only the name risks deleting a new generation; checking only the UID without re-evaluating policy ignores an extension on the same Job. The pinned request has a UID precondition, not a resource-version precondition. If an edit to the *same* object between GET and DELETE must veto cleanup, compare the checked revision atomically at deletion and retry on conflict. That stronger rule also retries on unrelated edits; choose it for that requirement, not simply because a queue is involved.
+
+## I-001: Check expectations before counting Pods
 
 When a controller creates children through one path and observes them later through a cache, record how many changes are outstanding **before** issuing creates. On the next reconciliation, check those expectations **before** listing existing children. Reversing those two reads can cause an unnecessary create even if the watch delivers every event. This prevents one controller race, not duplicate execution of a Job's user code. Scope: Kubernetes Job controller at the pin, [Go 1.27.0](https://github.com/kubernetes/kubernetes/blob/c92a66da9306ce9fed1724bfe84b55968ae1eba1/go.mod#L7-L11), [Apache-2.0](https://github.com/kubernetes/kubernetes/blob/c92a66da9306ce9fed1724bfe84b55968ae1eba1/LICENSE#L1-L6).
 

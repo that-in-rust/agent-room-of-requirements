@@ -1,5 +1,24 @@
 # Separate channel history from notification delivery
 
+## Find the Decision
+
+| Task | Decision | Choose differently when |
+| --- | --- | --- |
+| Show earlier channel messages to a new member | [I-001: Separate channel history from notification delivery](#i-001-separate-channel-history-from-notification-delivery) | Joining should grant future participation but not the archive. |
+| Edit a scheduled send while delivery is due | [I-002: Lock before deciding whether the draft still exists](#journey-edit-a-scheduled-message-at-delivery-time) | Delivery is an external operation that cannot share the database transaction. |
+
+## Architecture and Guarantees
+
+Zulip's read path joins channel policy and per-user state. Its scheduled-write path has another owner: a database row represents a future send, not a posted message. A [supervised management command](https://github.com/zulip/zulip/blob/4b6fbb1a8f14df85854bc734449951ff03289c18/zerver/management/commands/deliver_scheduled_messages.py#L22-L33) keeps attempting due work and sleeps to the next minute after an empty pass. Its decision to loop means *an attempt was made*, not *a message reached its readers*. The sparse graph sees views, models, library functions and tests (nine Python files against 9,046 paths); it did not resolve the scheduled delivery action. The command import and direct call establish the handoff.
+
+### Journey: Edit a scheduled message at delivery time
+
+**I-002: Lock before deciding whether the draft still exists.** Suppose the compose screen is still open when the scheduled minute arrives. The [worker](https://github.com/zulip/zulip/blob/4b6fbb1a8f14df85854bc734449951ff03289c18/zerver/actions/scheduled_messages.py#L431-L458) selects a due, neither-delivered-nor-failed row for update inside a transaction. The ordinary send [checks the message, posts it and stores the resulting message ID with the delivered flag](https://github.com/zulip/zulip/blob/4b6fbb1a8f14df85854bc734449951ff03289c18/zerver/actions/scheduled_messages.py#L379-L394). The editor [requests the same row lock](https://github.com/zulip/zulip/blob/4b6fbb1a8f14df85854bc734449951ff03289c18/zerver/lib/scheduled_messages.py#L12-L28) and [checks delivered only after acquiring it](https://github.com/zulip/zulip/blob/4b6fbb1a8f14df85854bc734449951ff03289c18/zerver/actions/scheduled_messages.py#L166-L190). If delivery wins, the editor reports “already sent” instead of promising to change words the recipient already saw. A failed send is different: editing a failed row requires a new delivery time. The worker [records failure separately](https://github.com/zulip/zulip/blob/4b6fbb1a8f14df85854bc734449951ff03289c18/zerver/actions/scheduled_messages.py#L458-L479); do not translate an attempt into a delivery receipt.
+
+The [direct-message fixture](https://github.com/zulip/zulip/blob/4b6fbb1a8f14df85854bc734449951ff03289c18/zerver/tests/test_scheduled_messages.py#L187-L210) sends first, then PATCHes content and time and expects rejection. It checks the observable losing outcome, not a two-connection race; read, not run. Sharing the row costs contention between worker and editor but makes the published message, rather than the client's stale clock, decisive. If the effect is an email-provider call outside the database, a row lock cannot retract an accepted send or settle a lost acknowledgement. Define a visible cutoff for editing, persist the handoff, and reconcile provider outcomes instead of offering this stronger edit promise.
+
+## I-001: Separate channel history from notification delivery
+
 **Default:** Decide which old messages a new member may read on the server, using the channel's history policy and current content-access rules. Do not reconstruct history from the inbox, push receipts, or the time a client first displayed a message. Joining a private channel answers “where may I participate now?” It does not, by itself, answer “may I read yesterday's conversation?”
 
 | Ordinary new member, no independent group grant; old message sent before joining | Expected channel history |

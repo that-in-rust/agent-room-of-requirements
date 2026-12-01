@@ -1,4 +1,23 @@
-# Enforce business identity on the secondary key
+# MySQL: InnoDB Identity and Read Visibility
+
+| Task | Decision | When the alternative wins |
+| --- | --- | --- |
+| Reject conflicting deliveries for the same operation | [I-001](#i-001-enforce-business-identity-on-the-secondary-key): enforce a non-null unique key | Use an explicit update when a second delivery is meant to revise the entity. |
+| Start a report before issuing its first data query | [I-002](#journey-establish-a-read-view-at-transaction-start): acquire the view at the required instant | Defer acquisition if commits up to the first consistent read should be visible. |
+
+## Architecture and Guarantees
+
+A client issues SQL to the server; the server tracks transaction state and dispatches engine operations through registered callbacks. For an InnoDB table, the engine owns the index locks that govern conflicting writes (I-001) and the read view that governs consistent reads (I-002). These are different promises: preventing a duplicate insert does not establish which committed rows a report will see. The scoped graph covered three C++ files, all in InnoDB; the 61,070-entry frozen tree also contains the SQL server, other engines, replication, clients and test harnesses. The graph located the InnoDB snapshot callback but found no inbound caller. The SQL dispatch and registration below bridge that gap in source.
+
+### Journey: Establish a read view at transaction start
+
+**I-002: Decide when the report's clock starts.** The server can already mark the session “in transaction” before [checking the consistent-snapshot flag](https://github.com/mysql/mysql-server/blob/4573da3722ad8cb3395b032b06f990226dd2db4d/sql/transaction.cc#L185-L195). With the flag it [visits enabled storage engines and calls the registered operation](https://github.com/mysql/mysql-server/blob/4573da3722ad8cb3395b032b06f990226dd2db4d/sql/handler.cc#L2499-L2521). InnoDB [installs its callback](https://github.com/mysql/mysql-server/blob/4573da3722ad8cb3395b032b06f990226dd2db4d/storage/innobase/handler/ha_innodb.cc#L5480-L5484), [starts the transaction, maps the session isolation level, and requests a view only for REPEATABLE READ](https://github.com/mysql/mysql-server/blob/4573da3722ad8cb3395b032b06f990226dd2db4d/storage/innobase/handler/ha_innodb.cc#L5965-L5990). At another level the callback warns that the phrase was ignored, registers the transaction and returns zero. A client that checks only statement success has not verified that its requested read boundary exists.
+
+The [view owner](https://github.com/mysql/mysql-server/blob/4573da3722ad8cb3395b032b06f990226dd2db4d/storage/innobase/trx/trx0trx.cc#L2360-L2372) opens a view only if one is not already open, with a separate server read-only-mode path. The practical difference appears before a report has read a single row. In [two sessions](https://github.com/mysql/mysql-server/blob/4573da3722ad8cb3395b032b06f990226dd2db4d/mysql-test/t/consistent_snapshot.test#L18-L48), A starts; B inserts; A makes its first ordinary SELECT. The [expected output](https://github.com/mysql/mysql-server/blob/4573da3722ad8cb3395b032b06f990226dd2db4d/mysql-test/r/consistent_snapshot.result#L7-L27) is empty with the explicit snapshot, but contains B's row with plain START TRANSACTION. A [chained transaction](https://github.com/mysql/mysql-server/blob/4573da3722ad8cb3395b032b06f990226dd2db4d/mysql-test/r/consistent_snapshot.result#L30-L40) is another useful control: it does not inherit the old start-time view. These are expected results in the fixture, not executed queries.
+
+For an export whose cutoff is “when the job started,” establish the isolation level and snapshot on the same connection before doing preparatory work; check warnings. The cost is that a commit during preparation is deliberately invisible, even if it precedes every export query. If freshness through the first consistent read is what the consumer wants, plain transaction start is the better boundary. Do not extend this result to locking reads, a cross-engine globally synchronized snapshot, or replica freshness.
+
+## I-001: Enforce business identity on the secondary key
 
 **Decision.** If two deliveries can allocate different row IDs for the same logical operation, make the operation ID a non-null unique key in InnoDB. Use a plain insert when a conflicting payload must be rejected. Do not treat ON DUPLICATE KEY UPDATE as a spelling of “ignore”: it chooses a mutation path. A prior read can help explain the result, but cannot enforce uniqueness for another session.
 

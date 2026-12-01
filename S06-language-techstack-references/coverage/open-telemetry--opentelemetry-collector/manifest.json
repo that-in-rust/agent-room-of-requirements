@@ -1,0 +1,24 @@
+{
+  "repo": "open-telemetry/opentelemetry-collector",
+  "origin": "https://github.com/open-telemetry/opentelemetry-collector.git",
+  "sha": "8c09350cebc1dc0b2423c637ee2b5b24f5d669bc",
+  "owner": "F",
+  "review_lane": "E",
+  "tree": "ignore-repos/.s06-trees/open-telemetry--opentelemetry-collector/8c09350cebc1dc0b2423c637ee2b5b24f5d669bc/tree.nul",
+  "tree_relative_to": "workspace root",
+  "denominator": 2986,
+  "inventory_method": "Compared recursive NUL Git inventory at detached HEAD with frozen tree; counted NUL entries.",
+  "status": "partial",
+  "shards": [
+    "0001.jsonl"
+  ],
+  "missing_receipts": "pending",
+  "counts": {
+    "read": 2,
+    "nontext-inspected": 0,
+    "partial": 2,
+    "pending": 2982,
+    "blocked": 0
+  },
+  "next": "internal/fanoutconsumer/traces_test.go bytes [0,2903) of 7141."
+}

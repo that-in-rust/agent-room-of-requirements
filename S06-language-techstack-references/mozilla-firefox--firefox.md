@@ -1,4 +1,25 @@
-# Invalidate the geometry that depends on the change
+# Firefox: Layout invalidation and anchor navigation
+
+| When I need to... | Decision | What changes the choice |
+| --- | --- | --- |
+| Update a box after its style changes | [I-001](#i-001-invalidate-the-geometry-that-depends-on-the-change) | Paint-only changes need no reflow; generated boxes can need reconstruction. |
+| Navigate to an item before measurements settle | [I-002](#i-002-retain-the-target-across-interrupted-layout) | Preserve a coordinate instead if the coordinate itself is the destination. |
+
+## Architecture and Guarantees
+
+The indexed layout slice has two different owners of work: style computes what changed; the presentation shell decides when to flush it and can defer a user-visible operation until frames have useful geometry. Its [flush driver processes pending restyles before layout](https://github.com/mozilla-firefox/firefox/blob/364f744e37ecfda379131b337c41c0d15c2f566c/layout/base/PresShell.cpp#L4696-L4718). A graph trace found both callers of DoScrollContentIntoView: the initial request and that flush driver. Coverage marks the shell's parse partial. The graph represents 21 files (layout base, style and reftests) versus 493,720 frozen paths; it does not map the compositor, network stack or whole browser.
+
+### Journey: Navigate to an element before layout settles
+
+For an ordinary fragment, the [anchor navigation caller](https://github.com/mozilla-firefox/firefox/blob/364f744e37ecfda379131b337c41c0d15c2f566c/layout/base/PresShell.cpp#L3321-L3341) requests a scroll to the target element. A text fragment takes another path through the selection. The [shell records the element and alignment flags](https://github.com/mozilla-firefox/firefox/blob/364f744e37ecfda379131b337c41c0d15c2f566c/layout/base/PresShell.cpp#L3786-L3808), replacing any prior pending target. It does not cache a destination in pixels. An automatically skipped layout ancestor may first need to be made visible; otherwise the [ordinary flush is interruptible](https://github.com/mozilla-firefox/firefox/blob/364f744e37ecfda379131b337c41c0d15c2f566c/layout/base/PresShell.cpp#L3822-L3866). If the request is still pending, the shell attempts a best-effort scroll.
+
+## I-002: Retain the target across interrupted layout
+
+A scroll helper [looks up the frame again](https://github.com/mozilla-firefox/firefox/blob/364f744e37ecfda379131b337c41c0d15c2f566c/layout/base/PresShell.cpp#L3890-L3919). No frame, a different owner document, or an explicitly hidden ancestor cancels the pending work. A frame awaiting its first reflow is different: its zero geometry is not a real destination, so the helper returns without clearing the request. On a [completed layout flush](https://github.com/mozilla-firefox/firefox/blob/364f744e37ecfda379131b337c41c0d15c2f566c/layout/base/PresShell.cpp#L4702-L4713), the driver tries the pending target and clears what remains. This is latest-target navigation, not a queue that guarantees every anchor a turn. Success from the request does not certify that the viewport has already reached a final pixel.
+
+In a virtualized list, keep the selected item's identity and alignment until measurement completes; replacing selection A with B must also replace the pending correction. A saved pixel offset may point at an entirely different row after wrapping changes. If the request instead means "restore this exact offset in an unchanged canvas," the coordinate itself is the intent and re-resolving an item would be wrong. Deferring avoids forcing every intermediate layout to finish but permits a provisional jump. The first-reflow and hidden-target branches are the source contrast; no timing or browser test ran here.
+
+## I-001: Invalidate the geometry that depends on the change
 
 **Decision.** When a class changes a box's width, reuse the existing layout tree where possible, but invalidate the measurements that depend on the old width. Repainting only the changed element leaves stale line breaks or sibling positions. Rebuilding the entire document can produce correct pixels too, but does work unrelated to the change. The invariant is that a dynamic update renders like the same final document laid out from scratch.
 

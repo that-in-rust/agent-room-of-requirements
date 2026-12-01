@@ -1,0 +1,24 @@
+{
+  "repo": "apache/iceberg",
+  "origin": "https://github.com/apache/iceberg.git",
+  "sha": "86b1939d2404459160ed25c35d5307a74351a709",
+  "owner": "F",
+  "review_lane": "E",
+  "tree": "ignore-repos/.s06-trees/apache--iceberg/86b1939d2404459160ed25c35d5307a74351a709/tree.nul",
+  "tree_relative_to": "workspace root",
+  "denominator": 6759,
+  "inventory_method": "Compared recursive NUL Git inventory at detached HEAD with frozen tree; counted NUL entries.",
+  "status": "partial",
+  "shards": [
+    "0001.jsonl"
+  ],
+  "missing_receipts": "pending",
+  "counts": {
+    "read": 3,
+    "nontext-inspected": 0,
+    "partial": 1,
+    "pending": 6755,
+    "blocked": 0
+  },
+  "next": "core/src/test/java/org/apache/iceberg/TestIncrementalDataTableScan.java bytes [0,4132) of 13070."
+}

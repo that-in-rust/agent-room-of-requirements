@@ -1,5 +1,26 @@
 # Filter at the intended result grain
 
+## Find the Decision
+
+| Task | Decision | Choose differently when |
+| --- | --- | --- |
+| Decide whether to filter transactions or group totals | [I-001: Filter at the intended result grain](#i-001-filter-at-the-intended-result-grain) | The business rule applies to each contributing transaction rather than to the group. |
+| Bound the rows returned by a download | [I-002: Enforce the output budget at the consumer](#journey-cap-a-download-without-rewriting-its-question) | The export must be complete, not a bounded preview. |
+
+## Architecture and Guarantees
+
+A result limit can change the query sent to a database, or it can bound what Metabase returns from that database. They are not interchangeable promises. The graph captures the SQL compiler slice of the query processor (six indexed files out of 24,440 paths), not the middleware registry: limit search and inbound trace did not find the result wrapper. The [preprocessing registry](https://github.com/metabase/metabase/blob/b052d762229aade7103963f2adb53fd3b105cb35/src/metabase/query_processor/preprocess.clj#L104-L113) and [postprocessor's actual reducer composition](https://github.com/metabase/metabase/blob/b052d762229aade7103963f2adb53fd3b105cb35/src/metabase/query_processor/postprocess.clj#L35-L66) establish two different places a limit can take effect.
+
+### Journey: Cap a download without rewriting its question
+
+**I-002: Enforce the output budget at the consumer.** For a download, the processor [combines the query and context limits](https://github.com/metabase/metabase/blob/b052d762229aade7103963f2adb53fd3b105cb35/src/metabase/query_processor/middleware/limit.clj#L65-L90), consulting original MBQL stages even if the driver now sees a compiled native stage. XLSX has an additional absolute ceiling on this path. For an ordinary unpaged, unaggregated MBQL query without a user limit, [preprocessing can put the cap into the query itself](https://github.com/metabase/metabase/blob/b052d762229aade7103963f2adb53fd3b105cb35/src/metabase/query_processor/middleware/limit.clj#L33-L40). It does not rewrite native SQL, overwrite an explicit limit, or treat aggregate output as a bare table.
+
+That still leaves the caller of a native query needing an answer of bounded size. The [result wrapper](https://github.com/metabase/metabase/blob/b052d762229aade7103963f2adb53fd3b105cb35/src/metabase/query_processor/middleware/limit.clj#L94-L116) limits rows passed to the downstream reducing function; when limits are disabled it returns the original function. Nonpositive limits have a compatibility exception that takes one row, so do not use zero here to mean “return nothing.” The [fixture](https://github.com/metabase/metabase/blob/b052d762229aade7103963f2adb53fd3b105cb35/test/metabase/query_processor/middleware/limit_test.clj#L18-L34) feeds one extra row and checks the returned count; the [aggregate-stage and disabled controls](https://github.com/metabase/metabase/blob/b052d762229aade7103963f2adb53fd3b105cb35/test/metabase/query_processor/middleware/limit_test.clj#L47-L73) check that no unintended limit appears and that opt-out really passes the extra row. Read, not run.
+
+For a preview, push a limit down when the query shape permits it, but keep the output boundary for drivers or SQL you cannot rewrite. That boundary does not prove the database avoided scanning or sorting the entire input. If the job promises a *complete* export, a truncated prefix is the wrong success result: paginate with a stable ordering or explicitly signal that the export exceeded its budget.
+
+## I-001: Filter at the intended result grain
+
 **Default:** Ask what one row represents *when the condition is evaluated*. “Total of sales above 10” filters transactions before grouping. “Teams whose sales total above 10” groups first and filters the resulting team rows. Do not move a predicate to the earliest possible stage just because it eliminates more rows. The invariant is that each surviving aggregate describes the intended population.
 
 | Same input: A sells 6 and 6; B sells 11 and 1 | Output |

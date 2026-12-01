@@ -1,0 +1,30 @@
+{
+  "repo": "postgres/postgres",
+  "origin": "https://github.com/postgres/postgres.git",
+  "sha": "026b3b282a4a18801d22b85509dbf6868f48168e",
+  "denominator": 7765,
+  "tree": "ignore-repos/.s06-trees/postgres--postgres/026b3b282a4a18801d22b85509dbf6868f48168e/tree.nul",
+  "tree_relative_to": "workspace root",
+  "inventory_method": "Byte-identical to recursive NUL Git tree of detached pin",
+  "owner": "B",
+  "review_lane": "C",
+  "status": "partial",
+  "license": "PostgreSQL license at root; no separate third-party audit.",
+  "missing_receipts": "pending",
+  "shards": [
+    "0001.jsonl"
+  ],
+  "counts": {
+    "read": 0,
+    "nontext-inspected": 0,
+    "partial": 3,
+    "pending": 7762,
+    "blocked": 0
+  },
+  "cursor": {
+    "path": "src/backend/executor/execIndexing.c",
+    "line": 1111,
+    "byte": 36965
+  },
+  "spans_unit": "zero-based half-open byte offsets within the pinned blob"
+}
