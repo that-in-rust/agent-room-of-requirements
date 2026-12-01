@@ -12,14 +12,14 @@
   "missing_receipt": "pending",
   "license": "Root LICENSE.md lines 1-8: GPLv3 Community Edition by default, commercial terms under a valid VCL agreement.",
   "cursor": {
-    "path": "packages/core/src/service/services/stock-movement.service.ts",
-    "line": 481,
-    "byte": 23399
+    "path": "packages/core/e2e/fulfillment-process.e2e-spec.ts",
+    "line": 1,
+    "byte": 0
   },
   "totals": {
-    "read": 61,
-    "partial": 8,
-    "pending": 5884,
+    "read": 69,
+    "partial": 10,
+    "pending": 5874,
     "nontext-inspected": 0,
     "blocked": 0
   }

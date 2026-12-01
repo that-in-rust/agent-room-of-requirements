@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 17:29:57Z
+- Updated: 2026-12-01 17:32:43Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1471,3 +1471,29 @@ Verify versioned deletes, row-level resume and stable copy inputs.
 
 #### Performance/Metrics:
 - 232 written; 152 genuinely new; at least six inherited decisions strengthened; no merges claimed. 88 distinct fresh entries independently checked plus four inherited. 1,148 fully read text, 12 nontext inspected, 185 partial of 1,045,448 paths. 2/32 whole guides accepted.
+
+### Session: 2026-12-01 17:32:43Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- ladybird_output_baseline: independent entry PASS, source + cross-engine runtime - I-005: form.rs:668-678 gates reset on a cancelable event; output.rs:95-142 distinguishes descendant text, a separate current value and an explicit reset target. Pinned reset-input-element fixture read, not run. Headless Chrome 158.0.8127.37 cross-engine transfer: three controls all displayed 12; after .value, fresh .textContent, or .value then .defaultValue=8 respectively their defaults were 5/12/8. Canceled reset left all 12; next reset displayed 5/12/8. A quotation editor should distinguish an original estimate from a later recalculated baseline. Not a native Ladybird conformance run.
+- collector_extension_lifetime: independent entry PASS, source only - I-010: extensions.go:217-243 constructs first and orders later; graph.go:39-60 adds dependency -> consumer. Start (41-67) returns on first error, Shutdown (70-95) walks all instances in reverse and accumulates errors. Tests at extensions_test.go:163-207 record start/stop but exercise successful starts. Transfer: a print spooler must remain available while a report extension flushes, but an extension whose Start was never reached still needs a harmless Shutdown. Sequence does not prove final flush succeeded. No Go tests run.
+- sentry_specific_occurrence: independent entry PASS, source only - I-007: group_event_details.py:311-366 filters dynamic selectors but looks up explicit event ID within project/group, can return 404; project_event_details.py:74-105 applies filters for adjacent events. Tests at test_group_event_details.py:146-151,192-210,232-246 show malformed filters still fail for a fixed ID and filtered neighbors can skip a nearer observation. Transfer: a saved comparison of one sensor reading needs its immutable identifier plus the station filter for next/previous; latest is a live view, not a citation. No Snuba run.
+- vendure_partial_shipment: independent entry PASS, source only - I-016: default-fulfillment-process.ts:135-167 reloads order and checks reachability. order-utils.ts:45-105,115-138 considers noncancelled fulfillments, exact parcel states and covered quantities; a mix of shipped and delivered is not literally all Shipped. E2E fixture order.e2e-spec.ts:2390-2416 checks a shipment of two units with three required leaves order PartiallyShipped although the only fulfillment is Shipped. Transfer: one mailed certificate does not establish that an entire training cohort received certificates. Report on the entity whose promise is being made. TypeScript/e2e source read, no upstream suite execution.
+- staged_integrity: passed - All 32 maps, 1,068 mapped ranges and 341 additional headed-section ranges validated; both accepted guide hashes unchanged. Library, frozen byte inventories and staged whitespace pass.
+
+#### Implementation Progress:
+- Six decisions added: restore glob options along with pattern text; separate Fineract servicing and journal records; distinguish a quiet WAL-position warning from progress; distinguish Sentry section preferences from evidence availability; scope a Metabase drill to its original time bucket; separate parcel progress from order progress.
+
+#### Current Focus:
+Check concrete reader choices at the form, service and fulfillment boundaries.
+
+#### Next Steps:
+- A metabase--metabase {'path': 'src/metabase/query_processor/streaming/common.clj', 'line': 1, 'byte': 0}; B BurntSushi--ripgrep {'path': 'crates/ignore/src/incremental.rs', 'line': 1, 'byte': 0}; C debezium--debezium {'path': 'debezium-connector-postgres/src/main/java/io/debezium/connector/postgresql/connection/ReplicationConnection.java', 'line': 1, 'byte': 0}; D vendurehq--vendure {'path': 'packages/core/e2e/fulfillment-process.e2e-spec.ts', 'line': 1, 'byte': 0}; E grafana--grafana {'path': 'pkg/services/ngalert/schedule/recording_rule_series.go', 'spans': [[0, 3637]]}; F open-telemetry--opentelemetry-collector service/extensions/extensions_test.go bytes [0,3294) of 26714. A: does a drill preserve the original date interval? B: which parser options must travel with a saved glob? C: what actually advances a WAL resume scan? D: when may the order as a whole change state? E: which resource setting wins during a change? F: can reverse shutdown clean up an extension never started? Keep processing whole adjacent files.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 238 written; 158 genuinely new; at least six inherited decisions strengthened; no merges claimed. 92 distinct fresh entries independently checked plus four inherited. 1,194 fully read text files, 21 nontext inspected, 192 partial of 1,045,448 paths. 2/32 whole guides accepted.

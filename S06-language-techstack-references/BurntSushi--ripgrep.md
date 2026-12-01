@@ -15,6 +15,7 @@
 | Limit an editor preview by hits or by source extent | [I-011](#i-011-choose-between-a-match-limit-and-an-input-prefix) | For complete absence, search the whole input; for a bounded preview, label the prefix and count display rows separately. |
 | Feed paths to a picker without splitting a filename | [I-012](#i-012-frame-a-path-list-separately-from-search-output) | For paths only, parse NUL-delimited bytes; for match records use structured fields. |
 | Preview a literal replacement such as a price | [I-013](#i-013-choose-literal-or-capture-template-replacement) | Escape dollars in literal mode; preserve references when the user explicitly requests capture expansion. |
+| Persist a picker’s configured path filter | [I-014](#i-014-persist-glob-options-alongside-pattern-text) | A string suffices for default syntax on the same platform; store the options when they define the scope. |
 
 ## Architecture and Guarantees
 
@@ -72,6 +73,8 @@ The [exit rule](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ce
 
 Embedding the library changes who owns that status. The [facade re-exports the components](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/grep/src/lib.rs#L15-L21); its [simplegrep example](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/grep/examples/simplegrep.rs#L46-L69) prints a diagnostic and continues after a failed walk or file search, then returns success. Reusing its matcher and printer does not give an editor the CLI's exit policy. Track skipped inputs separately before marking a workspace search complete.
 
+Specify what 'hit' means in the selected mode. With `--files-without-match -q`, the [summary sink](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/printer/src/summary.rs#L506-L520) reports success for **zero** matches in the file. The [paired regression](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/tests/regression.rs#L1571-L1609) expects 0 for a nonmatching file and 1 for a matching file while suppressing stdout. A generic exit-status adapter that always labels 0 “pattern found” inverts the answer here. This fixture was read, not run in the cited status selection.
+
 ## I-009: Treat matching paths as candidates for counts
 
 ### Journey: Populate a file picker and its match badges
@@ -123,6 +126,14 @@ A user entering `$20` into a literal replacement field expects three characters.
 In literal mode, double every dollar in the replacement passed to this API: `$$20` prints `$20`. In template mode, preserve the dollars and use braces where a reference touches literal text. The [paired matcher fixtures](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/matcher/src/interpolate.rs#L228-L266) expand `test${foo}test` to `testxxxtest`, but `test$footest` becomes just `test`: the entire name `footest` is looked up.
 
 **Independent runtime check.** All 27 upstream `grep-matcher` interpolation tests passed in the coordinator's pinned Cargo build. With `rg --json` and pattern `(?P<ref>A)`, the source match stayed `A` at `[0,1)` in all four previews: `$20` produced empty text, `$$20` produced literal `$20`, `${ref}0` produced `A0`, and `$ref0` produced empty text. An empty replacement is not a missing match.
+
+## I-014: Persist glob options alongside pattern text
+
+### Journey: Restore a saved workspace filter
+
+An editor saves a root-only `*.rs` filter and later restores it from JSON. The [paired library examples](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/globset/src/lib.rs#L17-L43) show the difference: with `literal_separator(true)`, `foo.rs` matches but `src/foo.rs` does not; with defaults both match. The optional [Serde writer and visitor](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/globset/src/serde_impl.rs#L8-L42) write only the pattern and reconstruct it with `Glob::new`. After reload the text looks identical, but nested files enter the picker. The [round-trip fixture](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/globset/src/serde_impl.rs#L110-L119) uses a default-built glob and therefore does not test preservation of custom options.
+
+For a filter whose meaning must survive restart, persist the pattern and its matching options, then reconstruct with the builder. A plain string is enough when the format explicitly adopts the defaults for its target platform. Backslash escaping is [platform-dependent by default](https://github.com/BurntSushi/ripgrep/blob/3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f/crates/globset/src/glob.rs#L649-L659), so make that choice explicit for portable profiles. The changed selection is inferred from these paths; the Serde fixtures were inspected, not run.
 
 ## I-001: Choose the search reader before the optimization
 

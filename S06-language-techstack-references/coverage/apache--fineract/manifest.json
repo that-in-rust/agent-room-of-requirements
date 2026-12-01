@@ -10,14 +10,14 @@
   "license": "Apache-2.0 (LICENSE_SOURCE); check individual notices",
   "status": "partial",
   "counts": {
-    "read": 44,
+    "read": 50,
     "nontext-inspected": 0,
-    "partial": 3,
-    "pending": 9258,
+    "partial": 7,
+    "pending": 9248,
     "blocked": 0
   },
   "next": {
-    "path": "fineract-account-transfer/src/main/java/org/apache/fineract/portfolio/account/service/StandingInstructionHistoryReadServiceImpl.java",
+    "path": "fineract-working-capital-loan/src/main/java/org/apache/fineract/portfolio/workingcapitalloan/service/WorkingCapitalLoanAsOfBalanceReadServiceImpl.java",
     "line": 1,
     "byte": 0
   },

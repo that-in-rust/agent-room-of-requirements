@@ -33,17 +33,19 @@
     "0017.jsonl",
     "0018.jsonl",
     "0019.jsonl",
-    "0020.jsonl"
+    "0020.jsonl",
+    "0021.jsonl",
+    "0022.jsonl"
   ],
   "counts": {
-    "read": 102,
-    "nontext-inspected": 1,
-    "partial": 1,
-    "pending": 127,
+    "read": 118,
+    "nontext-inspected": 10,
+    "partial": 0,
+    "pending": 103,
     "blocked": 0
   },
   "cursor": {
-    "path": "tests/regression.rs",
+    "path": "crates/ignore/src/incremental.rs",
     "line": 1,
     "byte": 0
   },

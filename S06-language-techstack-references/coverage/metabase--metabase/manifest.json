@@ -9,10 +9,10 @@
   "tree": "ignore-repos/.s06-trees/metabase--metabase/b052d762229aade7103963f2adb53fd3b105cb35/tree.nul",
   "status": "partial",
   "receipt_convention": "Unique paths across JSONL shards, half-open byte spans in pinned blobs; absent rows are pending.",
-  "text_read": 12,
+  "text_read": 17,
   "partial_paths": 3,
-  "pending": 24425,
-  "last_shard": "0005.jsonl",
+  "pending": 24420,
+  "last_shard": "0006.jsonl",
   "next_read": {
     "path": "src/metabase/query_processor/streaming/common.clj",
     "line": 1,

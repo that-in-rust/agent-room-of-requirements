@@ -11,14 +11,14 @@
   "license": "Apache-2.0; consult LICENSE-3rd-PARTIES.txt for bundled components",
   "status": "partial",
   "counts": {
-    "read": 43,
+    "read": 48,
     "nontext-inspected": 0,
-    "partial": 7,
-    "pending": 4930,
+    "partial": 9,
+    "pending": 4923,
     "blocked": 0
   },
   "next": {
-    "path": "debezium-connector-postgres/src/test/java/io/debezium/connector/postgresql/junit/WALPositionLocatorTest.java",
+    "path": "debezium-connector-postgres/src/main/java/io/debezium/connector/postgresql/connection/ReplicationConnection.java",
     "line": 1,
     "byte": 0
   },
