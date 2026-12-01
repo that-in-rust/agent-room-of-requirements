@@ -22,21 +22,22 @@
     "0007.jsonl",
     "0008.jsonl",
     "0009.jsonl",
-    "0010.jsonl"
+    "0010.jsonl",
+    "0011.jsonl"
   ],
   "counts": {
-    "read": 45,
+    "read": 48,
     "nontext-inspected": 0,
     "partial": 0,
-    "pending": 25276,
+    "pending": 25273,
     "blocked": 0
   },
   "next": {
-    "path": "pkg/services/ngalert/writer/prom_test.go",
+    "path": "pkg/services/ngalert/schedule/recording_rule_series.go",
     "spans": [
       [
         0,
-        8192
+        3637
       ]
     ]
   },
@@ -101,6 +102,10 @@
       "batch": "Read entire fixed-endpoint writer; scoped I-008 by contrasting explicit-UID rejection.",
       "graph": "Continued pinned implementation behind data-source writer construction.",
       "limits": "No endpoint or timeout experiment; static writer is not an alternate destination for failed named writes."
+    },
+    {
+      "batch": "Completed remaining three tracked files in pkg/services/ngalert/writer at this pin. No guide edit or new ID.",
+      "limits": "Remote-write tests use fake clients, not an actual backend; no test execution or wider scheduler acceptance."
     }
   ]
 }

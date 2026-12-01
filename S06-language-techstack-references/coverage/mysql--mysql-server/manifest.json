@@ -13,46 +13,49 @@
     "0001.jsonl",
     "0002.jsonl",
     "0003.jsonl",
-    "0004.jsonl"
+    "0004.jsonl",
+    "0005.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 6,
+    "read": 9,
     "nontext-inspected": 0,
     "partial": 10,
-    "pending": 61054,
+    "pending": 61051,
     "blocked": 0
   },
-  "next": "storage/innobase/srv/srv0start.cc bytes [78064,82160) of 98050.",
+  "next": "storage/innobase/srv/srv0start.cc bytes [82160,86256) of 98050.",
   "latest_batch": {
-    "storage/innobase/trx/trx0roll.cc": [
-      [
-        0,
-        12452
-      ],
-      [
-        19706,
-        37997
-      ]
-    ],
     "storage/innobase/srv/srv0start.cc": [
       [
-        77326,
-        78064
+        78064,
+        82160
       ]
     ],
-    "mysql-test/suite/innodb/t/recover_xa_insert_only_trx.test": [
+    "sql/handler.cc": [
       [
-        0,
-        977
+        324413,
+        327829
       ]
     ],
-    "mysql-test/suite/innodb/r/recover_xa_insert_only_trx.result": [
+    "sql/binlog/recovery.cc": [
       [
         0,
-        2540
+        2525
+      ]
+    ],
+    "sql/binlog/recovery.h": [
+      [
+        0,
+        6662
+      ]
+    ],
+    "sql/xa/recovery.cc": [
+      [
+        0,
+        18873
       ]
     ]
   },
-  "open_question": "Which server-side recovery caller distinguishes a logged XA decision from an unresolved external XID?"
+  "open_question": "Which restart fixture distinguishes an engine-only prepare from coordinator-prepared before XA RECOVER lists the XID?"
 }

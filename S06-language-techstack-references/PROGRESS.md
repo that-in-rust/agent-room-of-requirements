@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 17:24:59Z
+- Updated: 2026-12-01 17:27:29Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1419,3 +1419,29 @@ Test a shared snapshot across connections; distinguish component construction fr
 
 #### Performance/Metrics:
 - 226 written; 146 genuinely new; at least six inherited decisions strengthened; no merges claimed. 81 distinct fresh entries independently checked plus three inherited. 1,062 fully read text files, 12 nontext inspected, 181 partial of 1,045,448 paths. 2/32 whole guides accepted.
+
+### Session: 2026-12-01 17:27:29Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- iceberg_batch_commit_scope: independent entry PASS, source only - I-005: RESTSessionCatalog.java:1562-1579 makes one transaction request with per-table requirements. open-api/rest-catalog-open-api.yaml:1609-1625 demands atomic changes. RESTCatalogAdapter.java:559-587 explicitly does not implement true atomicity; it validates every staged change and then loops over individual commits. TestRESTCatalog.java:2433-2468 proves stale-schema prevalidation rejects both, not behavior after one actual publication. Transfer: an inventory catalog switching SKU and stock ledgers together needs atomic publication and a mid-publication failure test; one batch RPC is not that proof. Read, no live REST backend.
+- linux_rtc_deadline: independent entry PASS, source only - I-006: kernel/time/alarmtimer.c:258-289, include/linux/rtc.h:243-251, drivers/rtc/interface.c:478-509,891-907,979-1007. A short-range RTC can wake early. A near-deadline successful set can be overtaken; -ETIME keeps timer queued and schedules work, other errors remove it. Worker dequeues only due timers and advances recurring timers from previous expiry. Transfer: a scheduled archive system should use wakeups to rescan deadlines, not count them as completed jobs; do not synthesize expiration for device failure. Suspend selftest read, not run; no hardware claim.
+- temporal_chain_deadline: independent entry PASS, source only - I-004: active timer executor:697-741 and 845-860 chooses retry before cron and times out old run; retry.go:89-112 and 310-313 carry absolute expiry. Timer validity checks first-run identity and current expiration (timer_queue_task_executor_base.go:192-206). Ten-attempt fixture contrasts sufficient remaining time with excessive planned delay. Transfer: a pre-market data refresh may restart a short-lived attempt but must not reset its opening-bell deadline. Equality is not rejected by backoff helper; this is not a guarantee of usable time. Source/fixtures read only.
+- firefox_rebind_then_notify: independent entry PASS, source only - I-003: ContentParent.cpp:3140-3158 sends new endpoints after creation succeeds; ContentChild.cpp:1666-1709 rebinds shared actors, reconnects tabs with layer IDs, then notifies; 1589-1600 distinguishes a replaceable GPU peer from self/UI errors. Zoom fixture lines 12-49 checks retained resolution and usable pinch input, conditionally on separate GPU. Transfer: a music editor can recreate a waveform renderer without reloading the unsaved score, but must attach the track views before signaling that input is usable. No browser runtime test.
+- staged_integrity: passed - All 32 maps, 1,013 mapped pinned ranges and 341 additional headed-section ranges validated; both accepted guide hashes unchanged. Per-file receipts, library and staged whitespace pass.
+
+#### Implementation Progress:
+- Two new decisions: resume at the correct row within a shared WAL position in Debezium, and distinguish closing a stale draft from deleting stored work in Discourse. Strengthened existing guides and full-file receipts without assigning extra discovery IDs.
+
+#### Current Focus:
+Separate atomic guarantees and deadlines from transport, hardware and UI notifications.
+
+#### Next Steps:
+- A LadybirdBrowser--ladybird {'path': 'Libraries/LibWeb/Page/EventHandler.cpp', 'line': 3370, 'byte': 176990}; B BurntSushi--ripgrep {'path': 'crates/cli/Cargo.toml', 'line': 1, 'byte': 0}; C debezium--debezium {'path': 'debezium-connector-postgres/src/test/java/io/debezium/connector/postgresql/junit/WALPositionLocatorTest.java', 'line': 1, 'byte': 0}; D zed-industries--zed {'path': 'crates/editor/src/editor.rs', 'line': 11414, 'byte': 423443}; E discourse--discourse {'path': 'frontend/discourse/app/services/composer.js', 'spans': [[3748, 11940]]}; F apache--iceberg core/src/test/java/org/apache/iceberg/rest/TestRESTCatalog.java bytes [130468,134564) of 171978. A: which action and target own the gesture? B: close remaining whole source and fixture files and distinguish renderer effects. C: is a stream position a row or a boundary? D: can a stale buffer safely restore edits? E: what did a successful discard promise? F: which component can atomically publish two catalog changes?
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 228 written; 148 genuinely new; at least six inherited decisions strengthened; no merges claimed. 85 distinct fresh entries independently checked plus three inherited. 1,108 fully read text, 12 nontext inspected, 181 partial of 1,045,448 tracked paths. 2/32 whole guides accepted.

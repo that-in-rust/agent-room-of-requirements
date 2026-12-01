@@ -45,8 +45,8 @@
     "path": "packages/excalidraw/components/App.tsx",
     "spans": [
       [
-        197631,
-        205823
+        206276,
+        214468
       ]
     ]
   },
@@ -145,6 +145,10 @@
       "batch": "I-016: drawing successive rectangles; complete tool spec and two toolbar buttons, continue App census.",
       "graph": "Sparse index did not resolve setActiveTool; checked registration, predicate and release branches against pinned App source.",
       "limits": "Ordinary rectangle completion. Cleanup, freedraw and bucket fill do not necessarily follow the same revert rule. No tests run."
+    },
+    {
+      "batch": "Continued App cursor through hit testing and double-click predicate.",
+      "limits": "Partial file; no change to I-016."
     }
   ]
 }

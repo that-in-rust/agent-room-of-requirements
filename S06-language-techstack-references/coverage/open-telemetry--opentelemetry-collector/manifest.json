@@ -22,110 +22,24 @@
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 52,
+    "read": 53,
     "nontext-inspected": 0,
-    "partial": 4,
+    "partial": 3,
     "pending": 2930,
     "blocked": 0
   },
-  "next": "service/service_test.go bytes [0,4096) of 32361.",
+  "next": "service/extensions/extensions.go bytes [0,4096) of 8941.",
   "latest_batch": {
-    "component/component.go": [
-      [
-        0,
-        7211
-      ]
-    ],
-    "component/host.go": [
-      [
-        0,
-        1193
-      ]
-    ],
-    "component/build_info.go": [
-      [
-        0,
-        814
-      ]
-    ],
-    "component/telemetry.go": [
-      [
-        0,
-        1249
-      ]
-    ],
-    "component/config.go": [
-      [
-        0,
-        588
-      ]
-    ],
-    "component/doc.go": [
-      [
-        0,
-        396
-      ]
-    ],
-    "otelcol/testdata/otelcol-invalid-connector-unused-exp.yaml": [
-      [
-        0,
-        348
-      ]
-    ],
-    "otelcol/testdata/otelcol-invalid-connector-unused-rec.yaml": [
-      [
-        0,
-        348
-      ]
-    ],
-    "otelcol/testdata/otelcol-cyclic-connector.yaml": [
-      [
-        0,
-        286
-      ]
-    ],
-    "otelcol/testdata/otelcol-invalid.yaml": [
-      [
-        0,
-        166
-      ]
-    ],
-    "otelcol/testdata/otelcol-invalid-telemetry.yaml": [
-      [
-        0,
-        149
-      ]
-    ],
-    "otelcol/testdata/otelcol-otelconftelemetry.yaml": [
-      [
-        0,
-        218
-      ]
-    ],
-    "otelcol/testdata/otelcol-nop.yaml": [
-      [
-        0,
-        407
-      ]
-    ],
     "service/service_test.go": [
       [
-        21176,
-        27546
-      ]
-    ],
-    "service/service.go": [
-      [
         0,
-        15899
-      ]
-    ],
-    "otelcol/collector_test.go": [
+        21176
+      ],
       [
-        54388,
-        58310
+        27546,
+        32361
       ]
     ]
   },
-  "open_question": "Which startup and teardown failures are exercised by service_test.go, and which tests actually assert provider cleanup rather than just an error message?"
+  "open_question": "If one extension fails to start, how does the host choose which extensions to shut down and in what order?"
 }

@@ -15,21 +15,22 @@
     "0002.jsonl",
     "0003.jsonl",
     "0004.jsonl",
-    "0005.jsonl"
+    "0005.jsonl",
+    "0006.jsonl"
   ],
   "counts": {
-    "read": 11,
+    "read": 13,
     "nontext-inspected": 0,
     "partial": 3,
-    "pending": 11452,
+    "pending": 11450,
     "blocked": 0
   },
   "next": {
     "path": "spring-webmvc/src/main/java/org/springframework/web/servlet/DispatcherServlet.java",
     "spans": [
       [
-        0,
-        8192
+        11120,
+        19312
       ]
     ]
   },
@@ -57,6 +58,10 @@
       "batch": "I-004: distinguish owning a multipart upload from receiving a resolved wrapper.",
       "graph": "MultipartFilter/checkMultipart/cleanupMultipart absent in sparse graph; source and duplicate-sensitive mock read.",
       "limits": "Servlet mocks don't test real temporary storage or imply successful deletion after an error."
+    },
+    {
+      "batch": "Dispatcher prefix and two MVC contracts read. No guide change.",
+      "limits": "API contracts, not tests or claims of a particular deployed resolver order."
     }
   ]
 }
