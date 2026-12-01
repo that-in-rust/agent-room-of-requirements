@@ -17,38 +17,115 @@
     "0005.jsonl",
     "0006.jsonl",
     "0007.jsonl",
-    "0008.jsonl"
+    "0008.jsonl",
+    "0009.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 38,
+    "read": 52,
     "nontext-inspected": 0,
     "partial": 4,
-    "pending": 2944,
+    "pending": 2930,
     "blocked": 0
   },
-  "next": "service/service.go bytes [0,4096) of 15899.",
+  "next": "service/service_test.go bytes [0,4096) of 32361.",
   "latest_batch": {
-    "otelcol/collector.go": [
+    "component/component.go": [
       [
         0,
-        9535
-      ],
+        7211
+      ]
+    ],
+    "component/host.go": [
       [
-        10774,
-        11663
-      ],
+        0,
+        1193
+      ]
+    ],
+    "component/build_info.go": [
       [
-        12743,
-        17466
+        0,
+        814
+      ]
+    ],
+    "component/telemetry.go": [
+      [
+        0,
+        1249
+      ]
+    ],
+    "component/config.go": [
+      [
+        0,
+        588
+      ]
+    ],
+    "component/doc.go": [
+      [
+        0,
+        396
+      ]
+    ],
+    "otelcol/testdata/otelcol-invalid-connector-unused-exp.yaml": [
+      [
+        0,
+        348
+      ]
+    ],
+    "otelcol/testdata/otelcol-invalid-connector-unused-rec.yaml": [
+      [
+        0,
+        348
+      ]
+    ],
+    "otelcol/testdata/otelcol-cyclic-connector.yaml": [
+      [
+        0,
+        286
+      ]
+    ],
+    "otelcol/testdata/otelcol-invalid.yaml": [
+      [
+        0,
+        166
+      ]
+    ],
+    "otelcol/testdata/otelcol-invalid-telemetry.yaml": [
+      [
+        0,
+        149
+      ]
+    ],
+    "otelcol/testdata/otelcol-otelconftelemetry.yaml": [
+      [
+        0,
+        218
+      ]
+    ],
+    "otelcol/testdata/otelcol-nop.yaml": [
+      [
+        0,
+        407
+      ]
+    ],
+    "service/service_test.go": [
+      [
+        21176,
+        27546
+      ]
+    ],
+    "service/service.go": [
+      [
+        0,
+        15899
       ]
     ],
     "otelcol/collector_test.go": [
       [
-        31278,
-        40457
+        54388,
+        58310
       ]
     ]
   },
-  "open_question": "Which setup errors release components already built but not successfully started?"
+  "open_question": "Which startup and teardown failures are exercised by service_test.go, and which tests actually assert provider cleanup rather than just an error message?"
 }

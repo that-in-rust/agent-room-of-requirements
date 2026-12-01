@@ -27,17 +27,20 @@
     "0011.jsonl",
     "0012.jsonl",
     "0013.jsonl",
-    "0014.jsonl"
+    "0014.jsonl",
+    "0015.jsonl",
+    "0016.jsonl",
+    "0017.jsonl"
   ],
   "counts": {
-    "read": 55,
+    "read": 72,
     "nontext-inspected": 1,
     "partial": 1,
-    "pending": 174,
+    "pending": 157,
     "blocked": 0
   },
   "cursor": {
-    "path": "crates/printer/src/standard.rs",
+    "path": "crates/regex/Cargo.toml",
     "line": 1,
     "byte": 0
   },

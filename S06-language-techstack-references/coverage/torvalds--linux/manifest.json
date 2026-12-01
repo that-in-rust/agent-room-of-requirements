@@ -18,36 +18,37 @@
     "0005.jsonl",
     "0006.jsonl",
     "0007.jsonl",
-    "0008.jsonl"
+    "0008.jsonl",
+    "0009.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 13,
+    "read": 14,
     "nontext-inspected": 0,
-    "partial": 13,
-    "pending": 97364,
+    "partial": 14,
+    "pending": 97362,
     "blocked": 0
   },
-  "next": "kernel/time/alarmtimer.c bytes [0,4096) of 22724.",
+  "next": "kernel/time/alarmtimer.c bytes [9017,13113) of 22724.",
   "latest_batch": {
-    "drivers/rtc/interface.c": [
-      [
-        12153,
-        28903
-      ]
-    ],
     "kernel/time/alarmtimer.c": [
       [
-        6906,
-        8024
+        0,
+        9017
       ]
     ],
-    "drivers/rtc/class.c": [
+    "include/linux/rtc.h": [
       [
-        6015,
-        6506
+        8286,
+        9149
+      ]
+    ],
+    "tools/testing/selftests/timers/alarmtimer-suspend.c": [
+      [
+        0,
+        3292
       ]
     ]
   },
-  "open_question": "Which in-tree timing tests distinguish an already expired deadline from a failure returned by the device callback? I-003 remains open for reviewer E."
+  "open_question": "How do periodic software deadlines advance following a late callback? Suspend selftest does not inject driver errors; I-003 remains open for reviewer E."
 }

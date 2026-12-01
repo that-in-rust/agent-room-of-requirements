@@ -13,34 +13,65 @@
     "0001.jsonl",
     "0002.jsonl",
     "0003.jsonl",
-    "0004.jsonl"
+    "0004.jsonl",
+    "0005.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 9,
+    "read": 11,
     "nontext-inspected": 0,
-    "partial": 6,
-    "pending": 6744,
+    "partial": 9,
+    "pending": 6739,
     "blocked": 0
   },
-  "next": "core/src/test/java/org/apache/iceberg/rest/TestRESTCatalog.java bytes [126372,130468) of 171978.",
+  "next": "core/src/test/java/org/apache/iceberg/rest/TestRESTCatalog.java bytes [130468,134564) of 171978.",
   "latest_batch": {
-    "core/src/main/java/org/apache/iceberg/rest/RESTTableOperations.java": [
+    "core/src/main/java/org/apache/iceberg/rest/RESTSessionCatalog.java": [
       [
-        0,
-        11426
-      ],
-      [
-        11815,
-        18717
+        58121,
+        59055
       ]
     ],
     "core/src/test/java/org/apache/iceberg/rest/TestRESTCatalog.java": [
       [
-        122112,
-        126372
+        91145,
+        95417
+      ],
+      [
+        126372,
+        130468
+      ]
+    ],
+    "core/src/main/java/org/apache/iceberg/catalog/TableCommit.java": [
+      [
+        0,
+        3040
+      ]
+    ],
+    "core/src/main/java/org/apache/iceberg/rest/requests/CommitTransactionRequest.java": [
+      [
+        0,
+        1846
+      ]
+    ],
+    "core/src/test/java/org/apache/iceberg/rest/RESTCatalogAdapter.java": [
+      [
+        21076,
+        22524
+      ]
+    ],
+    "core/src/main/java/org/apache/iceberg/rest/RESTCatalog.java": [
+      [
+        9589,
+        9906
+      ]
+    ],
+    "open-api/rest-catalog-open-api.yaml": [
+      [
+        62091,
+        64148
       ]
     ]
   },
-  "open_question": "Which catalog-level operation handles an unknown result for a request with a snapshot plus independent metadata changes?"
+  "open_question": "Which pinned server implementation, if any, enforces atomic multi-table publication after validation, rather than the sequential test adapter?"
 }

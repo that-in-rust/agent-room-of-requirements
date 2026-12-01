@@ -11,14 +11,14 @@
   "status": "partial",
   "receipt_format": "One current JSONL row per path; spans are zero-based half-open pinned blob bytes. Absent paths pending.",
   "counts": {
-    "read": 6,
+    "read": 10,
     "nontext-inspected": 0,
-    "partial": 6,
-    "pending": 4329,
+    "partial": 9,
+    "pending": 4322,
     "blocked": 0
   },
   "next": {
-    "path": "chasm/lib/scheduler/generator_tasks.go",
+    "path": "service/history/timer_queue_task_executor_base.go",
     "line": 1,
     "byte": 0
   }

@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 17:22:25Z
+- Updated: 2026-12-01 17:24:59Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1393,3 +1393,29 @@ Test real path and language identities independently of display labels.
 
 #### Performance/Metrics:
 - 222 written; 142 genuinely new; at least six inherited decisions strengthened; no merges claimed. 77 distinct fresh entries independently checked plus three inherited. 1,019 fully read text, 12 nontext inspected, 174 partial of 1,045,448 paths. 2/32 whole guides accepted.
+
+### Session: 2026-12-01 17:24:59Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- debezium_shared_read_view: independent entry PASS, database runtime - I-005: connector source PostgresSnapshotChangeEventSource.java:112-130,194-224,288-305 gates import on a fresh exported slot and distinguishes snapshot name from start LSN. Real temporary pgoutput logical slot on isolated PostgreSQL 026b3b282a returned both. Added a second row after export; unrelated REPEATABLE READ saw 2, imported view saw 1. After export connection closed the existing reader retained 1; a new import of the same name failed with snapshot does not exist. After COMMIT original reader saw 2. Transfer: parallel yearbook roster and index workers must share the same snapshot before assuming counts line up; copying only isolation settings is insufficient. PostgreSQL-level check only, not the Java connector or WAL consumer. Updated harness after first run expected a different server error wording. Server stopped.
+- sentry_transition_hashes: independent entry PASS, source only - I-006: event_manager.py:1354-1375 and 1485-1498 tries current first; hashing.py:107-129 and 260-282 compute old keys on a copy and only consult pre-existing old records. utils.py:22-34 excludes locked rows when binding candidates; this SQL does not independently prove atomic compare-and-set of null owners. Pinned hashing.py tests at 28-58 and 98-128 read, not run. Transfer: alias a newly normalized inventory item on first use during the transition, not under both keys for new items; dormant aliases require backfill if continuity is mandatory.
+- collector_validate_vs_ready: independent entry PASS, source only - I-009: collector.go:380-408 calls service.Validate; service.go:383-404 discards the built graph. graph.go:324-343 actually constructs pipeline components; service.go:240-259 starts before notifying ready. collector_test.go:1587-1610 checks unused connectors and cycles; read, not run. A media import worker can validate decoder wiring offline, but the device may still be unavailable at Start. Constructors with side effects undermine dry-run isolation.
+- ripgrep_literal_replacement: independent entry PASS, runtime - I-013: interpolate.rs:24-55 distinguishes escaped dollars and captures. 27 upstream interpolation tests passed; in four pinned CLI JSON checks with group ref=A the same source A at 0..1 had template results: $20 empty, $$20 literal $20, ${ref}0 A0 and $ref0 empty. Transfer: an invoice editor must not interpret user-entered currency as a capture group unless in explicit template mode.
+- staged_integrity: passed - 32 maps, 980 mapped pinned ranges, 341 additional headed-section ranges; stage, library, byte census and both accepted hashes checked.
+
+#### Implementation Progress:
+- Four fresh decisions cover literal replacement, cross-table catalog transactions in Iceberg, workflow/run time budgets in Temporal and OpenTelemetry startup versus validation. Strengthened Sentry I-006 without a new ID; new direct PostgreSQL slot evidence sharply limits reconnect promises in Debezium I-005.
+
+#### Current Focus:
+Test a shared snapshot across connections; distinguish component construction from operational readiness.
+
+#### Next Steps:
+- A zulip--zulip {'path': 'web/src/hash_util.ts', 'line': 1, 'byte': 0}; B BurntSushi--ripgrep {'path': 'crates/regex/Cargo.toml', 'line': 1, 'byte': 0}; C temporalio--temporal {'path': 'service/history/timer_queue_task_executor_base.go', 'line': 1, 'byte': 0}; D getsentry--sentry {'path': 'tests/sentry/event_manager/grouping/test_assign_to_group.py', 'line': 1, 'byte': 0}; E discourse--discourse {'path': 'frontend/discourse/app/services/composer.js', 'spans': [[58762, 59455]]}; F apache--iceberg core/src/test/java/org/apache/iceberg/rest/TestRESTCatalog.java bytes [130468,134564) of 171978. A: can a fallback narrow alter a conversation URL? B: which format boundaries survive rendering? C: how is a chain deadline carried to the next run? D: which grouping transition survives expiry? E: who controls the next editor write? F: where are cross-table changes committed atomically? Keep reading each lane from its exact census frontier.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 226 written; 146 genuinely new; at least six inherited decisions strengthened; no merges claimed. 81 distinct fresh entries independently checked plus three inherited. 1,062 fully read text files, 12 nontext inspected, 181 partial of 1,045,448 paths. 2/32 whole guides accepted.
