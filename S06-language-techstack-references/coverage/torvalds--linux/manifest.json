@@ -24,48 +24,20 @@
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 16,
+    "read": 17,
     "nontext-inspected": 0,
-    "partial": 15,
+    "partial": 14,
     "pending": 97359,
     "blocked": 0
   },
   "next": "kernel/time/posix-timers.c bytes [10510,14606) of 45196.",
   "latest_batch": {
-    "kernel/time/posix-timers.c": [
-      [
-        7553,
-        10510
-      ],
-      [
-        23639,
-        25407
-      ],
-      [
-        26485,
-        27304
-      ]
-    ],
-    "kernel/signal.c": [
-      [
-        16638,
-        17618
-      ],
-      [
-        53374,
-        54320
-      ],
-      [
-        55547,
-        56550
-      ]
-    ],
-    "tools/testing/selftests/timers/posix_timers.c": [
+    "fs/sync.c": [
       [
         0,
-        19216
+        10435
       ]
     ]
   },
-  "open_question": "How does timer_gettime advance the reported deadline while a periodic signal remains blocked? I-003 remains open for reviewer E."
+  "open_question": "Which filesystem callback implements the metadata and device-flush boundary for an extending write? Timer cursor retained; I-003 remains open for reviewer E."
 }

@@ -11,15 +11,15 @@
   "status": "partial",
   "receipt_format": "One current JSONL row per path; spans are zero-based half-open pinned blob bytes. Absent paths pending.",
   "counts": {
-    "read": 44,
+    "read": 46,
     "nontext-inspected": 0,
     "partial": 4,
-    "pending": 5046,
+    "pending": 5044,
     "blocked": 0
   },
   "next": {
-    "path": "tests/functional/sources/test_source_fresher_state.py",
-    "line": 255,
-    "byte": 10109
+    "path": "tests/functional/test_selection/test_selection_expansion.py",
+    "line": 119,
+    "byte": 3486
   }
 }

@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 17:48:42Z
+- Updated: 2026-12-01 17:51:45Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1624,3 +1624,30 @@ Accept the complete ripgrep guide and test competing backup outcomes.
 
 #### Performance/Metrics:
 - 257 decisions (177 genuinely new, 80 inherited); at least six inherited strengthened, no merges claimed. Conservative active independent PASS floor 102 fresh plus five inherited: both ripgrep returns restored, Ladybird I-006 and SQLite I-018 newly verified, other duplicate verdicts not added. 1,436 wholly read text, 22 other entries inspected, 206 partial / 1,045,448. 3/32 accepted: ripgrep, bytes, Hyper.
+
+### Session: 2026-12-01 17:51:45Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- node_stored_object_relationships: independent entry PASS, stock Node transfer - I-007: pinned old v13 test-v8-serdes.js:176-186 and archive contract doc/api/v8.md:696-713. Ran on stock v24.9.0: historical bytes preserved self-cycle. Two references to the same typed array still identical after roundtrip, but two distinct overlapping views no longer shared edits. A single stored byte array plus range pairs restored overlap when views rebuilt. Pinned lib/v8.js:493-500,526-530,561-578 stores each view extent, not original overlapping offsets. Do not rely on buffer identity. Transfer to editable pixel windows sent to author; no pin-built Node claim.
+- spring_flash_competing_claims: independent entry PASS after narrowing - I-005: pinned source chooses match at AbstractFlashMapManager.java:91-101 before removal mutex and returns chosen match at 120. Even if request A removes the notice, request B that already chose it can return it. Current guide distinguishes sequential refresh from overlapping matching GETs. Transfer: after booking a slot, use the URL for booking identity and durable storage for notification acknowledgments, not session flash. Source only, no Java integration run.
+- sentry_mounted_navigation_links: independent entry PASS after narrowing - I-008: confirmed updated body now says only Meta/Ctrl skip setter + scheduled scroll; Shift/Alt do not skip in exact pinned handler probe. Source registration/unmount and reducer make current mounted destinations independent of fold preference. Transfer: an experiment dashboard may leave an inactive section absent while remembering how to open it next time; use checklist items rather than blank scroll targets for required inputs. Does not prove browser navigation.
+- linux_timer_generation_transfer: independent entry PASS, source - I-007: signal.c:2063-2077,665-670 snapshots generation and discards rejected queued event. posix-timers.c:299-328 checks under lock before rearm; :279-296 clamps public overrun. Pinned selftests:622-646 expect 1 signal + 9 overruns; :384-409 expects zero from an obsolete interval after replacement. Equipment temperature chart may mark nine missed readings but cannot reconstruct their values from a late sample; a new schedule must not publish an old sample. Read, no Linux test run.
+- zulip_receipts_are_viewer_relative: independent entry PASS, source - I-005: read_receipts.py:19-24,66-87 scopes flags by visibility and excludes sender; endpoint does not compute unread membership. test_read_receipts.py:219-248,259-279 three people mark same message; one viewer sees one then two on unmuting, without another read. Help explicitly includes bulk mark-as-read. Transfer: polling fewer names for an editorial correction is not proof anyone ignored it, and membership minus read count is not outstanding approvals. Read API/UI and fixture; no Django test run.
+- stage_integrity: passed - 32 maps/1248 pinned ranges plus 346 headed-section references, staged blob and path receipts, 3 accepted hashes, existing Markdown checker, whitespace.
+
+#### Implementation Progress:
+- Six fresh entries cover log inspection without consumer side effects, partial-CI relationship tests, preserving deferred index replay, pivot export shape, writeback versus durable sync, and cart repricing. Independently confirmed two requested guide narrowings.
+
+#### Current Focus:
+Verify archive identity, timer generations and viewer-specific acknowledgments.
+
+#### Next Steps:
+- A metabase--metabase {'path': 'src/metabase/query_processor/streaming/json.clj', 'byte': 0, 'line': 1}; B duckdb--duckdb {'path': 'src/storage/table_index_list.cpp', 'line': 1, 'byte': 0}; C dbt-labs--dbt {'path': 'tests/functional/test_selection/test_selection_expansion.py', 'line': 119, 'byte': 3486}; D vendurehq--vendure {'path': 'packages/core/src/entity/order-line/order-line.entity.ts', 'line': 193, 'byte': 6351}; E excalidraw--excalidraw {'path': 'packages/excalidraw/components/App.tsx', 'spans': [[206276, 214468]]}; F torvalds--linux kernel/time/posix-timers.c bytes [10510,14606) of 45196. A: does flattening a pivot imply loss of raw type or human formatting? B: who owns WAL retention for a deferred index? C: how do indirect test parents affect partial CI? D: can two aliases remain distinct from overlapping byte windows after archive? E: complete Excalidraw contiguous reading and inspect export operations. F: when may dirty range writeback be reported as durable?
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 263 decisions, 183 fresh + 80 inherited; at least six inherited materially strengthened and zero mergers claimed. Conservative independent PASS floor 107 fresh plus five inherited. 1,467 wholly read text, 22 nontext, 205 partial / 1,045,448 frozen paths. Three guides accepted; 29 open.

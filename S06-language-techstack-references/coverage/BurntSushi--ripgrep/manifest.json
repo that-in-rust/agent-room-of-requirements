@@ -10,7 +10,7 @@
   "coverage_status": "complete",
   "review": {
     "reviewer": "C",
-    "reviewer_designation": "D",
+    "reviewer_role": "D (role assigned to lane C; not a separate reviewer or lane D review)",
     "guide_git_blob": "bb861125b17e2c7fe37f955dbe8023db3e57b134",
     "verified_pin": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
     "accepted_entries": [

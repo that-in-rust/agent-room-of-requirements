@@ -17,21 +17,22 @@
     "0004.jsonl",
     "0005.jsonl",
     "0006.jsonl",
-    "0007.jsonl"
+    "0007.jsonl",
+    "0008.jsonl"
   ],
   "counts": {
-    "read": 21,
+    "read": 26,
     "nontext-inspected": 0,
-    "partial": 5,
-    "pending": 11440,
+    "partial": 3,
+    "pending": 11437,
     "blocked": 0
   },
   "next": {
-    "path": "spring-webmvc/src/main/java/org/springframework/web/servlet/support/RequestContextUtils.java",
+    "path": "spring-webmvc/src/main/java/org/springframework/web/servlet/mvc/method/annotation/RequestMappingHandlerAdapter.java",
     "spans": [
       [
         0,
-        9050
+        8192
       ]
     ]
   },
@@ -68,6 +69,10 @@
       "batch": "I-005: choose redirect URL attributes, flash, or the current form model. DispatcherServlet.java now covered end to end.",
       "graph": "Exact search and inbound trace missed flash retrieval; index covers 12 files vs 11,466 tracked paths. Verified handler, adapter, redirect view, servlet and session implementation on the pin.",
       "limits": "Manager tests use mock storage; standalone GET explicitly injects flash. No tests run, tab isolation or delivery guarantee."
+    },
+    {
+      "batch": "Strengthened I-005 in place: source interleaving, not a Java test; candidate selected before synchronized removal and returned even if storage changed. Rechecked AbstractFlashMapManager.java lines 90-121 [2788,3688) within existing whole-file receipt. Closed RequestContextUtils and RedirectView gaps.",
+      "limits": "No tests run; no proof of delivery or simultaneous request result from execution."
     }
   ]
 }
