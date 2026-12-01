@@ -11,14 +11,14 @@
   "status": "partial",
   "receipt_format": "One current JSONL row per path; spans are zero-based half-open pinned blob bytes. Absent paths pending.",
   "counts": {
-    "read": 48,
+    "read": 49,
     "nontext-inspected": 0,
     "partial": 8,
-    "pending": 3255,
+    "pending": 3254,
     "blocked": 0
   },
   "next": {
-    "path": "crates/sail-plan/src/shared_cte.rs",
+    "path": "crates/sail-physical-plan/src/shared_cte/tee.rs",
     "line": 1,
     "byte": 0
   }

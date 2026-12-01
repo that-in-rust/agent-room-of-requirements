@@ -14,21 +14,22 @@
     "0001.jsonl",
     "0002.jsonl",
     "0003.jsonl",
-    "0004.jsonl"
+    "0004.jsonl",
+    "0005.jsonl"
   ],
   "counts": {
-    "read": 23,
+    "read": 29,
     "nontext-inspected": 0,
     "partial": 2,
-    "pending": 28644,
+    "pending": 28638,
     "blocked": 0
   },
   "next": {
-    "path": "app/serializers/draft_serializer.rb",
+    "path": "frontend/discourse/app/services/composer.js",
     "spans": [
       [
-        0,
-        1581
+        58762,
+        59455
       ]
     ]
   },
@@ -51,6 +52,11 @@
       "batch": "I-004: autosave a private draft when the underlying published post changed. Closed prior publisher-spec cursor and read draft endpoint, models, transport and specs end-to-end.",
       "graph": "Nine indexed files vs 28669 pinned paths; no graph matches for Draft, DraftSequence or DraftsController. Followed explicit frontend and Ruby calls.",
       "limits": "Sequential request/model assertions read, not run. No guarantee about racing DB writes or final post submission."
+    },
+    {
+      "batch": "Private draft listing and resume; six complete files. No additional decision.",
+      "graph": "No exact UserDraftsStream or DraftSerializer result; verified route, stream, serializer and browser assertions from frozen blobs.",
+      "limits": "No runtime checks or pagination guarantee."
     }
   ]
 }

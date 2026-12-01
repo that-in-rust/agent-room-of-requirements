@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 17:16:53Z
+- Updated: 2026-12-01 17:19:30Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1342,3 +1342,28 @@ Verify what survives representation, submission and acknowledgement boundaries.
 
 #### Performance/Metrics:
 - 213 written; 133 genuinely new; at least six established decisions strengthened; no merges claimed. 71 distinct fresh entries independently checked plus two inherited. 922 fully read text files, 12 nontext inspected, 169 partial of 1,045,448 paths. 2/32 whole guides accepted.
+
+### Session: 2026-12-01 17:19:30Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- pg_script_recovery_unit: independent entry PASS, runtime - I-004: pinned psql.common.c:1194-1210,1230-1255 and sql/psql.sql:1673-1685. Fresh isolated cluster. With temporary savepoints and stop off, separate commands committed values 1 and 3 around a division error. A combined submission printed 1 for an insert of 2, then failed; after commit an independent connection counted zero such rows. With stop on, exit 3 before commit removed 4; an already autocommitted 5 remained after the same exit. Transfer: a grading correction typed manually may salvage separate submissions; a migration requiring all edits must use a real transaction, stop before commit. Server shut down.
+- sqlite_trigger_retry: independent entry PASS, runtime - I-015: trigger.c:1169-1184 and 1409-1431 select caller conflict policy and key compiled programs by trigger AND policy. Single-row autocommit test with populated summary and local trigger INSERT OR REPLACE. Outer IGNORE left new job and old summary. ABORT and FAIL both returned shell exit 1 for the same UNIQUE error; new connection saw the base job for FAIL only; summary unchanged. Plain insert replaced summary. An offline task dispatcher must inspect durable identity before retrying; this exercises row outcomes, not cache hit counts. Harness initially confused library return code with shell status, then passed.
+- dbt_feed_arrival: independent entry PASS, source only - I-008: freshness.py:118-164 filters only field-based check, custom query first; metadata cannot filter. Runner returns partial result on runtime error (82-103); v3/freshness.py:112-123 serializes full results only. Filtered and unsupported-adapter fixtures test_source_freshness.py:293-309,425-433,591-603 read, not run. For a payroll cutoff, a recent adjustment feed cannot prove the base-hours feed arrived; a gate must check expected IDs and successful measurements before interpreting age. Even a recent timestamp cannot prove completeness.
+- staged_integrity: passed - 32 architecture maps, 906 mapped ranges and 341 additional headed-section ranges; both previously accepted guide revisions unchanged, census bounds, indexes and library checker pass.
+
+#### Implementation Progress:
+- Sentry now distinguishes an issue headline from an individual event, and Zulip distinguishes a topic link with a message anchor from a permalink to the message. Runtime checks strengthened PostgreSQL, SQLite and ripgrep; no additional IDs for direct confirmations.
+
+#### Current Focus:
+Distinguish failed statements from undone writes; distinguish stale sources from absent measurements.
+
+#### Next Steps:
+- A zulip--zulip {'path': 'web/tests/compose_paste.test.cjs', 'line': 306, 'byte': 12942}; B BurntSushi--ripgrep {'path': 'crates/printer/src/util.rs', 'line': 1, 'byte': 0}; C debezium--debezium {'path': 'debezium-storage/debezium-storage-chronicle-queue/pom.xml', 'line': 1, 'byte': 0}; D getsentry--sentry {'path': 'static/app/utils/events.tsx', 'line': 122, 'byte': 3612}; E discourse--discourse {'path': 'frontend/discourse/app/services/composer.js', 'spans': [[58762, 59455]]}; F sqlite--sqlite src/insert.c bytes [40742,44838) of 135051. A: which URL action owns the intended conversation? B: can a printer map coordinates back to source? C: when can an offset be safely published? D: which event can change the displayed issue? E: which writer owns draft revisions? F: can a caller retry after a trigger conflict? Continue adjacent tracked file ranges.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 215 written; 135 genuinely new; at least six existing decisions strengthened; no merges claimed. 74 distinct fresh entries independently checked plus two inherited. 956 fully read text files, 12 nontext inspected, 175 partial of 1,045,448 paths. 2/32 whole guides accepted.

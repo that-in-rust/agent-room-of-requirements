@@ -12,15 +12,15 @@
   "missing_receipt": "pending",
   "license": "FSL-1.1-Apache-2.0 per inherited guide; license not reread in this journey.",
   "totals": {
-    "read": 11,
-    "partial": 3,
-    "pending": 23441,
+    "read": 23,
+    "partial": 6,
+    "pending": 23426,
     "nontext-inspected": 0,
     "blocked": 0
   },
   "cursor": {
-    "path": "src/sentry/monitors/consumers/monitor_consumer.py",
-    "line": 1341,
-    "byte": 51672
+    "path": "static/app/utils/events.tsx",
+    "line": 122,
+    "byte": 3612
   }
 }

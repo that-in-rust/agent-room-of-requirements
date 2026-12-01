@@ -1,0 +1,1 @@
+{"path":"crates/printer/src/json.rs","mode":"100644","type":"blob","oid":"b7989370325eca9f79e21a2678c9994ce50319b9","size":39253,"spans":[[0,39253]],"status":"read","note":"Full JSON printer and tests: begin/end policy, recorded byte spans, splitting messages by lines connected by a submatch, rebasing offsets, optional replacement, and finish statistics."}
