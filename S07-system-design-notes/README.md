@@ -1,6 +1,6 @@
 # System design: decisions and sources
 
-Choose a decision by the failure you need to prevent, not by the name of an architecture. This is a curated, non-exhaustive review of public production code, engineering writing and platform contracts, checked on 2026-12-01. Research checkpoint: four guides are available below. The analytics guide and final source audit are still in progress.
+Choose a decision by the failure you need to prevent, not by the name of an architecture. This is a curated, non-exhaustive review of public production code, engineering writing and platform contracts, checked on 2026-12-01. The five guides contain 40 decisions, informed by 25 GitHub repositories and 26 public readings.
 
 ## Start with the workload
 
@@ -8,6 +8,9 @@ Choose a decision by the failure you need to prevent, not by the name of an arch
 - [Mobile apps and sync backends](02-mobile-apps-and-sync.md): A phone may be suspended after any local write or network request.
 - [Backend service system design](03-backend-services.md): Trace one command from admission through its local transaction to any remote effect.
 - [Data engineering system design](04-data-engineering.md): Separate four positions: where the source was read, what state was computed, which outputs are visible, and what may be replayed.
+- [Analytics and metric system design](05-analytics-and-metrics.md): Before tuning a dashboard, establish who or what counts, once at which grain, as of which time.
+
+For an end-to-end example, follow an offline order: [save the intent](02-mobile-apps-and-sync.md#m02), [deduplicate the command](03-backend-services.md#b01), [publish the committed change](03-backend-services.md#b02), [reconcile the snapshot and event stream](04-data-engineering.md#d01), then [count at order grain](05-analytics-and-metrics.md#a01). A draft ID, command ID, stream position and fact key answer different questions; no single one proves the order was counted exactly once.
 
 ## All decisions in one place
 
@@ -45,6 +48,14 @@ Choose a decision by the failure you need to prevent, not by the name of an arch
 | D06 | [Replace stale projections after tombstones](04-data-engineering.md#d06) |
 | D07 | [Version schemas against deployed readers](04-data-engineering.md#d07) |
 | D08 | [Backfill into an isolated generation](04-data-engineering.md#d08) |
+| A01 | [Declare the grain before joining](05-analytics-and-metrics.md#a01) |
+| A02 | [Filter the intended aggregation stage](05-analytics-and-metrics.md#a02) |
+| A03 | [Roll up counts before dividing](05-analytics-and-metrics.md#a03) |
+| A04 | [Separate occurrence identity from grouping](05-analytics-and-metrics.md#a04) |
+| A05 | [Join dimensions at event time](05-analytics-and-metrics.md#a05) |
+| A06 | [Merge sketches for overlapping populations](05-analytics-and-metrics.md#a06) |
+| A07 | [Version shared metric definitions explicitly](05-analytics-and-metrics.md#a07) |
+| A08 | [Budget interactive queries by shape](05-analytics-and-metrics.md#a08) |
 
 ## GitHub implementation sources
 
@@ -66,10 +77,15 @@ The repository link opens the project; the evidence link opens the specific immu
 | [apache/iceberg](https://github.com/apache/iceberg) | [Pinned source](https://github.com/apache/iceberg/blob/86b1939d2404459160ed25c35d5307a74351a709/core/src/main/java/org/apache/iceberg/BaseTransaction.java#L350-L383). Snapshot publication and unknown commit outcomes constrain safe cleanup. | [D04](04-data-engineering.md#d04), [D08](04-data-engineering.md#d08) |
 | [apache/kafka](https://github.com/apache/kafka) | [Pinned source](https://github.com/apache/kafka/blob/985c808378e55197c87a5bfb61df50c81b69d7be/storage/src/main/java/org/apache/kafka/storage/internals/log/Cleaner.java#L577-L604). Compaction can discard older values and eventually delete markers. | [D06](04-data-engineering.md#d06) |
 | [dbt-labs/dbt](https://github.com/dbt-labs/dbt) | [Pinned source](https://github.com/dbt-labs/dbt/blob/ca1ac9dc9f6be41b133e33c49d24637246b75bff/tests/functional/adapter/incremental/test_incremental_unique_id.py#L9-L29). A unique key matches only candidates admitted by an incremental predicate; Python Core v1.10.0. | [D05](04-data-engineering.md#d05), [D08](04-data-engineering.md#d08) |
-| [android/nowinandroid](https://github.com/android/nowinandroid) | [Pinned source](https://github.com/android/nowinandroid/blob/2982e63cb691ad49cd009aab43dc206fee6699c2/core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/repository/OfflineFirstNewsRepository.kt#L56-L77). The Android repository observes local news and synchronizes a change list. | [M01](02-mobile-apps-and-sync.md#m01), [M03](02-mobile-apps-and-sync.md#m03) |
+| [metabase/metabase](https://github.com/metabase/metabase) | [Pinned source](https://github.com/metabase/metabase/blob/b052d762229aade7103963f2adb53fd3b105cb35/src/metabase/driver/sql/query_processor.clj#L2292-L2328). An outer stage can filter the grouped relation, not the source rows. | [A01](05-analytics-and-metrics.md#a01), [A02](05-analytics-and-metrics.md#a02) |
+| [getsentry/sentry](https://github.com/getsentry/sentry) | [Pinned source](https://github.com/getsentry/sentry/blob/c7802f3a2e6a18a2903cecd14ae1872b6c2ce8a4/tests/sentry/event_manager/test_event_manager_grouping.py#L154-L180). Distinct events can share an issue; user-facing group and occurrence counts differ. | [A04](05-analytics-and-metrics.md#a04) |
+| [duckdb/duckdb](https://github.com/duckdb/duckdb) | [Pinned source](https://github.com/duckdb/duckdb/blob/793e4b02a8a9619364bd0bce9209e8abf102bc78/src/execution/radix_partitioned_hashtable.cpp#L669-L717). A high-cardinality hash aggregate can repartition under memory pressure. | [A08](05-analytics-and-metrics.md#a08) |
+| [android/nowinandroid](https://github.com/android/nowinandroid) | [Pinned source](https://github.com/android/nowinandroid/blob/2982e63cb691ad49cd009aab43dc206fee6699c2/core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/repository/OfflineFirstNewsRepository.kt#L56-L77). The Android repository observes local news. The [sync helper](https://github.com/android/nowinandroid/blob/2982e63cb691ad49cd009aab43dc206fee6699c2/core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/SyncUtilities.kt#L86-L104) applies changes before advancing the cursor. | [M01](02-mobile-apps-and-sync.md#m01), [M03](02-mobile-apps-and-sync.md#m03) |
 | [tus/tusd](https://github.com/tus/tusd) | [Pinned source](https://github.com/tus/tusd/blob/209b90d186d36d0935ee14ca1fc02b296d07a44c/pkg/handler/unrouted_handler.go#L770-L817). The Go server compares the supplied upload offset with its own before accepting more bytes. | [M06](02-mobile-apps-and-sync.md#m06), [M07](02-mobile-apps-and-sync.md#m07) |
 | [automerge/automerge](https://github.com/automerge/automerge) | [Pinned source](https://github.com/automerge/automerge/blob/0af6d0e0dafe34d44a1547e3a2f31a431f9eae7d/rust/automerge/src/sync.rs#L4-L24). The document sync protocol maintains state per peer and assumes reliable in-order transport. | [W06](01-web-applications.md#w06), [M05](02-mobile-apps-and-sync.md#m05) |
+| [apache/datasketches-java](https://github.com/apache/datasketches-java) | [Pinned source](https://github.com/apache/datasketches-java/blob/028462110b0a995dcf49caecd3c59cbaf49ccea0/src/main/java/org/apache/datasketches/hll/HllUnion.java#L35-L55). Union merges compatible HLL sketches; the result describes unique members, not their names. | [A06](05-analytics-and-metrics.md#a06) |
 | [vitessio/vitess](https://github.com/vitessio/vitess) | [Pinned source](https://github.com/vitessio/vitess/blob/d796af1812c2eda6b4f1df1b758e8506237fbec8/go/vt/vtctl/workflow/traffic_switcher.go#L787-L817). Changing migration routing is a distinct step from copying rows. | [B06](03-backend-services.md#b06), [B07](03-backend-services.md#b07) |
+| [dbt-labs/metricflow](https://github.com/dbt-labs/metricflow) | [Pinned source](https://github.com/dbt-labs/metricflow/blob/597c1745bc6acd038ed390078acae0f1e72f732f/metricflow_semantics/aggregation_properties.py#L6-L16). The semantic model distinguishes unaggregated, partial and complete aggregation states; inspect grain before reusing a result. | [A03](05-analytics-and-metrics.md#a03), [A07](05-analytics-and-metrics.md#a07) |
 | [GoogleChrome/workbox](https://github.com/GoogleChrome/workbox) | [Pinned source](https://github.com/GoogleChrome/workbox/blob/4ea3138a120fd2c87389b54130e25f47e0fd7089/packages/workbox-strategies/src/StaleWhileRevalidate.ts#L78-L111). Cached responses and network refresh are separate paths in the service-worker strategy. | [W03](01-web-applications.md#w03) |
 | [nextcloud/ios](https://github.com/nextcloud/ios) | [Pinned source](https://github.com/nextcloud/ios/blob/89fce45cf72922d06bbb6f05d6d659d1465c1d8e/BackgroundUploadExtension/BackgroundUploadExtension%2BResults.swift#L34-L51). An iOS upload extension distinguishes authentication failures from a provider-specific completion receipt. | [M07](02-mobile-apps-and-sync.md#m07), [M08](02-mobile-apps-and-sync.md#m08) |
 
@@ -99,7 +115,12 @@ First-party case studies explain constraints; platform guides and protocols esta
 | [Flink: End-to-end exactly-once processing](https://flink.apache.org/2018/02/28/an-overview-of-end-to-end-exactly-once-processing-in-apache-flink-with-apache-kafka-too/) | Maintainer blog | Historic design rationale for checkpoint-aware sinks, not a guarantee for all connectors. | [D02](04-data-engineering.md#d02), [D03](04-data-engineering.md#d03) |
 | [Iceberg: Reliability](https://iceberg.apache.org/docs/latest/reliability/) | Maintainer guide | Publishing a table state with an atomic metadata update. | [D04](04-data-engineering.md#d04) |
 | [Confluent: Schema compatibility](https://developer.confluent.io/patterns/event-stream/schema-compatibility/) | Maintainer guide | Which reader must understand which writer, and why deployment order matters. | [D07](04-data-engineering.md#d07) |
-| [Kafka: Log compaction design](https://kafka.apache.org/design/) | Maintainer guide | Conditions for seeing deletes while replaying compacted partitions. | [D06](04-data-engineering.md#d06) |
+| [Kafka: Log compaction design](https://kafka.apache.org/44/design/design/) | Maintainer guide | Conditions for seeing deletes while replaying compacted partitions. | [D06](04-data-engineering.md#d06) |
+| [Ralph Kimball: Fact Tables](https://www.kimballgroup.com/2008/11/fact-tables/) | Practitioner article | Declare the grain before choosing measures or join keys. | [A01](05-analytics-and-metrics.md#a01), [A02](05-analytics-and-metrics.md#a02), [A05](05-analytics-and-metrics.md#a05) |
+| [Kimball Group: Slowly Changing Dimensions](https://www.kimballgroup.com/2005/03/slowly-changing-dimensions-are-not-always-as-easy-as-1-2-3/) | Practitioner article | Decide whether a dimension correction should restate history or preserve it. | [A05](05-analytics-and-metrics.md#a05) |
+| [dbt Labs: How the dbt Semantic Layer works](https://www.getdbt.com/blog/how-the-dbt-semantic-layer-works) | Maintainer blog | Model metrics and permitted dimension paths centrally rather than repeating dashboard SQL. | [A03](05-analytics-and-metrics.md#a03), [A07](05-analytics-and-metrics.md#a07) |
+| [DataSketches: Major sketch families](https://datasketches.apache.org/docs/Architecture/MajorSketchFamilies.html) | Maintainer guide | Union, intersection and membership are different requirements; choose accordingly. | [A06](05-analytics-and-metrics.md#a06) |
+| [LinkedIn: Open sourcing Pinot](https://engineering.linkedin.com/pinot/open-sourcing-pinot-scaling-wall-real-time-analytics) | Engineering blog | Serving real-time aggregates is a different workload from exploratory scans. | [A08](05-analytics-and-metrics.md#a08) |
 
 ## Reading the evidence
 

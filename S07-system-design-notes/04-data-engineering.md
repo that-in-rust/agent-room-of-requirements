@@ -87,7 +87,7 @@ Retain deletion markers longer than supported outage plus catch-up time. If the 
 
 **Distinguishing check:** Seed one consumer with deleted K and another empty. Replay the same compacted suffix after removal of K's tombstone. The stale map must be replaced or explicitly reconciled.
 
-Evidence: [apache/kafka](https://github.com/apache/kafka/blob/985c808378e55197c87a5bfb61df50c81b69d7be/storage/src/main/java/org/apache/kafka/storage/internals/log/Cleaner.java#L577-L604); [Kafka: Log compaction design](https://kafka.apache.org/design/).
+Evidence: [apache/kafka](https://github.com/apache/kafka/blob/985c808378e55197c87a5bfb61df50c81b69d7be/storage/src/main/java/org/apache/kafka/storage/internals/log/Cleaner.java#L577-L604); [Kafka: Log compaction design](https://kafka.apache.org/44/design/design/).
 
 <a id="d07"></a>
 

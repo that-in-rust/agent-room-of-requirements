@@ -51,7 +51,7 @@ Apply upserts and deletions before persisting the server-issued change position.
 
 **Distinguishing check:** Stop immediately before and after the cursor write. Restart against the same feed. The former may replay; neither may permanently skip the deletion.
 
-Evidence: [android/nowinandroid](https://github.com/android/nowinandroid/blob/2982e63cb691ad49cd009aab43dc206fee6699c2/core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/repository/OfflineFirstNewsRepository.kt#L56-L77); [Android Developers: Build an offline-first app](https://developer.android.com/topic/architecture/data-layer/offline-first); [Dropbox: Rewriting the heart of our sync engine](https://dropbox.tech/infrastructure/rewriting-the-heart-of-our-sync-engine).
+Evidence: [Cursor update ordering](https://github.com/android/nowinandroid/blob/2982e63cb691ad49cd009aab43dc206fee6699c2/core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/SyncUtilities.kt#L86-L104); [android/nowinandroid](https://github.com/android/nowinandroid/blob/2982e63cb691ad49cd009aab43dc206fee6699c2/core/data/src/main/kotlin/com/google/samples/apps/nowinandroid/core/data/repository/OfflineFirstNewsRepository.kt#L56-L77); [Android Developers: Build an offline-first app](https://developer.android.com/topic/architecture/data-layer/offline-first); [Dropbox: Rewriting the heart of our sync engine](https://dropbox.tech/infrastructure/rewriting-the-heart-of-our-sync-engine).
 
 <a id="m04"></a>
 
