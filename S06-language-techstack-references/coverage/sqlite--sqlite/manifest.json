@@ -26,52 +26,31 @@
     "0014.jsonl",
     "0015.jsonl",
     "0016.jsonl",
-    "0017.jsonl"
+    "0017.jsonl",
+    "0018.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 42,
+    "read": 44,
     "nontext-inspected": 2,
-    "partial": 16,
-    "pending": 2268,
+    "partial": 15,
+    "pending": 2267,
     "blocked": 0
   },
-  "next": "test/backup.test bytes [19214,23310) of 28039.",
+  "next": "src/prepare.c bytes [0,5190) of 39188.",
   "latest_batch": {
-    "src/backup.c": [
+    "src/attach.c": [
       [
         0,
-        28243
+        19647
       ]
     ],
-    "src/sqlite.h.in": [
-      [
-        477924,
-        480695
-      ]
-    ],
-    "test/backup.test": [
-      [
-        9844,
-        16769
-      ],
-      [
-        18019,
-        19214
-      ]
-    ],
-    "test/backupnpage.test": [
+    "test/attach2.test": [
       [
         0,
-        3079
-      ]
-    ],
-    "src/shell.c.in": [
-      [
-        356851,
-        357858
+        11146
       ]
     ]
   },
-  "open_question": "Which source modifications restart the copy versus patch an already-copied page? Earlier INSERT input-mapping cursor remains in 0016."
+  "open_question": "When a schema change invalidates a cached statement, which prepare API can recompile it while retaining parameter values? Prior backup fixture cursor [19214,23310) remains open."
 }

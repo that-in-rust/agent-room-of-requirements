@@ -1,0 +1,1 @@
+{"path":"test/attach2.test","mode":"100644","type":"blob","oid":"91e14ee7a4e06478ebc53bd8c1a0bfa7dafab18f","status":"read","spans":[[0,11146]],"note":"Complete: lock states per attached database, explicit-transaction detach and encoding checks. Tcl harness not run."}

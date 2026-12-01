@@ -1,0 +1,2 @@
+{"path":"fs/ext4/fsync.c","mode":"100644","type":"blob","oid":"2999c2cc8fcfa0f68edc08b3878f6ed5edcfbc7b","status":"read","spans":[[0,4747]],"note":"Complete: regular journal commit selection, nojournal path, barrier and error propagation."}
+{"path":"fs/ext4/file.c","mode":"100644","type":"blob","oid":"cfb22d0d57289de227a06bcd22a9e11d49e555ff","status":"partial","spans":[[29317,29922]],"note":"Regular file_operations binds fsync to ext4_sync_file."}

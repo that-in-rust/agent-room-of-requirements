@@ -12,15 +12,15 @@
   "missing_receipt": "pending",
   "license": "Apache-2.0 per inherited guide; license not reread in this journey.",
   "totals": {
-    "read": 27,
+    "read": 29,
     "partial": 5,
-    "pending": 27670,
+    "pending": 27668,
     "nontext-inspected": 0,
     "blocked": 0
   },
   "cursor": {
-    "path": "flink-streaming-java/src/main/java/org/apache/flink/streaming/api/operators/async/AsyncWaitOperator.java",
-    "line": 323,
-    "byte": 13920
+    "path": "flink-streaming-java/src/test/java/org/apache/flink/streaming/api/operators/async/AsyncWaitOperatorTest.java",
+    "line": 1527,
+    "byte": 64825
   }
 }

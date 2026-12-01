@@ -1,1 +1,1 @@
-{"path":"src/attach.c","mode":"100644","type":"blob","oid":"d9d4586c5781c07f26c4fbb7985ccb177017d1e4","status":"partial","spans":[[1653,2146],[10376,10980]],"note":"DETACH redirects matching TEMP trigger target schema pointers before closing and removing the attached database."}
+{"path":"src/attach.c","mode":"100644","type":"blob","oid":"d9d4586c5781c07f26c4fbb7985ccb177017d1e4","status":"read","spans":[[0,19647]],"note":"Complete: attach/open failure rollback, target-handle detach guard, TEMP trigger fixup, schema binding for dependent objects."}

@@ -1,0 +1,1 @@
+{"path":"sql/sql_parse.h","mode":"100644","type":"blob","oid":"a9699d27962fb613b5e9329f5807a93e8aec93fd","status":"partial","spans":[[12642,13678]],"note":"Implicit commit begin/end bits composed by CF_AUTO_COMMIT_TRANS."}

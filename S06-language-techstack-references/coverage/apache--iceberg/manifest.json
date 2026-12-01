@@ -21,13 +21,13 @@
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 27,
+    "read": 29,
     "nontext-inspected": 0,
-    "partial": 12,
+    "partial": 10,
     "pending": 6720,
     "blocked": 0
   },
-  "next": "core/src/test/java/org/apache/iceberg/TestFastAppend.java bytes [14160,16355) of 25298.",
+  "next": "spark/v3.5/spark/src/main/java/org/apache/iceberg/spark/source/SparkPositionDeltaWrite.java bytes [21208,25304) of 32344.",
   "latest_batch": {
     "core/src/main/java/org/apache/iceberg/FastAppend.java": [
       [
@@ -43,12 +43,8 @@
     ],
     "core/src/test/java/org/apache/iceberg/TestFastAppend.java": [
       [
-        13214,
-        14160
-      ],
-      [
-        16355,
-        18771
+        0,
+        25298
       ]
     ],
     "core/src/main/java/org/apache/iceberg/SnapshotProducer.java": [
@@ -60,7 +56,13 @@
         25500,
         25805
       ]
+    ],
+    "core/src/main/java/org/apache/iceberg/BaseTable.java": [
+      [
+        0,
+        8126
+      ]
     ]
   },
-  "open_question": "How does the retry fixture distinguish reused manifests from replacements after another file is added? Spark writer cursor [21208,25304) remains open."
+  "open_question": "Which upstream Spark task restricts the old position-delete files eligible for rewrite? FastAppend retry fixture is now fully read."
 }

@@ -14,13 +14,14 @@
   "shards": [
     "0001.jsonl",
     "0002.jsonl",
-    "0003.jsonl"
+    "0003.jsonl",
+    "0004.jsonl"
   ],
   "counts": {
-    "read": 6,
+    "read": 14,
     "nontext-inspected": 0,
-    "partial": 9,
-    "pending": 7750,
+    "partial": 10,
+    "pending": 7741,
     "blocked": 0
   },
   "cursor": {

@@ -21,14 +21,15 @@
     "0008.jsonl",
     "0009.jsonl",
     "0010.jsonl",
-    "0011.jsonl"
+    "0011.jsonl",
+    "0012.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 18,
+    "read": 19,
     "nontext-inspected": 0,
-    "partial": 15,
-    "pending": 97357,
+    "partial": 16,
+    "pending": 97355,
     "blocked": 0
   },
   "next": "kernel/time/posix-timers.c bytes [10510,14606) of 45196.",
@@ -62,7 +63,19 @@
         13727,
         13909
       ]
+    ],
+    "fs/ext4/fsync.c": [
+      [
+        0,
+        4747
+      ]
+    ],
+    "fs/ext4/file.c": [
+      [
+        29317,
+        29922
+      ]
     ]
   },
-  "open_question": "Which filesystem callback implements the metadata and device-flush boundary for an extending write? Timer cursor retained; I-003 remains open for reviewer E."
+  "open_question": "Which timer creation and cancellation branches protect the lifetime of an armed timer? The ext4 fsync boundary was traced directly, not power-loss tested. I-003 remains open for E."
 }

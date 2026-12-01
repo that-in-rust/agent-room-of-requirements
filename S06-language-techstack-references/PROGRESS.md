@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 17:56:55Z
+- Updated: 2026-12-01 17:59:53Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1689,7 +1689,7 @@ Test analytics decisions against their actual fixture data and selector logic.
 - snapshot_checks: passed - 32 maps, 1318 pinned source ranges, 346 headed-section references, frozen receipts, three accepted body hashes, whitespace and library checks passed.
 
 #### Implementation Progress:
-- Added five decisions: ownership of staged Iceberg manifests, late Kafka records in a join, PostgreSQL borrowed transaction ownership, one Node child-test boundary, and closing an OTel configuration watch. Excalidraw now contains an actual pixel-versus-artifact comparison; Node includes the observed shared-view boundary.
+- Added five decisions: ownership of staged Iceberg manifests, late Kafka records in a join, MySQL borrowed transaction ownership, one Node child-test boundary, and closing an OTel configuration watch. Excalidraw now contains an actual pixel-versus-artifact comparison; Node includes the observed shared-view boundary.
 
 #### Current Focus:
 Check exported bytes, shared scan retention, and independent archive targets.
@@ -1702,3 +1702,28 @@ Check exported bytes, shared scan retention, and independent archive targets.
 
 #### Performance/Metrics:
 - 274 written (194 genuinely new, 80 inherited); at least six inherited strengthened, no merges claimed. Independently passed floor 114 fresh plus five inherited. 1,529 fully read text files, 22 nontext inspected, 205 partial among 1,045,448 frozen paths. 3/32 guides accepted.
+
+### Session: 2026-12-01 17:59:53Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- mysql_borrowed_session_transaction: independent entry PASS, correct repository - MySQL I-007 (previous checkpoint mislabeled PostgreSQL): trans_begin lines 137-149 calls session commit before setting OPTION_BEGIN at 184; implicit_commit.result:649-655 records YES. On separate pinned PostgreSQL 20devel, private local cluster, BEGIN/outer insert/BEGIN/inner insert/ROLLBACK left 0 rows; helper COMMIT kept both despite later caller rollback. Each second BEGIN warned. SAVEPOINT/ROLLBACK TO/RELEASE/outer COMMIT left only outer. A shared billing writer must delegate commit to its caller in both systems, even though the second BEGIN has different semantics. MySQL fixture read, not run; PostgreSQL script ran and cluster stopped.
+- node_child_error_properties: independent entry PASS, stock Node two-process codec - I-008: pinned internal/error_serdes.js:56-87,119-145,172-191 preserves suitable fields and error prototypes from built-ins. Child v24.9.0 StaleBatch extends RangeError had explicit name, category refresh_snapshot and TypeError cause. Parent decoded name StaleBatch but exact RangeError.prototype, no instance of its own StaleBatch, no retryNow method, retained category and TypeError cause. Dispatch a replication-job retry on a data contract, not display name or constructor. This was direct codec transfer between real processes; not full pinned reporter run.
+- otel_retrieval_scope: independent entry PASS, source - I-011 resolver.go:164-187 closes previous retrievals before new retrieval, registers new closer before decode or merge; :268-291 attempts all closes, clears even on failure, shuts providers down only on terminal path. resolver_test.go:375-411 expects successive close counts 0,1,2, then 3 at shutdown. Transfer: in an asset editor reloading a watched project, remove the previous subscription without tearing down the shared client; an errored decode may already own a new subscription. Do not rely on the next reload retrying the old closer. No Go test run.
+- staged_integrity: passed - 32 maps/1360 pinned ranges plus 352 headed-section checks, three accepted guide hashes, receipt validation, Markdown library and whitespace passed.
+
+#### Implementation Progress:
+- Seven added decisions cover Flink retry time budgets, Excalidraw language availability, Grafana shared transforms, MySQL temporary-table cleanup, PostgreSQL service readiness, SQLite attached-database lifetime, and Zed language inference. Corrected earlier transaction attribution without changing decision counts.
+
+#### Current Focus:
+Check which transaction a helper can finish and what survives an error crossing.
+
+#### Next Steps:
+- A apache--iggy {'path': 'core/partitions/src/iggy_partition.rs', 'line': 2467, 'byte': 106142}; B postgres--postgres {'path': 'src/bin/psql/common.c', 'line': 1307, 'byte': 30674}; C debezium--debezium {'path': 'debezium-connector-postgres/src/test/java/io/debezium/connector/postgresql/connection/ReplicationConnectionIT.java', 'line': 1, 'byte': 0}; D zed-industries--zed {'path': 'crates/editor/src/editor.rs', 'line': 11681, 'byte': 433693}; E excalidraw--excalidraw {'path': 'packages/excalidraw/components/App.tsx', 'spans': [[215243, 223435]]}; F mysql--mysql-server storage/innobase/row/row0sel.cc bytes [165506,169602) of 219007. A: continue message and presentation workflows; B: distinguish server readiness from application-query readiness; C: what part of a position may be acknowledged? D: when can auto language detection override an express choice? E: which locale source changes available choices and which changes rendered strings? F: how should a temp table be cleared within borrowed work?
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 281 total decisions, 201 genuinely new plus 80 inherited; at least six inherited strengthened, zero mergers claimed. Independent PASS floor 117 fresh plus five inherited. 1,574 whole text, 27 nontext inspected, 208 partial / 1,045,448. Three whole guides accepted, 29 open.

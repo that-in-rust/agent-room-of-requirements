@@ -34,13 +34,15 @@
     "0020.jsonl",
     "0021.jsonl",
     "0022.jsonl",
-    "0023.jsonl"
+    "0023.jsonl",
+    "0024.jsonl",
+    "0025.jsonl"
   ],
   "counts": {
-    "read": 126,
-    "nontext-inspected": 6,
-    "partial": 3,
-    "pending": 1239,
+    "read": 139,
+    "nontext-inspected": 11,
+    "partial": 7,
+    "pending": 1217,
     "blocked": 0
   },
   "next": {
@@ -160,6 +162,19 @@
     {
       "batch": "Next.js integration examples",
       "limits": "Seven whole text blobs; no build, page navigation or asset load run."
+    },
+    {
+      "batch": "Editor language selection and SVG crop payload",
+      "graph": "Scoped language symbol search returned no matches; pinned source supplied callers.",
+      "limits": "French UI test read only. Coordinator's Chrome check ran the SVG image arm, not the application."
+    },
+    {
+      "batch": "Locale text and example binary inventory",
+      "limits": "Uzbek read end to end; five pinned binary headers inspected, pixels not decoded."
+    },
+    {
+      "batch": "Complete static SVG renderer around crop decision",
+      "limits": "Full renderer is source evidence, not execution of the other branches."
     }
   ]
 }

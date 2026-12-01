@@ -16,52 +16,63 @@
     "0004.jsonl",
     "0005.jsonl",
     "0006.jsonl",
-    "0007.jsonl"
+    "0007.jsonl",
+    "0008.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 19,
+    "read": 20,
     "nontext-inspected": 0,
     "partial": 16,
-    "pending": 61035,
+    "pending": 61034,
     "blocked": 0
   },
-  "next": "mysql-test/t/implicit_commit.test bytes [771,4867) of 20003.",
+  "next": "storage/innobase/row/row0sel.cc bytes [165506,169602) of 219007.",
   "latest_batch": {
-    "sql/transaction.cc": [
-      [
-        0,
-        27860
-      ]
-    ],
-    "sql/sql_parse.cc": [
-      [
-        172734,
-        173772
-      ]
-    ],
     "mysql-test/t/implicit_commit.test": [
       [
         0,
-        771
-      ],
-      [
-        12046,
-        12372
+        20003
       ]
     ],
     "mysql-test/r/implicit_commit.result": [
       [
-        12074,
-        12183
+        1006,
+        1464
+      ],
+      [
+        2211,
+        2363
+      ],
+      [
+        7907,
+        8113
       ]
     ],
-    "mysql-test/include/implicit_commit_helper.inc": [
+    "sql/sql_parse.cc": [
       [
-        0,
-        123
+        12999,
+        14904
+      ],
+      [
+        19066,
+        19876
+      ],
+      [
+        21385,
+        22242
+      ],
+      [
+        135528,
+        136568
+      ]
+    ],
+    "sql/sql_parse.h": [
+      [
+        12642,
+        13678
       ]
     ]
   },
-  "open_question": "Which other statements leave the marker after rollback, and which temporary-table operations do not? Prior row0sel.cc cursor [165506,169602) remains open."
+  "open_question": "If the execution of TRUNCATE itself fails, which failure paths occur before versus after the implicit precommit? The successful MTR cases do not establish all failure timings."
 }
