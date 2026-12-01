@@ -14,84 +14,71 @@
     "0002.jsonl",
     "0003.jsonl",
     "0004.jsonl",
-    "0005.jsonl"
+    "0005.jsonl",
+    "0006.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 30,
+    "read": 36,
     "nontext-inspected": 0,
-    "partial": 2,
-    "pending": 2954,
+    "partial": 3,
+    "pending": 2947,
     "blocked": 0
   },
-  "next": "service/internal/graph/graph_update_test.go bytes [0,4096) of 41035.",
+  "next": "service/internal/graph/graph_update_test.go bytes [4096,8192) of 41035.",
   "latest_batch": {
-    "confmap/provider/envprovider/README.md": [
+    "service/internal/graph/graph_update_test.go": [
       [
         0,
-        2037
+        4096
       ]
     ],
-    "confmap/provider/envprovider/metadata.yaml": [
+    "confmap/internal/decoder.go": [
       [
         0,
-        202
+        15560
       ]
     ],
-    "confmap/provider/envprovider/provider.go": [
+    "confmap/internal/e2e/types_test.go": [
+      [
+        2442,
+        3048
+      ],
+      [
+        7994,
+        9099
+      ]
+    ],
+    "confmap/internal/e2e/testdata/types_expand.yaml": [
       [
         0,
-        2822
+        18
       ]
     ],
-    "confmap/provider/envprovider/provider_test.go": [
+    "confmap/internal/e2e/testdata/types_expand_inline.yaml": [
       [
         0,
-        6473
+        48
       ]
     ],
-    "confmap/provider/envprovider/Makefile": [
+    "confmap/internal/e2e/testdata/types_map.yaml": [
       [
         0,
-        33
+        27
       ]
     ],
-    "confmap/provider/envprovider/go.mod": [
+    "confmap/internal/e2e/testdata/types_slice.yaml": [
       [
         0,
-        1016
+        24
       ]
     ],
-    "confmap/provider/envprovider/generated_package_test.go": [
+    "confmap/internal/e2e/testdata/types_complex.yaml": [
       [
         0,
-        170
-      ]
-    ],
-    "confmap/provider/envprovider/go.sum": [
-      [
-        0,
-        2241
-      ]
-    ],
-    "confmap/expand.go": [
-      [
-        0,
-        6698
-      ]
-    ],
-    "confmap/internal/expand.go": [
-      [
-        0,
-        636
-      ]
-    ],
-    "confmap/resolver.go": [
-      [
-        9352,
-        9640
+        31
       ]
     ]
   },
-  "open_question": "Which decoder hook selects the original representation for a string destination rather than coercing a typed scalar?"
+  "open_question": "How are two distinct textual component names that decode to the same map key reported to the caller?"
 }

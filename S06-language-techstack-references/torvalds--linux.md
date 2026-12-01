@@ -7,6 +7,7 @@
 | Bring a boot image into userspace | [I-003](#journey-launch-the-first-userspace-process): distinguish required init from a fallback candidate | Try alternatives when the image promises a recovery environment, not one mandatory service manager. |
 | Notify two checkpoint observers of writeback failure | [I-004](#journey-report-a-writeback-error-to-independent-observers): keep separate observation cursors | Use an event log when every failure must be retained, not just a change since the last check. |
 | Wake a worker for accumulated work | [I-005](#journey-consume-a-kernel-event-counter): choose whether one read drains the count | Use semaphore mode for one permit per read; use a queue when completions carry identities. |
+| Arm a hardware deadline that may already have passed | [I-006](#journey-arm-a-wakeup-alarm-near-its-deadline): reconcile expiry against the software queue | Return a programming error when the hardware failed, rather than treating it as a due event. |
 
 ## Architecture and Guarantees
 
@@ -49,6 +50,14 @@ The [reader](https://github.com/torvalds/linux/blob/19cc08c1a6a650f8e54c0461ff19
 A single worker draining a completion ring can use the ordinary mode to avoid one syscall per completion. A pool handing out individual permits needs semaphore mode, but even that doesn't identify which job finished or promise fair assignment. Keep records in a queue when order, identity or replay matters; a counter can wake its consumer, not replace its contents.
 
 A concrete producer is [io_uring's completion-ring flush](https://github.com/torvalds/linux/blob/19cc08c1a6a650f8e54c0461ff198be6448f425d/io_uring/io_uring.c#L531-L539). When an eventfd is registered, the flush asks for a CQE notification. [The notifier compares the cached tail to the last notified tail](https://github.com/torvalds/linux/blob/19cc08c1a6a650f8e54c0461ff198be6448f425d/io_uring/eventfd.c#L100-L118) and skips an unchanged tail. Advancing it by several completions can still produce only one signal. Here a reader must drain the completion queue itself; interpreting an eventfd value of one as exactly one completion can strand work until another wakeup.
+
+### Journey: Arm a wakeup alarm near its deadline
+
+**I-006: Distinguish a missed programming window from a failed device.** The [alarmtimer suspend path](https://github.com/torvalds/linux/blob/19cc08c1a6a650f8e54c0461ff198be6448f425d/kernel/time/alarmtimer.c#L258-L289) declines suspend when the nearest alarm is less than two seconds away. For a later deadline it computes an RTC-relative expiry and asks the RTC to arm it. The graph identified [`rtc_timer_start`](https://github.com/torvalds/linux/blob/19cc08c1a6a650f8e54c0461ff198be6448f425d/drivers/rtc/interface.c#L1065-L1081) as an inbound caller of the queue insertion routine; the PM caller and [class-to-workqueue wiring](https://github.com/torvalds/linux/blob/19cc08c1a6a650f8e54c0461ff198be6448f425d/drivers/rtc/class.c#L233-L243) were checked in source.
+
+Time can advance between reading the clock and writing the alarm register. For a deadline within one second, [the setter reads the clock again after the driver reports success](https://github.com/torvalds/linux/blob/19cc08c1a6a650f8e54c0461ff198be6448f425d/drivers/rtc/interface.c#L478-L509). If the deadline has passed, it returns `-ETIME`: the hardware may already have interrupted, or may have missed the deadline before it was armed. Retrying the same register write cannot distinguish those cases. The [enqueue branch](https://github.com/torvalds/linux/blob/19cc08c1a6a650f8e54c0461ff198be6448f425d/drivers/rtc/interface.c#L889-L909) keeps the timer queued, holds the system awake and schedules work for that result. On another programming error it instead removes and disables the new timer and returns the error.
+
+[The worker](https://github.com/torvalds/linux/blob/19cc08c1a6a650f8e54c0461ff198be6448f425d/drivers/rtc/interface.c#L979-L1008) checks current time under the queue lock, removes a due timer before invoking its callback, and advances a recurring timer from its previous expiry. The queue entry, not the number of wakeups, determines what is owed. Apply this to a timed dispatcher with a slow device: reconcile against queued deadlines when time has overtaken the request; don't convert a transport error into a fabricated expiration. These are contrasting source paths, not a runtime board or suspend test.
 
 ## I-001: Bind cleanup to the lifetime that owns it
 

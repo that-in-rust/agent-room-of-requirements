@@ -29,21 +29,22 @@
     "0015.jsonl",
     "0016.jsonl",
     "0017.jsonl",
-    "0018.jsonl"
+    "0018.jsonl",
+    "0019.jsonl"
   ],
   "counts": {
-    "read": 99,
+    "read": 100,
     "nontext-inspected": 6,
     "partial": 2,
-    "pending": 1267,
+    "pending": 1266,
     "blocked": 0
   },
   "next": {
     "path": "packages/excalidraw/components/App.tsx",
     "spans": [
       [
-        168870,
-        176399
+        184516,
+        192708
       ]
     ]
   },
@@ -127,6 +128,11 @@
       "batch": "Closed 42,612-byte renderOverrides.test.tsx and joined App touch, paste, file, document update, and preview setter ranges. No new ID.",
       "graph": "Same pinned setter and update path as I-015.",
       "limits": "JSDOM uses a mock bounding rectangle, not a browser layout test run."
+    },
+    {
+      "batch": "Closed App cursor gap and continued through line 5538; full modifier module. Existing shortcut and document ownership journeys sufficient.",
+      "graph": "Continued pinned App caller in partial index.",
+      "limits": "No new decision or runtime verification."
     }
   ]
 }

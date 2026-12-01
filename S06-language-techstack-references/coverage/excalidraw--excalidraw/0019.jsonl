@@ -1,0 +1,1 @@
+{"path":"packages/excalidraw/components/App.modifiers.ts","mode":"100644","type":"blob","oid":"14aa5111de63f6d18e52a95ac9799847621d09a2","status":"read","spans":[[0,2325]],"note":"Held modifier snapshot outside AppState; subscription initializes current value and only publishes state changes; reset for missing keyup."}

@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 17:07:03Z
+- Updated: 2026-12-01 17:11:40Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1268,3 +1268,28 @@ Separate client-side progress from durable server acknowledgement; distinguish h
 
 #### Performance/Metrics:
 - 191 written; 111 genuinely new; at least six established decisions strengthened; no merges claimed. 64 distinct fresh entries independently checked plus two inherited. 781 fully read text files, 12 nontext inspected, 149 partial of 1,045,448 paths. 2/32 whole guides accepted.
+
+### Session: 2026-12-01 17:11:40Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- pg_copy_process_boundary: passed - Built exact 026b3b282a snapshot (20devel), started an isolated socket-only server, ran four psql imports and checked results from new connections. Invalid integer rejected entire COPY (0 visible); local producer exit 7 made psql exit 3 yet autocommitted 42 remained; same producer failure with BEGIN/ON_ERROR_STOP before COMMIT did not persist 43; successful explicit COMMIT persisted 44. Stopped server. Independent runtime confirmation of already reviewed I-003, no additional ID.
+- spring_interceptor_chain: independent entry PASS, source only - Spring I-003: DispatcherServlet.java:946-959,969-983,1017-1049 and HandlerExecutionChain.java:131-139,160-169 record only interceptors that returned true; only that prefix unwinds in reverse. Thumbnail pipeline: a stage that reserves scratch space then vetoes must release its own partial acquisition; null completion is not a business-success flag. HandlerExecutionChainTests.java:77-109 read, not run.
+- kubernetes_ownership_adoption: independent entry PASS, source only - Kubernetes I-004: replica_set.go:852-875,916-930 distinguishes discovery from adoption; controller_ref_manager.go:69-127,222-233 rejects foreign controller UID, rechecks parent before patching a matching orphan using child UID. Cached ticket tags cannot transfer an already assigned ticket; stale queue name cannot stand in for new UID. replica_set_test.go:1613-1641 fixture has stale lister and deleted API object, expects no patches and no creation; read, not run.
+- staged_integrity: passed - 32 architecture maps, 817 pinned ranges in mapped journeys, independent frozen tree/blob checks, 337 additional headed-section ranges; both accepted guide revisions unchanged. Library checker and staged whitespace pass.
+
+#### Implementation Progress:
+- 13 distinct decisions added this checkpoint, including Vendure releasing stock at its reserved locations, Kubernetes quota failure and pod ownership, Grafana distinguishing a missing destination from a failed lookup, SQLite measuring a checkpoint without advancing it and Sail sharing a random draw. Existing entries: PostgreSQL I-003 now has a direct independent runtime test; not counted as a discovery.
+
+#### Current Focus:
+Confirm a surprising transaction boundary and check ownership and cleanup before reuse.
+
+#### Next Steps:
+- A metabase--metabase {'path': 'src/metabase/query_processor/middleware/large_int.clj', 'line': 1, 'byte': 0}; B postgres--postgres {'path': 'src/interfaces/libpq/fe-exec.c', 'line': 2833, 'byte': 74654}; C lakehq--sail {'path': 'crates/sail-plan/src/shared_cte.rs', 'line': 1, 'byte': 0}; D vendurehq--vendure {'path': 'packages/core/src/service/services/stock-movement.service.ts', 'line': 481, 'byte': 23399}; E discourse--discourse {'path': 'spec/lib/topic_publisher_spec.rb', 'spans': [[0, 2338]]}; F mysql--mysql-server storage/innobase/trx/trx0roll.cc bytes [19706,23802) of 37997. Resume the lane manifests and integrate the PostgreSQL live result into its published guide.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 204 written; 124 genuinely new; at least six existing decisions strengthened; no merges claimed. 66 distinct fresh entries independently checked plus two inherited. 843 fully read text files, 12 nontext inspected, 161 partial of 1,045,448 paths. 2/32 guides accepted.

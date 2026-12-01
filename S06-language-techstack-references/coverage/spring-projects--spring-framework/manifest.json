@@ -14,21 +14,22 @@
     "0001.jsonl",
     "0002.jsonl",
     "0003.jsonl",
-    "0004.jsonl"
+    "0004.jsonl",
+    "0005.jsonl"
   ],
   "counts": {
-    "read": 9,
+    "read": 11,
     "nontext-inspected": 0,
-    "partial": 1,
-    "pending": 11456,
+    "partial": 3,
+    "pending": 11452,
     "blocked": 0
   },
   "next": {
     "path": "spring-webmvc/src/main/java/org/springframework/web/servlet/DispatcherServlet.java",
     "spans": [
       [
-        45057,
-        53249
+        0,
+        8192
       ]
     ]
   },
@@ -51,6 +52,11 @@
       "batch": "I-003: MVC request interceptor ownership across veto, throw and async handoff.",
       "graph": "Frozen tree 11466 paths; sparse graph 12 File nodes, no doDispatch, HandlerExecutionChain or applyPreHandle hits. Read pinned source instead.",
       "limits": "Mock tests read, not executed; no claim of database rollback, real servlet timing or guaranteed redispatch."
+    },
+    {
+      "batch": "I-004: distinguish owning a multipart upload from receiving a resolved wrapper.",
+      "graph": "MultipartFilter/checkMultipart/cleanupMultipart absent in sparse graph; source and duplicate-sensitive mock read.",
+      "limits": "Servlet mocks don't test real temporary storage or imply successful deletion after an error."
     }
   ]
 }

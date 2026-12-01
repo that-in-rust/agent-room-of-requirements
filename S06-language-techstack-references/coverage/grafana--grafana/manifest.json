@@ -20,17 +20,18 @@
     "0005.jsonl",
     "0006.jsonl",
     "0007.jsonl",
-    "0008.jsonl"
+    "0008.jsonl",
+    "0009.jsonl"
   ],
   "counts": {
-    "read": 41,
+    "read": 44,
     "nontext-inspected": 0,
     "partial": 0,
-    "pending": 25280,
+    "pending": 25277,
     "blocked": 0
   },
   "next": {
-    "path": "pkg/services/ngalert/writer/datasourcewriter.go",
+    "path": "pkg/services/ngalert/writer/prom.go",
     "spans": [
       [
         0,
@@ -89,6 +90,11 @@
       "batch": "Marker failure classification and counter units; continues I-004, no new decision.",
       "graph": "markerFailureReason resolved at lines 22-43; recording_rule.go:475-485 reads missing cardinality and untracks.",
       "limits": "Integration fixture covers marker HTTP writes only; not run."
+    },
+    {
+      "batch": "I-008: use a compatibility default only for an omitted recording-rule target; no transparent redirection of explicitly rejected destinations.",
+      "graph": "Search for makeWriter/getRemoteWriteURL gave no matching graph nodes; caller, lookup and tests checked in immutable blobs.",
+      "limits": "Read harness and assertions. No backend run, cache expiry test, or claim of durable delivery."
     }
   ]
 }

@@ -17,50 +17,37 @@
     "0004.jsonl",
     "0005.jsonl",
     "0006.jsonl",
-    "0007.jsonl"
+    "0007.jsonl",
+    "0008.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 12,
+    "read": 13,
     "nontext-inspected": 0,
     "partial": 13,
-    "pending": 97365,
+    "pending": 97364,
     "blocked": 0
   },
-  "next": "drivers/rtc/interface.c bytes [12153,16249).",
+  "next": "kernel/time/alarmtimer.c bytes [0,4096) of 22724.",
   "latest_batch": {
     "drivers/rtc/interface.c": [
       [
-        8057,
-        12153
+        12153,
+        28903
       ]
     ],
-    "lib/tests/errseq_kunit.c": [
+    "kernel/time/alarmtimer.c": [
       [
-        0,
-        2353
-      ],
-      [
-        3645,
-        6089
-      ],
-      [
-        7041,
-        10121
+        6906,
+        8024
       ]
     ],
-    "io_uring/io_uring.c": [
+    "drivers/rtc/class.c": [
       [
-        15096,
-        15675
-      ]
-    ],
-    "io_uring/eventfd.c": [
-      [
-        0,
-        4264
+        6015,
+        6506
       ]
     ]
   },
-  "open_question": "How does RTC program the next queued alarm if its selected expiry has passed before the hardware write? I-003 remains open for reviewer E."
+  "open_question": "Which in-tree timing tests distinguish an already expired deadline from a failure returned by the device callback? I-003 remains open for reviewer E."
 }

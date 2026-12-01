@@ -22,17 +22,18 @@
     "0006.jsonl",
     "0007.jsonl",
     "0008.jsonl",
-    "0009.jsonl"
+    "0009.jsonl",
+    "0010.jsonl"
   ],
   "counts": {
-    "read": 28,
+    "read": 33,
     "nontext-inspected": 1,
-    "partial": 4,
-    "pending": 198,
+    "partial": 2,
+    "pending": 195,
     "blocked": 0
   },
   "cursor": {
-    "path": "crates/searcher/src/searcher/core.rs",
+    "path": "crates/searcher/src/lines.rs",
     "line": 1,
     "byte": 0
   },
