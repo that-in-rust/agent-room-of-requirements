@@ -36,21 +36,22 @@
     "0022.jsonl",
     "0023.jsonl",
     "0024.jsonl",
-    "0025.jsonl"
+    "0025.jsonl",
+    "0026.jsonl"
   ],
   "counts": {
-    "read": 139,
+    "read": 144,
     "nontext-inspected": 11,
-    "partial": 7,
-    "pending": 1217,
+    "partial": 9,
+    "pending": 1210,
     "blocked": 0
   },
   "next": {
     "path": "packages/excalidraw/components/App.tsx",
     "spans": [
       [
-        215243,
-        223435
+        223760,
+        231952
       ]
     ]
   },
@@ -175,6 +176,11 @@
     {
       "batch": "Complete static SVG renderer around crop decision",
       "limits": "Full renderer is source evidence, not execution of the other branches."
+    },
+    {
+      "batch": "Shape link generation and navigation; complete integration docs",
+      "graph": "Search for onLinkOpen and handleElementLinkClick returned no nodes. Pinned app and example branches read.",
+      "limits": "Source contrasts; no browser click, navigation or example build run."
     }
   ]
 }

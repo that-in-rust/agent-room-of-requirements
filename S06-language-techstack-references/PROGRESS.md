@@ -2,7 +2,7 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 17:59:53Z
+- Updated: 2026-12-01 18:02:51Z
 - Current Phase: Green
 - Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
 - Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
@@ -1727,3 +1727,28 @@ Check which transaction a helper can finish and what survives an error crossing.
 
 #### Performance/Metrics:
 - 281 total decisions, 201 genuinely new plus 80 inherited; at least six inherited strengthened, zero mergers claimed. Independent PASS floor 117 fresh plus five inherited. 1,574 whole text, 27 nontext inspected, 208 partial / 1,045,448. Three whole guides accepted, 29 open.
+
+### Session: 2026-12-01 18:02:51Z
+
+#### Current Phase: Green
+
+#### Tests Written:
+- sqlite_detach_with_open_backup: independent entry PASS, pinned C API - I-019: src/attach.c:330-360 tests both attached B-tree transaction state and sqlite3BtreeIsInBackup. With idle attached in-memory source, sqlite3_backup_init on aux but no backup_step: autocommit=1 and txn_state(aux)=NONE, DETACH failed with database aux is locked and SELECT still worked. After backup_finish copying zero pages, DETACH succeeded, txn_state(aux)=-1. A connection-pool adapter must release its backup handle before recycling the alias; issuing a commit cannot replace releasing that handle. Tcl fixture read; C probe ran via pin-built SQLite shared library.
+- postgres_service_readiness: independent entry PASS, pinned server runtime - I-005: fe-connect.c:4919-4929,4945-4960 can return ping OK despite unusable connection. Private local server 026b3b282a, application role read_worker: pg_isready -q=0 and SELECT 1=0 but SELECT v FROM required_shape LIMIT 0=1 permission denied. Grant SELECT made the same query succeed. Missing DB: pg_isready=0 but psql connect=2. Transfer: a report reader needs schema and read access; even a successful read does not prove a billing writer or migration can write. Not a TAP run.
+- otel_confmap_pinned_go: passed, strengthens existing review - Found go1.26.4 in user module cache, not PATH. Immutable git archive of confmap, adjacent featuregate and internal/testutil from 8c09350c; GOWORK=off GOTOOLCHAIN=local go test -mod=readonly -count=1 . passed. Then ./... go test -json returned 342 pass events for tests/subtests, one skipped test, six packages passed and three without tests; TestResolver passed. These are within the confmap module, not nested modules or production-provider end-to-end. Earlier I-011 already received non-author credit; not counted twice.
+- staged_checks: passed - 32 maps/1419 pinned source ranges plus 352 headed-section checks, three accepted hashes, frozen path receipts, library and whitespace.
+
+#### Implementation Progress:
+- Eight new entries: correcting repayments, disk space versus topic limits, capture with key changes, expression-index rebuild, embedded shape links, sharing an uncommitted monitor draft, previewing an order change, and converting a long message draft to an attachment.
+
+#### Current Focus:
+Run OpenTelemetry tests and compare database readiness and resource ownership.
+
+#### Next Steps:
+- A zulip--zulip {'path': 'web/src/compose_banner.ts', 'line': 1, 'byte': 0}; B duckdb--duckdb {'path': 'src/storage/checkpoint_manager.cpp', 'line': 1, 'byte': 0}; C apache--fineract {'path': 'integration-tests/src/test/java/org/apache/fineract/integrationtests/WorkingCapitalLoanRecoveryPaymentAccountingTest.java', 'line': 1, 'byte': 0}; D getsentry--sentry {'path': 'static/app/views/detectors/components/forms/cron/fields.tsx', 'line': 1, 'byte': 0}; E excalidraw--excalidraw {'path': 'packages/excalidraw/components/App.tsx', 'spans': [[223760, 231952]]}; F sqlite--sqlite src/prepare.c bytes [0,5190) of 39188. A: when does converting a draft preserve its destination? B: when must the binding of an expression index be refreshed? C: which repayment revision can still be corrected? D: what does sharing a cron draft actually persist? E: distinguish link navigation from selection and continue Excalidraw inventory. F: check if a backup, not a transaction, holds the attachment.
+
+#### Context Notes:
+- (none recorded)
+
+#### Performance/Metrics:
+- 289 written, 209 genuinely new, 80 inherited; at least six inherited strengthened; zero mergers claimed. Independently passed floor 119 fresh plus five inherited. 1,619 wholly read text, 27 other entries inspected, 218 partial / 1,045,448; 3/32 guides accepted.

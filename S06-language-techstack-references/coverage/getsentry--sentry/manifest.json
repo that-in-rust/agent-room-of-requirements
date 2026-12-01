@@ -12,14 +12,14 @@
   "missing_receipt": "pending",
   "license": "FSL-1.1-Apache-2.0 per inherited guide; license not reread in this journey.",
   "totals": {
-    "read": 62,
+    "read": 72,
     "partial": 5,
-    "pending": 23388,
+    "pending": 23378,
     "nontext-inspected": 0,
     "blocked": 0
   },
   "cursor": {
-    "path": "static/app/utils/useSessionStorage.tsx",
+    "path": "static/app/views/detectors/components/forms/cron/fields.tsx",
     "line": 1,
     "byte": 0
   }

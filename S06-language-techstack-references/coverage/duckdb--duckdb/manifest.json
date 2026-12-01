@@ -22,18 +22,19 @@
     "0009.jsonl",
     "0010.jsonl",
     "0011.jsonl",
-    "0012.jsonl"
+    "0012.jsonl",
+    "0013.jsonl"
   ],
   "missing_receipts": "pending",
   "counts": {
-    "read": 70,
+    "read": 80,
     "nontext-inspected": 0,
-    "partial": 0,
-    "pending": 18844,
+    "partial": 2,
+    "pending": 18832,
     "blocked": 0
   },
   "cursor": {
-    "path": "src/storage/table_index_list.cpp",
+    "path": "src/storage/checkpoint_manager.cpp",
     "line": 1,
     "byte": 0
   },
