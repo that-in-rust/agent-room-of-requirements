@@ -2,10 +2,12 @@
 
 - Task: S06 objective-driven references and shallow-clone scope
 - Created: 2026-12-01 13:50:58Z
-- Updated: 2026-12-01 18:10:13Z
+- Updated: 2026-12-01 18:15Z (closeout)
 - Current Phase: Green
-- Status: Architecture-first review in progress. The first accepted guide is `tokio-rs--bytes`; see the latest checkpoint and each coverage manifest for the reviewed revision. Earlier 32-file acceptance applies only to the first pass.
-- Current goal/SOP: [GOAL.md](GOAL.md). The latest deeper-pass checkpoint below supersedes the old completion claim without deleting its evidence.
+- Status: Stopped by request. The goal was cleared and all six researchers were closed. The exhaustive audit is incomplete; the earlier 32-file acceptance applied only to the first pass.
+- Closeout: 32 architecture maps; 292 decisions (80 inherited, 212 new); at least 129 decisions independently passed. Three whole guides were accepted: [ripgrep](BurntSushi--ripgrep.md), [bytes](tokio-rs--bytes.md), and [Hyper](hyperium--hyper.md). The other 29 are drafts.
+- Final inventory: 1,671 text files fully read and 27 nontext entries inspected out of 1,045,448 pinned paths. The 219 partial reads are not counted as complete.
+- Handoff: [Researcher context transcript](RESEARCHER-CONTEXT.txt) preserves assignments, updates, and handoffs from all six lanes. For a focused review, start with ripgrep I-011 (matching lines versus occurrences). [GOAL.md](GOAL.md) and the next steps below are historical, not active work.
 
 ## Sessions
 
@@ -1789,7 +1791,7 @@ Run upstream WAL-progress tests and verify cache identity on failure.
 - integrity: passed - 32 maps/1454 pinned source ranges plus 352 headed-section checks; receipts, three guide hashes, Markdown and whitespace checks passed.
 
 #### Implementation Progress:
-- Added a Debezium decision on generating historical IDs during a chunked backfill. Strengthened existing entries, separating user-visible output, selection rules and transaction effects.
+- Added a Debezium decision on why a field's schema default cannot reconstruct a historical row ID. Strengthened existing entries, separating user-visible output, selection rules and transaction effects.
 
 #### Current Focus:
 Check locale admission, async output order and temporary-table transaction boundaries.

@@ -18,17 +18,18 @@
     "0004.jsonl",
     "0005.jsonl",
     "0006.jsonl",
-    "0007.jsonl"
+    "0007.jsonl",
+    "0008.jsonl"
   ],
   "counts": {
-    "read": 33,
+    "read": 37,
     "nontext-inspected": 0,
     "partial": 8,
-    "pending": 7645,
+    "pending": 7641,
     "blocked": 0
   },
   "cursor": {
-    "path": "streams/src/main/java/org/apache/kafka/streams/state/internals/KeyValueStoreWrapper.java",
+    "path": "streams/src/main/java/org/apache/kafka/streams/query/VersionedKeyQuery.java",
     "line": 1,
     "byte": 0
   },
