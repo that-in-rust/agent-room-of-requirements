@@ -39,6 +39,7 @@ All repository-owned skills are prefixed with **`tir-`** (*That in Rust*). Start
 |---|---|---|---|
 | **TIR Structured Writing** | [SKILL.md](tir-structured-writing/SKILL.md) | [reference.md](tir-structured-writing/reference.md) | Minto Pyramid, executive briefs, technical narratives, concise documentation |
 | **TIR Visual Explainers** | [SKILL.md](tir-visual-explainers/SKILL.md) | [reference.md](tir-visual-explainers/reference.md) | Self-contained HTML explainers, ASCII diagrams, visual storytelling, layout verification |
+| **TIR Craft ASCII Diagram Layouts** | [SKILL.md](tir-craft-ascii-diagram-layouts/SKILL.md) | [Pattern library](tir-craft-ascii-diagram-layouts/references/ascii-diagram-pattern-library.md) | Terminal-only diagrams and explainer pages: choose a layout, align panels and arrows, and check the result before sharing |
 | **TIR Algorithmic Art** | [SKILL.md](tir-algorithmic-art/SKILL.md) | [reference.md](tir-algorithmic-art/reference.md) | Seeded algorithmic art (p5.js/canvas) and deterministic parameter exploration |
 | **TIR Image Prompts & Vision** | [SKILL.md](tir-image-prompts-and-vision/SKILL.md) | [reference.md](tir-algorithmic-art/reference.md) | Structured image-generation prompt specs and local Ollama vision inspection |
 | **TIR Authoring Skills & References** | [SKILL.md](tir-authoring-skills-and-references/SKILL.md) | [reference.md](tir-authoring-skills-and-references/reference.md) | Designing, testing, evolving, and validating agent skills and idiomatic references |
